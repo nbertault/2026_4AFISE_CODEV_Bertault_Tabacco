@@ -1,10 +1,16 @@
-import type { Zone } from '../data/zones'
+import {
+  isHotTension,
+  tensionLabel,
+  tensionNote,
+  type Zone,
+} from '../data/zones'
 
 interface ZonePanelProps {
   zone: Zone | null
+  onOpenStreet: (id: number) => void
 }
 
-export function ZonePanel({ zone }: ZonePanelProps) {
+export function ZonePanel({ zone, onOpenStreet }: ZonePanelProps) {
   if (!zone) {
     return (
       <section className="zone-panel zone-panel--empty" aria-live="polite">
@@ -15,6 +21,8 @@ export function ZonePanel({ zone }: ZonePanelProps) {
       </section>
     )
   }
+
+  const hot = isHotTension(zone.tension)
 
   return (
     <section className="zone-panel" aria-live="polite">
@@ -38,18 +46,28 @@ export function ZonePanel({ zone }: ZonePanelProps) {
                 <i data-on={zone.tension >= 2} />
                 <i data-on={zone.tension >= 3} />
               </span>
-              <span className="tension__text">
-                {zone.tension === 0 ? 'Calme' : `Niveau ${zone.tension}`}
-              </span>
+              <span className="tension__text">{tensionLabel(zone.tension)}</span>
             </span>
           </dd>
         </div>
       </dl>
 
-      <p className="zone-panel__note">
-        Aucune manifestation en cours. Les états de tension arriveront avec la
-        version suivante.
-      </p>
+      <p className="zone-panel__note">{tensionNote(zone.tension)}</p>
+
+      {hot ? (
+        <>
+          <button
+            type="button"
+            className="zone-panel__street"
+            onClick={() => onOpenStreet(zone.id)}
+          >
+            Descendre dans la rue
+          </button>
+          <p className="zone-panel__hint">
+            ou double-cliquez directement sur la zone.
+          </p>
+        </>
+      ) : null}
     </section>
   )
 }

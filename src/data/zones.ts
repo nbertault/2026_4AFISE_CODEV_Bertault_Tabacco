@@ -39,6 +39,37 @@ export interface MapData {
 
 export const EXPECTED_ZONE_COUNT = 20
 
+export const TENSION_LEVELS: readonly { level: TensionLevel; label: string }[] = [
+  { level: 0, label: 'Calme' },
+  { level: 1, label: 'Vigilance' },
+  { level: 2, label: 'Tension' },
+  { level: 3, label: 'Critique' },
+]
+
+/** À partir de ce niveau, la rue devient visible : la zone est « chaude ». */
+export const HOT_TENSION: TensionLevel = 2
+
+export function tensionLabel(level: TensionLevel): string {
+  return TENSION_LEVELS[level]?.label ?? 'Calme'
+}
+
+export function isHotTension(level: TensionLevel): boolean {
+  return level >= HOT_TENSION
+}
+
+export function tensionNote(level: TensionLevel): string {
+  switch (level) {
+    case 0:
+      return 'Aucune manifestation signalée. La zone reste calme.'
+    case 1:
+      return 'Rassemblement sporadique signalé. Le dispositif reste allégé.'
+    case 2:
+      return 'Manifestation en cours. La rue est visible depuis la carte.'
+    case 3:
+      return 'Zone critique. Le dispositif est saturé, la rue reste visible.'
+  }
+}
+
 /** « 1er », « 2e », … « 20e ». */
 export function ordinalArrondissement(id: number): string {
   return id === 1 ? '1er' : `${id}e`

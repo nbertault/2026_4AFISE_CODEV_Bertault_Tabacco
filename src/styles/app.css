@@ -145,14 +145,17 @@ h2 {
 /* ---------- Plateau ---------- */
 
 .board {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20rem;
   min-height: 0;
+  overflow: hidden;
 }
 
 .board__map {
   position: relative;
   min-height: 0;
+  overflow: hidden;
   border-right: 1px solid var(--line);
 }
 
@@ -167,7 +170,7 @@ h2 {
 
 .map {
   height: 100%;
-  min-height: 20rem;
+  min-height: 0;
   width: 100%;
   background: var(--bg);
 }
@@ -435,6 +438,213 @@ h2 {
 
 .zone-list__item[data-selected='true'] .zone-list__name {
   color: var(--text);
+}
+
+/* ---------- Vue de rue ---------- */
+
+.street-view {
+  position: absolute;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #101b24 0%, #070b10 62%, #05080b 100%);
+  animation: street-enter 320ms ease-out;
+}
+
+@keyframes street-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.street-view__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(17, 26, 34, 0.96), rgba(13, 19, 25, 0.86));
+}
+
+.street-view__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.street-view__title {
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+}
+
+.street-view__tension {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.street-view__tension[data-level='2'] {
+  border-color: var(--t2);
+  color: var(--t2);
+}
+
+.street-view__tension[data-level='3'] {
+  border-color: var(--t3);
+  color: var(--t3);
+}
+
+.street-view__back {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.street-view__back span {
+  color: var(--text-dim);
+}
+
+.street-view__back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.street-view__back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.street-view__stage {
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.street-view__stage:active {
+  cursor: grabbing;
+}
+
+.street-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.street-view__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 1.1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+}
+
+.street-view__hint {
+  color: var(--line-strong);
+}
+
+/* ---------- Accès à la rue depuis le panneau ---------- */
+
+.zone-panel__street {
+  width: 100%;
+  margin-top: 0.85rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--accent);
+  background: rgba(240, 180, 41, 0.08);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.zone-panel__street:hover {
+  background: rgba(240, 180, 41, 0.16);
+}
+
+.zone-panel__street:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.zone-panel__hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.66rem;
+  color: var(--text-dim);
+}
+
+/* ---------- Bandeau de réglage (temporaire) ---------- */
+
+.devtools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.devtools__label {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.devtools__field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+}
+
+.devtools__field--muted {
+  color: var(--line-strong);
+}
+
+.devtools select,
+.devtools button {
+  padding: 0.12rem 0.35rem;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.devtools button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ---------- Pied de page ---------- */

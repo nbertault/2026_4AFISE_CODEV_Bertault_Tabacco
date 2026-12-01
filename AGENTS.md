@@ -24,8 +24,11 @@ Lis dans cet ordre :
 ## Branches
 
 - Format imposé : `feat|fix|chore|docs/<slug-minuscule>`. Exemple : `feat/carte-paris`.
-- Une branche = une préoccupation, coupée d'un `dev` à jour.
-- `dev` est la branche d'intégration ; `main` ne contient que des versions livrées.
+  Les scripts `git-feature` refusent tout autre préfixe.
+- `main` contient **la gestion de projet uniquement** : consignes agents, README,
+  conventions, décisions. Aucun code applicatif, aucun fichier de build.
+- `dev` est la branche d'intégration et contient le code du jeu.
+- Une branche de travail dérive toujours d'un `dev` à jour ; une branche = une préoccupation.
 - Jamais de commit direct sur `dev` ou `main`, jamais de force-push.
 - `main` est protégée : merge uniquement par pull request, aucune approbation
   obligatoire, force-push et suppression interdits.

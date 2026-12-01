@@ -13,6 +13,12 @@ arrondissements sont survolables et sélectionnables, au clic comme au clavier.
 Aucune mécanique de jeu n'est encore implémentée : les niveaux de tension sont
 à zéro.
 
+## Où vit le code
+
+`main` contient la documentation et les conventions du projet. L'application
+(code, `Dockerfile`, tests) vit sur `dev` et sur les branches de travail qui en
+dérivent.
+
 ## Stack
 
 - React 19 + TypeScript strict, build Vite

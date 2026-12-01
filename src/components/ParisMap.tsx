@@ -1,30 +1,51 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { ordinalArrondissement, type MapData, type Zone } from '../data/zones'
+import {
+  ordinalArrondissement,
+  type MapData,
+  type TensionLevel,
+  type Zone,
+} from '../data/zones'
 
 const MIN_ZOOM = 10
 const MAX_ZOOM = 16
 
-const STYLE_BASE: L.PathOptions = {
-  color: '#2e4a5c',
-  weight: 1.2,
-  fillColor: '#13202b',
-  fillOpacity: 0.92,
+/** Une teinte par niveau de tension : la carte doit refléter l'état des zones. */
+const LEVEL_STYLE: Record<TensionLevel, { stroke: string; fill: string; hover: string }> = {
+  0: { stroke: '#2e4a5c', fill: '#13202b', hover: '#4e7f96' },
+  1: { stroke: '#3a7d5c', fill: '#122219', hover: '#4f9d75' },
+  2: { stroke: '#c98a2b', fill: '#2a2318', hover: '#e0a63f' },
+  3: { stroke: '#b34747', fill: '#2c191b', hover: '#d45d5d' },
 }
 
-const STYLE_HOVER: L.PathOptions = {
-  color: '#4e7f96',
-  weight: 2,
-  fillColor: '#1b2f3d',
-  fillOpacity: 1,
+const SELECTED_COLOUR = '#f0b429'
+
+function styleFor(level: TensionLevel, selected: boolean): L.PathOptions {
+  const palette = LEVEL_STYLE[level]
+  if (selected) {
+    return {
+      color: SELECTED_COLOUR,
+      weight: 2.6,
+      fillColor: palette.fill,
+      fillOpacity: 1,
+    }
+  }
+  return {
+    color: palette.stroke,
+    weight: level >= 2 ? 1.8 : 1.2,
+    fillColor: palette.fill,
+    fillOpacity: 0.92,
+  }
 }
 
-const STYLE_SELECTED: L.PathOptions = {
-  color: '#f0b429',
-  weight: 2.6,
-  fillColor: '#1f3543',
-  fillOpacity: 1,
+function hoverStyleFor(level: TensionLevel): L.PathOptions {
+  return {
+    color: LEVEL_STYLE[level].hover,
+    weight: 2,
+    fillColor: LEVEL_STYLE[level].fill,
+    fillOpacity: 1,
+  }
 }
 
 /**
@@ -46,19 +67,43 @@ const LABEL_OFFSETS: Record<number, [number, number]> = {
 interface ParisMapProps {
   data: MapData
   selectedId: number | null
+  tensionByZone: Record<number, TensionLevel>
   onSelect: (id: number) => void
+  onOpenStreet: (id: number) => void
 }
 
-export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
+export function ParisMap({
+  data,
+  selectedId,
+  tensionByZone,
+  onSelect,
+  onOpenStreet,
+}: ParisMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
   const layersRef = useRef(new Map<number, L.Path>())
   const selectedRef = useRef<number | null>(null)
+  const levelsRef = useRef<Record<number, TensionLevel>>(tensionByZone)
   const onSelectRef = useRef(onSelect)
+  const onOpenStreetRef = useRef(onOpenStreet)
 
   useEffect(() => {
     onSelectRef.current = onSelect
   }, [onSelect])
+
+  useEffect(() => {
+    onOpenStreetRef.current = onOpenStreet
+  }, [onOpenStreet])
+
+  const applyStyles = useCallback(() => {
+    layersRef.current.forEach((layer, id) => {
+      const level = levelsRef.current[id] ?? 0
+      layer.setStyle(styleFor(level, selectedRef.current === id))
+    })
+    if (selectedRef.current !== null) {
+      layersRef.current.get(selectedRef.current)?.bringToFront()
+    }
+  }, [])
 
   useEffect(() => {
     const container = containerRef.current
@@ -73,6 +118,8 @@ export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
       maxZoom: MAX_ZOOM,
       zoomSnap: 0.25,
       maxBoundsViscosity: 0.9,
+      // Le double-clic ouvre la vue de rue : il ne doit pas zoomer la carte.
+      doubleClickZoom: false,
     })
     mapRef.current = map
 
@@ -83,7 +130,7 @@ export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
     layers.clear()
 
     const geoLayer = L.geoJSON(data.collection as unknown as GeoJSON.FeatureCollection, {
-      style: () => ({ ...STYLE_BASE }),
+      style: () => ({ ...styleFor(0, false) }),
       onEachFeature: (feature, layer) => {
         const id = (feature.properties as { c_ar: number }).c_ar
         const zone = data.zones.find((candidate: Zone) => candidate.id === id)
@@ -111,20 +158,27 @@ export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
         const path = layer as L.Path
         path.on('mouseover', () => {
           if (selectedRef.current !== id) {
-            path.setStyle(STYLE_HOVER)
+            path.setStyle(hoverStyleFor(levelsRef.current[id] ?? 0))
             path.bringToFront()
           }
         })
         path.on('mouseout', () => {
-          path.setStyle(selectedRef.current === id ? STYLE_SELECTED : STYLE_BASE)
+          path.setStyle(
+            styleFor(levelsRef.current[id] ?? 0, selectedRef.current === id),
+          )
         })
         path.on('click', () => {
           onSelectRef.current(id)
+        })
+        path.on('dblclick', (event) => {
+          L.DomEvent.stop(event)
+          onOpenStreetRef.current(id)
         })
       },
     })
 
     geoLayer.addTo(map)
+    applyStyles()
 
     const bounds = geoLayer.getBounds()
     map.fitBounds(bounds, { padding: [28, 28] })
@@ -149,26 +203,24 @@ export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
       mapRef.current = null
       layers.clear()
     }
-  }, [data])
+  }, [data, applyStyles])
+
+  useEffect(() => {
+    levelsRef.current = tensionByZone
+    applyStyles()
+  }, [tensionByZone, applyStyles])
 
   useEffect(() => {
     selectedRef.current = selectedId
-    layersRef.current.forEach((layer, id) => {
-      if (id === selectedId) {
-        layer.setStyle(STYLE_SELECTED)
-        layer.bringToFront()
-      } else {
-        layer.setStyle(STYLE_BASE)
-      }
-    })
-  }, [selectedId])
+    applyStyles()
+  }, [selectedId, applyStyles])
 
   return (
     <div
       ref={containerRef}
       className="map"
       role="application"
-      aria-label="Carte des 20 arrondissements de Paris. Sélectionnez une zone avec la liste à droite."
+      aria-label="Carte des 20 arrondissements de Paris. Sélectionnez une zone avec la liste à droite, double-cliquez sur une zone en tension pour descendre dans la rue."
     />
   )
 }

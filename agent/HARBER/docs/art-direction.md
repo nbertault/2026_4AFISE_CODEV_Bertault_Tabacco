@@ -268,9 +268,28 @@ src/assets/police/    <- SVG versionnés
 
 ---
 
-## 7. Ce qui n'est pas encore fait
+## 7. Variante pixel art
 
-- Les SVG des 12 unités n'existent pas : ce document est la **spécification**, pas
-  l'asset.
-- Aucune planche de concept n'est versionnée.
+`art/Render-Sprites.ps1` produit une **variante pixel art** de la planche : grille de
+48 × 56 px, sprites dessinés par primitives puis contournés automatiquement, exportés
+en PNG (plus proche voisin) et en SVG.
+
+C'est une variante **expérimentale**, pas la cible de production : elle sert à valider
+les silhouettes et les couleurs à très basse résolution (test des 64 px, §1). La spec
+de production reste le vectoriel 256 × 256 décrit ci-dessus.
+
+```powershell
+powershell -File agent/HARBER/art/Render-Sprites.ps1
+```
+
+Sorties : `art/police-pixel-roster.png`, `art/police-pixel-roster.svg` et
+`art/police/<id>.png`. Le script est la source : les PNG se régénèrent, ils ne
+s'éditent pas à la main.
+
+## 8. Ce qui n'est pas encore fait
+
+- Les SVG de **production** des 12 unités n'existent pas : le pixel art du §7 est une
+  variante de validation, pas l'asset final.
+- Aucune planche de concept « peinte » n'est versionnée : le modèle d'image n'a pas de
+  credentials valides dans l'environnement.
 - Le rendu doit être validé par un test de silhouette à 64 px avant d'être intégré.

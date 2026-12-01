@@ -14,6 +14,10 @@ fichier existant du projet n'a été modifié.
 | `docs/police.md` | schéma des unités, formules dérivées, règle de saturation |
 | `docs/armes.md` | évolution des armes, compatibilités, jauge d'escalade |
 | `docs/stats.md` | tableaux **générés**, ne pas éditer à la main |
+| `art/Render-Sprites.ps1` | génère les sprites pixel art (PNG + SVG) |
+| `art/police-pixel-roster.png` | planche des 12 unités |
+| `art/police-pixel-roster.svg` | même planche en vectoriel |
+| `art/police/<id>.png` | un sprite par unité, fond transparent |
 | `tools/Validate-Data.ps1` | contrôle d'intégrité des données |
 | `tools/Show-Stats.ps1` | régénère `docs/stats.md` |
 
@@ -29,6 +33,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File agent/HARBER/tools/Show-Stat
 
 # Détail d'une unité avec ses armes au tier III
 powershell -NoProfile -ExecutionPolicy Bypass -File agent/HARBER/tools/Show-Stats.ps1 -Detail crs
+
+# Régénère les sprites pixel art
+powershell -NoProfile -ExecutionPolicy Bypass -File agent/HARBER/art/Render-Sprites.ps1
 ```
 
 `Validate-Data.ps1` et `Show-Stats.ps1` sont écrits en **ASCII pur** : Windows

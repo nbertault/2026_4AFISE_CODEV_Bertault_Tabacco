@@ -4,6 +4,7 @@
 
 - React 19 + TypeScript strict, build Vite.
 - Carte : Leaflet piloté directement, **pas** de `react-leaflet`.
+- Vue de rue : diorama SVG en projection axonométrique, **pas** de WebGL ni de three.js.
 - Service : `nginx:alpine`, image multi-stage ; `docker compose up` doit suffire.
 - Tests : Vitest. Lint : ESLint. Format : Prettier.
 
@@ -27,9 +28,31 @@ Dockerfile  docker-compose.yml  nginx.conf
 scripts/fetch-zones.mjs
 src/{main.tsx,App.tsx}
 src/components/{ParisMap,ZonePanel,ZoneList,Legend}.tsx
-src/data/{arrondissements.geojson,zones.ts}
+src/scene/{prng,projection,street,render}.ts, src/scene/{StreetScene,StreetView}.tsx
+src/data/{arrondissements.geojson,zones.ts,streetNames.ts}
+src/dev/tension.ts
 src/styles/
 ```
+
+## Vue de rue
+
+Une zone dont la tension atteint 2 (« Tension » ou « Critique ») peut être ouverte
+en double-clic : on passe d'un aplat vu du dessus à un diorama 3/4.
+
+- Rendu : SVG, projection orthographique inclinée, faces extrudées triées en
+  profondeur. Aucune dépendance, aucun shader, aucune requête.
+- Géométrie : **procédurale**, semée par `c_ar`, donc reproductible et identique à
+  chaque chargement. Les noms de rue sont réels (`src/data/streetNames.ts`) ; les
+  façades, elles, ne correspondent à aucun cadastre.
+- Pourquoi pas de vraies empreintes : les données de bâtiments pèsent plusieurs
+  mégaoctets par arrondissement. Le décor stylisé tient en quelques kilo-octets et
+  se prête mieux aux futures unités dessinées dessus.
+- Toute la géométrie vit en mètres dans `src/scene` : les tests vérifient le
+  déterminisme, l'absence de chevauchement de parcelles et l'ordre de profondeur.
+- Le double-clic étant pris, `doubleClickZoom` est désactivé sur la carte ; le zoom
+  reste accessible par molette, boutons et clavier.
+- La vue de rue est doublée d'un bouton dans le panneau de zone : le geste souris
+  ne doit pas être le seul chemin.
 
 ## Données
 

@@ -8,10 +8,43 @@ forme de **webapp dockerisée**. La carte de Paris est le plateau de jeu : les
 
 ## État du projet
 
-**v1.0.0 — socle + carte tactique de Paris.** La carte s'affiche, les 20
+**v1.1.0 — socle, carte tactique et vue de rue.** La carte s'affiche, les 20
 arrondissements sont survolables et sélectionnables, au clic comme au clavier.
-Aucune mécanique de jeu n'est encore implémentée : les niveaux de tension sont
-à zéro.
+Une zone en tension s'ouvre en double-clic sur un diorama de rue en vue 3/4.
+
+## Vue de rue
+
+Une zone dont la tension atteint **Tension** ou **Critique** s'ouvre d'un
+double-clic, ou par le bouton « Descendre dans la rue » du panneau. La caméra
+bascule d'une quasi vue du dessus vers une projection axonométrique à 38°
+d'élévation : les bâtiments sont des volumes extrudés, pas une image.
+
+Le décor est **généré procéduralement** à partir de l'arrondissement, donc
+identique à chaque chargement. Les noms de rue sont réels, la géométrie ne l'est
+pas : c'est un décor de jeu, pas un relevé cadastral. La vue se tourne en
+glissant horizontalement, `Échap` ou « Remonter » revient à la carte.
+
+Le rendu est du SVG calculé à la main : aucune dépendance, aucun WebGL, aucune
+requête réseau, quelques dizaines de kilo-octets.
+
+### Voir la fonctionnalité maintenant
+
+La mécanique de tension n'existe pas encore. Pour la démonstration, l'URL accepte
+des paramètres temporaires :
+
+```
+?tension=3              toutes les zones en critique
+?tension=3&zone=11      seulement le 11e arrondissement
+?dev=1                  affiche le bandeau de réglage en pied de page
+```
+
+```powershell
+# exemple
+http://localhost:8080/?tension=3&dev=1
+```
+
+À supprimer dès que la boucle de jeu gère réellement la tension
+(`src/dev/tension.ts` est le seul point à retirer).
 
 ## Où vit le code
 

@@ -29,7 +29,7 @@ permissions:
   - { action: "shell", resource: "git stash clear*", effect: "ask" }
   - { action: "shell", resource: "git worktree add*", effect: "allow" }
   - { action: "shell", resource: "git worktree list*", effect: "allow" }
-  - { action: "shell", resource: "Copy-Item*", effect: "allow" }
+  - { action: "shell", resource: "git worktree remove*", effect: "allow" }
   - { action: "shell", resource: "git rebase origin/dev*", effect: "allow" }
   - { action: "shell", resource: "git rebase --continue*", effect: "allow" }
   - { action: "shell", resource: "git -c core.editor=true rebase*", effect: "allow" }

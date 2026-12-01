@@ -23,8 +23,12 @@ Lis dans cet ordre :
 
 ## Branches
 
-- Format imposé : `feat|fix|chore|docs/<slug-minuscule>`. Exemple : `feat/carte-paris`.
-  Les scripts `git-feature` refusent tout autre préfixe.
+- Format : `<type>/<slug-minuscule>`, avec `type` dans `feature`, `feat`, `fix`, `chore`, `docs`.
+  Exemples : `feature/carte`, `fix/docker-healthcheck`.
+- Les branches de travail utilisent `feature/`. Attention : les scripts `git-feature`
+  ne connaissent que `feat/`, `fix/`, `chore/` et `docs/`. Au moment de livrer une
+  branche `feature/`, soit la renommer (`git branch -m feature/<sujet> feat/<sujet>`),
+  soit ouvrir la pull request manuellement.
 - `main` contient **la gestion de projet uniquement** : consignes agents, README,
   conventions, décisions. Aucun code applicatif, aucun fichier de build.
 - `dev` est la branche d'intégration et contient le code du jeu.

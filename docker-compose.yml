@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+    image: codev-carte-paris:latest
+    container_name: codev-carte-paris
+    ports:
+      - "8080:80"
+    restart: unless-stopped

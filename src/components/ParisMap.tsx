@@ -27,6 +27,22 @@ const STYLE_SELECTED: L.PathOptions = {
   fillOpacity: 1,
 }
 
+/**
+ * Les arrondissements 1 à 4 sont trop petits pour porter une étiquette complète
+ * lisible : on n'y affiche que le numéro (le nom reste dans le panneau).
+ */
+const MIN_SURFACE_FOR_NAME_HA = 200
+
+/**
+ * Léger décalage des numéros 1 à 4 pour éviter l'empilement au centre de Paris.
+ */
+const LABEL_OFFSETS: Record<number, [number, number]> = {
+  1: [-30, 14],
+  2: [18, -16],
+  3: [28, 10],
+  4: [8, 24],
+}
+
 interface ParisMapProps {
   data: MapData
   selectedId: number | null
@@ -77,14 +93,18 @@ export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
 
         layers.set(id, layer as L.Path)
 
+        const labelOffset = LABEL_OFFSETS[zone.id]
+        const showName = zone.surfaceHa >= MIN_SURFACE_FOR_NAME_HA
+
         layer.bindTooltip(
           `<span class="zone-label__num">${ordinalArrondissement(zone.id)}</span>` +
-            `<span class="zone-label__name">${zone.name}</span>`,
+            (showName ? `<span class="zone-label__name">${zone.name}</span>` : ''),
           {
             permanent: true,
             direction: 'center',
             className: 'zone-label',
             opacity: 1,
+            ...(labelOffset ? { offset: L.point(labelOffset[0], labelOffset[1]) } : {}),
           },
         )
 
@@ -110,8 +130,16 @@ export function ParisMap({ data, selectedId, onSelect }: ParisMapProps) {
     map.fitBounds(bounds, { padding: [28, 28] })
     map.setMaxBounds(bounds.pad(0.2))
 
+    // Au premier montage, le conteneur n'a pas encore sa taille définitive : on
+    // recadre une seule fois après stabilisation, puis on laisse l'utilisateur
+    // libre de zoomer sans que la carte se recadre sous ses doigts.
+    let settled = false
     const observer = new ResizeObserver(() => {
       map.invalidateSize()
+      if (!settled) {
+        settled = true
+        map.fitBounds(bounds, { padding: [28, 28] })
+      }
     })
     observer.observe(container)
 

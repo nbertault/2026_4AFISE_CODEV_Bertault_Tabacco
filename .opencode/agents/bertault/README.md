@@ -1,11 +1,8 @@
 # Équipe d'agents — Nolhan
 
-Jeu d'agents OpenCode personnel. Dossier **ignoré par git** : il ne part jamais
-dans le dépôt partagé et Harber ne le voit pas.
-
-Les identifiants sont préfixés par le chemin : `bertault/coder`,
-`bertault/committer`, etc. Ils n'entrent donc pas en collision avec les agents
-globaux ni avec ceux de Harber.
+Jeu d'agents OpenCode personnel, versionné dans le dépôt. Les identifiants sont
+préfixés par le chemin : `bertault/coder`, `bertault/committer`, etc. Ils
+n'entrent donc pas en collision avec les agents globaux ni avec ceux de Harber.
 
 ## Les deux agents primaires — `Tab` pour passer de l'un à l'autre
 

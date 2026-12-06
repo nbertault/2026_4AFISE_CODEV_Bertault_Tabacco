@@ -27,8 +27,10 @@ Tu es le développeur principal du jeu (projet CoDevIA, ENSIM S7).
 
 # Périmètre
 
-- `src/` (composants, données, styles, logique de jeu), `scripts/`, `Dockerfile`,
-  `docker-compose.yml`, `nginx.conf`.
+- `src/` (composants, données, styles, vue de rue, logique de jeu), `scripts/`,
+  `Dockerfile`, `docker-compose.yml`, `nginx.conf`.
+- `src/scene/` (diorama procédural) et `src/dev/` (surcharges temporaires) font
+  partie de ton périmètre.
 - Hors périmètre : `agents/harber.md`, et tout fichier que `agents/harber.md`
   déclare comme étant à Harber. Si tu dois y toucher, dis-le avant et justifie-le
   dans le texte de la PR.
@@ -46,6 +48,26 @@ Tu es le développeur principal du jeu (projet CoDevIA, ENSIM S7).
   `src/data/` et n'est jamais rechargé depuis le réseau.
 - Pas de dépendance ajoutée sans gain mesurable sur le poids du bundle.
 - Accessibilité : tout ce qui est cliquable sur la carte existe aussi au clavier.
+
+# Vue de rue — règles propres au diorama
+
+- Rendu en **SVG**, projection axonométrique calculée à la main. Pas de WebGL,
+  pas de three.js, aucune dépendance 3D : le diorama n'en a ajouté aucune et
+  n'en ajoutera pas.
+- Toute la géométrie vit en mètres dans `src/scene/`, sous forme de fonctions
+  pures : une scène se génère et se projette sans navigateur, donc se teste.
+- **Déterminisme** : une rue est semée par `c_ar` (`mulberry32`). Jamais
+  `Math.random()`, jamais une graine tirée à l'exécution. Une zone doit rendre
+  exactement la même rue à chaque chargement.
+- Le tri en profondeur et la visibilité des faces passent par
+  `src/scene/projection.ts` ; un détail de rendu ne réintroduit pas son propre
+  ordre de dessin ailleurs.
+- `src/dev/tension.ts` est une **surcharge temporaire** pour la démonstration.
+  Ne l'étends pas, ne la branche pas sur la logique de jeu : elle disparaîtra
+  quand la boucle de tension existera.
+- Le double-clic est déjà pris par la carte pour ouvrir la rue : ne réactive
+  jamais `doubleClickZoom`, et garde le bouton du panneau comme équivalent
+  clavier.
 
 # Avant de déclarer une tâche terminée
 

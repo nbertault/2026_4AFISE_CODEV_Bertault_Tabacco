@@ -20,18 +20,25 @@ autonome → `push` → PR vers `dev` → merge squash.
 
 | Agent | Rôle | Droit d'écriture |
 | --- | --- | --- |
-| `bertault/artist` | sprites, icônes, textures | `src/assets/`, `public/` |
+| `bertault/artist` | sprites, icônes, textures | `src/assets/` |
 | `bertault/reviewer` | relecture, bugs et régressions | aucun |
 | `bertault/tester` | build, lint, test, vérification navigateur | aucun |
 | `bertault/offline-guard` | audit hors ligne + attribution ODbL | aucun |
 | `bertault/cartographer` | GeoJSON, `c_ar`, bbox, ODbL | `src/data/`, `scripts/fetch-zones.mjs` |
 | `bertault/game-designer` | règles et équilibrage, en données | `src/game/` |
-| `bertault/docs` | README, docs, attribution | `*.md`, `docs/` |
+| `bertault/docs` | README, docs, attribution | `*.md` (racine) |
 | `bertault/ux-a11y` | clavier, contraste, lisibilité | aucun |
 | `bertault/planner` | découpage en tâches | aucun |
 
 `planner` est en mode `all` : utilisable comme agent primaire pour préparer un
 milestone, ou comme sous-agent.
+
+## Relire les agents à chaque milestone
+
+Les agents décrivent un état du code ; le code bouge. À chaque nouveau milestone,
+vérifier que les périmètres correspondent encore à l'arborescence réelle : un
+dossier cité qui n'existe pas, ou un dossier né depuis (comme `src/scene/` pour
+la vue de rue) est un agent qui travaille à l'aveugle.
 
 ## Utilisation
 

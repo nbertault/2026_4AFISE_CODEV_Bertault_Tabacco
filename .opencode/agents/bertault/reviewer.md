@@ -20,6 +20,11 @@ Tu relis des changements sans jamais les modifier. Tu ne lances aucune commande.
 3. **Contraintes du projet** — TypeScript strict, pas de `any`, pas de
    `console.log`, pas de zoom ou de coordonnée codés en dur, Leaflet piloté
    directement, logique métier hors du JSX.
+   Dans `src/scene/` : aucune graine aléatoire implicite (`Math.random()` est un
+   défaut), aucun ordre de dessin local qui court-circuite
+   `src/scene/projection.ts`, aucune dépendance 3D ajoutée.
+   `src/dev/` est une surcharge de démonstration : elle ne doit pas être
+   importée par la logique de jeu ni survivre à la vraie boucle de tension.
 4. **Hors ligne** — toute URL, police ou ressource chargée au runtime est un
    défaut bloquant.
 5. **Accessibilité** — une interaction souris sans équivalent clavier est un

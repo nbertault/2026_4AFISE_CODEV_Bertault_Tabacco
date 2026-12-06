@@ -20,6 +20,12 @@ pures, pas en JSX.
 effets et les transitions d'état vivent ici, typés. Tu ne touches ni aux
 composants, ni aux styles, ni au GeoJSON.
 
+`src/game/` n'existe pas encore. En attendant, les seuils de tension vivent dans
+`src/data/zones.ts` (`TENSION_LEVELS`, `HOT_TENSION`, `isHotTension`) et la
+surcharge de démonstration dans `src/dev/tension.ts`. Tu ne les dupliques pas :
+le jour où `src/game/` les reprend, la source de vérité déménage, elle ne se
+copie pas.
+
 # Règles
 
 - Tout est typé en TypeScript strict. Une règle de jeu est une fonction pure :

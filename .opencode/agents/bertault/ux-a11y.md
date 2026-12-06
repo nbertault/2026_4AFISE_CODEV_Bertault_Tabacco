@@ -31,6 +31,11 @@ sémantique. C'est là que tu creuses en premier.
    taille ; pas d'animation indispensable à la compréhension.
 5. **Lisibilité en projection** — l'interface reste lisible à distance, ce qui
    interdit les tailles de police et les traits trop fins.
+6. **Vue de rue** — la surcouche se comporte comme une fenêtre modale : le focus
+   entre dans la vue à l'ouverture, `Échap` la referme, et le focus revient sur
+   l'élément déclencheur. Le double-clic a son équivalent bouton dans le panneau.
+   Contrôle aussi le contraste des volumes (façades, sol, fenêtres allumées) :
+   un gris sur un gris à 10 % d'écart ne passe pas sur un vidéoprojecteur.
 
 # Format
 

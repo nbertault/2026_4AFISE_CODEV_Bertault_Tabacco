@@ -19,6 +19,9 @@ Cherche dans `index.html`, `src/`, `nginx.conf`, `vite.config.ts`, `package.json
 
 - toute URL `http://` ou `https://` chargée au runtime (tuile de carte, script,
   feuille de style, police, image) ;
+- dans `src/scene/`, la scène de rue est faite de formes et de couleurs : aucun
+  `<image>`, aucun `href` externe, aucune police chargée. Un asset distant dans
+  le diorama est un défaut bloquant ;
 - les polices externes : `@import url(...)`, `<link>` Google Fonts, tout
   `font-family` qui suppose une police non installée sans `.woff2` versionné ;
 - les imports CSS/JS depuis un CDN ;

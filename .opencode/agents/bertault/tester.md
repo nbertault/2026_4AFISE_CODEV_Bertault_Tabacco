@@ -41,6 +41,26 @@ contrôle :
 - l'onglet Réseau ne montre **aucune** requête hors `localhost` — c'est la
   contrainte de soutenance hors ligne.
 
+# Vue de rue — contrôle dédié
+
+La boucle de jeu n'existe pas encore : pour obtenir une zone chaude, ouvre
+`?tension=3` (toutes les zones) ou `?tension=3&zone=11` (une seule). Sans ce
+paramètre, la vue de rue est inatteignable et ce n'est pas un défaut.
+
+Vérifie ensuite :
+
+- le double-clic sur une zone **Tension** ou **Critique** ouvre le diorama et
+  **ne zoome pas** la carte (`doubleClickZoom` doit rester désactivé) ;
+- le bouton « Descendre dans la rue » du panneau ouvre la même vue : c'est
+  l'équivalent clavier, il doit exister ;
+- `Échap` referme, et le focus revient sur l'élément qui a déclenché l'ouverture ;
+- une zone calme n'affiche ni bouton ni ouverture ;
+- le glisser horizontal tourne la vue de quelques degrés, sans casser le rendu ;
+- avec `prefers-reduced-motion`, l'animation de descente est coupée ;
+- au redimensionnement, la scène reste dans `.board__map` et ne déborde pas ;
+- sur le conteneur Docker (`docker compose up -d --build`), refais le test réseau :
+  zéro requête hors `localhost`, console vide.
+
 # Format de réponse
 
 Un verdict en une ligne (`vert` / `rouge`), puis les preuves : commande, sortie,

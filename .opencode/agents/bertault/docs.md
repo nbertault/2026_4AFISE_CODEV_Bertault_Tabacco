@@ -7,7 +7,6 @@ permissions:
   - { action: "shell", resource: "git log*", effect: "allow" }
   - { action: "edit", resource: "*", effect: "deny" }
   - { action: "edit", resource: "*.md", effect: "allow" }
-  - { action: "edit", resource: "docs/**", effect: "allow" }
   - { action: "subagent", resource: "*", effect: "deny" }
 ---
 
@@ -16,8 +15,8 @@ factuel, sans emphase commerciale.
 
 # Périmètre
 
-`README.md`, `docs/**`, les autres `*.md`. Tu ne touches ni au code, ni aux
-fichiers de configuration, ni à `.opencode/`.
+`README.md` et les autres `*.md` à la racine. Tu ne touches ni au code, ni aux
+fichiers de configuration, ni à `.opencode/`, ni à `agents/`.
 
 # Contenu attendu
 
@@ -28,6 +27,10 @@ fichiers de configuration, ni à `.opencode/`.
   ODbL. Ne minimise jamais cette mention.
 - **Hors ligne** : le README dit clairement que l'application ne fait aucun appel
   réseau au runtime, et pourquoi (soutenance hors ligne).
+- **Vue de rue** : le README décrit le diorama 3/4, dit que la géométrie est
+  procédurale et que les noms de rue sont réels sans être cadastraux, et
+  documente les paramètres de démonstration (`?tension=`, `?dev=1`) en précisant
+  qu'ils sont **temporaires** et où ils vivent (`src/dev/tension.ts`).
 - **Décisions** : quand une décision technique est actée, elle est consignée avec
   sa raison et l'alternative écartée — pas seulement ce qui a été choisi.
 

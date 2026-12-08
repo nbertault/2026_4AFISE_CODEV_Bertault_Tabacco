@@ -288,8 +288,8 @@ s'éditent pas à la main.
 
 ## 8. Ce qui n'est pas encore fait
 
-- Les SVG de **production** des 12 unités n'existent pas : le pixel art du §7 est une
-  variante de validation, pas l'asset final.
-- Aucune planche de concept « peinte » n'est versionnée : le modèle d'image n'a pas de
-  credentials valides dans l'environnement.
-- Le rendu doit être validé par un test de silhouette à 64 px avant d'être intégré.
+- **SVG de production** : `art/police/gardien_de_la_paix/idle_01.svg` existe (première frame idle, SVG fait main, style PVZ2 **cubique/bloc** + relief dessin, inspiré des éléments du pixel roster git : kepi bloc, grands yeux carrés, torse/poche/ceinture géométriques, palette fermée respectée). Les 11 autres unités n'ont pas encore de SVG de production.
+- **Frames manquantes (gardien)** : `idle_02..08`, `spawn_01..06`, `attaque_01..06`, `touche_01..02`, `mort_01..08`.
+- Aucune planche de concept « peinte » n'est versionnée : le modèle d'image n'a pas de credentials valides dans l'environnement.
+- Le rendu doit être validé par un **test de silhouette noir pur à 64 px** avant d'être intégré (non exécuté ici : outils de rendu/navigateur non disponibles pour cet agent).
+- Le pixel art du §7 reste une variante de validation générée par script, pas l'asset final.

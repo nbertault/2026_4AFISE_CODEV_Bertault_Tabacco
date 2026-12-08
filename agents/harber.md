@@ -33,7 +33,7 @@
 
 ## Milestone courant
 
-- **`design`** (décision du 08/12/2026) : pour le moment, toute PR et toute issue
+- **`design`** — milestone [#3](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/milestone/3), décision du 08/12/2026 : pour le moment, toute PR et toute issue
   ouvertes par Harber y sont rattachées (`gh pr create --base dev --milestone
   "design"`).
 - Exception temporaire à la règle « un milestone = une version » d'`AGENTS.md` ;

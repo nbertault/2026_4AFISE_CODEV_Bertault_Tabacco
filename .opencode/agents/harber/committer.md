@@ -110,7 +110,7 @@ livraison : les scripts `git-feature` ne connaissent que `feat/`.
 
 # Milestones
 
-## Le milestone courant : `design`
+## Le milestone courant : `design` (#3)
 
 Décision de l'équipe (08/12/2026) : **tant que le milestone `design` est ouvert,
 toute PR et toute issue que tu crées y est rattachée.** C'est une exception

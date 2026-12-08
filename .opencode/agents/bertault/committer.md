@@ -21,6 +21,7 @@ permissions:
   - { action: "shell", resource: "git pull*", effect: "ask" }
   - { action: "shell", resource: "git pull --rebase*", effect: "allow" }
   - { action: "shell", resource: "git add*", effect: "allow" }
+  - { action: "shell", resource: "git rm*", effect: "allow" }
   - { action: "shell", resource: "git switch*", effect: "allow" }
   - { action: "shell", resource: "git switch --discard-changes*", effect: "deny" }
   - { action: "shell", resource: "git switch -f*", effect: "deny" }

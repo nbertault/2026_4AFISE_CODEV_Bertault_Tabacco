@@ -25,7 +25,7 @@ en deux commits, pas en deux PR contradictoires.
 
 ## Le milestone courant
 
-Le milestone **`design`** est celui de la période en cours (décision d'équipe du
+Le milestone **`design`** ([#3](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/milestone/3)) est celui de la période en cours (décision d'équipe du
 08/12/2026). Tant qu'il est ouvert, toute PR et toute issue créées par Harber y
 sont rattachées : `gh pr create --base dev --milestone "design"`. C'est une
 exception temporaire à la règle « un milestone = une version » d'`AGENTS.md`.

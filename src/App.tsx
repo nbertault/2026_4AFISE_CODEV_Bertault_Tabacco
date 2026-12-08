@@ -1,38 +1,35 @@
 import { useMemo, useState } from 'react'
 import { GameClock } from './components/GameClock'
+import { StatsBar } from './components/StatsBar'
 import { Legend } from './components/Legend'
 import { ParisMap } from './components/ParisMap'
 import { ZoneList } from './components/ZoneList'
 import { ZonePanel } from './components/ZonePanel'
-import {
-  HOT_TENSION,
-  TENSION_LEVELS,
-  isHotTension,
-  loadMapData,
-  type TensionLevel,
-  type Zone,
-} from './data/zones'
-import { parseDevOptions, resolveTension, type DevOptions } from './dev/tension'
+import { isHotTension, loadMapData, type TensionLevel, type Zone } from './data/zones'
+import { createInitialState } from './game/state'
 import { useGameClock } from './game/useGameClock'
+import { useGameTension } from './game/useGameTension'
 import { StreetView } from './scene/StreetView'
 
 export default function App() {
   const data = useMemo(() => loadMapData(), [])
-  const [devOptions, setDevOptions] = useState<DevOptions>(() =>
-    // TEMPORAIRE — surcharge de tension pour la démonstration.
-    parseDevOptions(typeof window === 'undefined' ? '' : window.location.search),
-  )
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [streetZoneId, setStreetZoneId] = useState<number | null>(null)
+  const game = useMemo(() => createInitialState(), [])
   const gameClock = useGameClock()
+  const zoneIds = useMemo(() => data.zones.map((zone) => zone.id), [data])
+  const gameTension = useGameTension(gameClock.clock, game.stats, zoneIds)
 
+  // La tension ne vient plus des données : elle est dérivée du temps écoulé et
+  // de la confiance. On l'injecte ici pour que le reste de l'interface ne
+  // manipule que des zones prêtes à afficher.
   const zones = useMemo(
     () =>
       data.zones.map((zone) => ({
         ...zone,
-        tension: resolveTension(zone.id, zone.tension, devOptions),
+        tension: gameTension.tension[zone.id] ?? 0,
       })),
-    [data, devOptions],
+    [data, gameTension.tension],
   )
 
   const tensionByZone = useMemo(
@@ -46,12 +43,15 @@ export default function App() {
 
   const selected = zones.find((zone) => zone.id === selectedId) ?? null
 
+  // L'ouverture exige une zone chaude, mais une fois la rue ouverte elle y reste
+  // même si la tension redescend : sinon la dérive du temps éjecterait le joueur
+  // au milieu de sa lecture.
   const streetZone = useMemo(() => {
     if (streetZoneId === null) {
       return null
     }
     const zone: Zone | undefined = zones.find((candidate) => candidate.id === streetZoneId)
-    return zone && isHotTension(zone.tension) ? zone : null
+    return zone ?? null
   }, [zones, streetZoneId])
 
   const openStreet = (id: number) => {
@@ -60,21 +60,6 @@ export default function App() {
       setSelectedId(id)
       setStreetZoneId(id)
     }
-  }
-
-  const setLevelForSelected = (level: TensionLevel) => {
-    if (selectedId === null) {
-      return
-    }
-    setDevOptions((previous) => ({
-      ...previous,
-      global: null,
-      byZone: { ...previous.byZone, [selectedId]: level },
-    }))
-  }
-
-  const setLevelEverywhere = (level: TensionLevel) => {
-    setDevOptions((previous) => ({ ...previous, global: level, byZone: {} }))
   }
 
   return (
@@ -98,12 +83,15 @@ export default function App() {
         </div>
       </header>
 
+      <StatsBar stats={game.stats} />
+
       <main className="board">
         <section className="board__map" aria-label="Carte des arrondissements de Paris">
           <ParisMap
             data={data}
             selectedId={selectedId}
             tensionByZone={tensionByZone}
+            warningZones={gameTension.warnings}
             onSelect={setSelectedId}
             onOpenStreet={openStreet}
           />
@@ -116,6 +104,7 @@ export default function App() {
             <ZoneList
               zones={zones}
               selectedId={selectedId}
+              warningIds={gameTension.warnings}
               onSelect={setSelectedId}
             />
           </section>
@@ -136,43 +125,7 @@ export default function App() {
           <abbr title="Open Database License">ODbL</abbr>
         </span>
 
-        {devOptions.enabled ? (
-          <span className="devtools" aria-label="Réglage de tension, temporaire">
-            <span className="devtools__label">dev</span>
-            {selected ? (
-              <label className="devtools__field">
-                Zone {selected.id.toString().padStart(2, '0')}
-                <select
-                  value={selected.tension}
-                  onChange={(event) =>
-                    setLevelForSelected(Number(event.target.value) as TensionLevel)
-                  }
-                >
-                  {TENSION_LEVELS.map(({ level, label }) => (
-                    <option key={level} value={level}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <span className="devtools__field devtools__field--muted">
-                sélectionnez une zone
-              </span>
-            )}
-            <button type="button" onClick={() => setLevelEverywhere(0)}>
-              Tout calme
-            </button>
-            <button type="button" onClick={() => setLevelEverywhere(HOT_TENSION)}>
-              Tout en tension
-            </button>
-            <button type="button" onClick={() => setLevelEverywhere(3)}>
-              Tout critique
-            </button>
-          </span>
-        ) : (
-          <span className="attrib__note">Fonctionne hors ligne — aucune ressource externe</span>
-        )}
+        <span className="attrib__note">Fonctionne hors ligne — aucune ressource externe</span>
       </footer>
     </div>
   )

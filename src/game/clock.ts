@@ -53,6 +53,18 @@ export function advanceClock(clock: GameClock, minutes: number): GameClock {
   return clockFromTotal(totalMinutes(clock) + step)
 }
 
+/**
+ * Nombre de pas de simulation accomplis depuis le début de la partie.
+ *
+ * On le calcule sur le temps écoulé, jamais sur un compteur d'événements : le
+ * bouton « +1 h » saute de deux pas d'un coup, et un compteur n'en verrait
+ * qu'un seul. Un pas entamé ne compte pas.
+ */
+export function elapsedTicks(clock: GameClock): number {
+  const elapsed = totalMinutes(clock) - totalMinutes(START_CLOCK)
+  return Math.max(0, Math.floor(elapsed / MINUTES_PER_TICK))
+}
+
 /** « 08:30 », « 00:05 ». */
 export function formatClock(clock: GameClock): string {
   const hours = Math.floor(clock.minutes / 60)

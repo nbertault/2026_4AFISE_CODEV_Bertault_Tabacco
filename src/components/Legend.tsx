@@ -12,6 +12,11 @@ export function Legend() {
           </li>
         ))}
       </ul>
+      {/* Le clignotement est une annonce, pas un niveau : il se lit à part. */}
+      <p className="legend__hint">
+        <span className="legend__blink" aria-hidden="true" />
+        Zone qui clignote : changement annoncé par le renseignement
+      </p>
     </div>
   )
 }

@@ -57,6 +57,16 @@ tirage à graine fixe. Une même partie se rejoue donc à l'identique, et une pa
 de l'horloge fige la carte. Il n'y a plus de paramètre d'URL pour forcer un
 niveau.
 
+### Régler l'équilibrage
+
+Toutes les valeurs de jeu sont réunies dans **`src/game/balance.ts`** : valeurs de
+départ, bornes, probabilités, avance maximale, graine, pas de simulation et heure
+de départ. Les modules de `src/game/` les lisent, les tests en dérivent leurs
+bornes : aucun de ces nombres n'est recopié ailleurs. Modifier ce fichier est un
+réglage, pas une règle — il ne demande pas de rouvrir un milestone. Si un test
+casse après une modification, c'est que la nouvelle valeur sort des invariants
+documentés dans le fichier.
+
 ## Où vit le code
 
 `main` contient la documentation et les conventions du projet. L'application

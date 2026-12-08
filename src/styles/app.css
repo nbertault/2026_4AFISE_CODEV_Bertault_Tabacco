@@ -11,6 +11,11 @@
   --t1: #3a7d5c;
   --t2: #c98a2b;
   --t3: #b34747;
+  /* Variantes claires, réservées au texte : les couleurs de carte n'atteignent
+     pas le contraste AA sur le fond sombre. */
+  --t1-text: #4f9d75;
+  --t2-text: #e0a63f;
+  --t3-text: #d45d5d;
   --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -44,7 +49,7 @@ h2 {
 
 .app {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   height: 100%;
   min-height: 100%;
 }
@@ -152,6 +157,103 @@ h2 {
   outline-offset: 2px;
 }
 
+/* ---------- Statistiques du joueur ---------- */
+
+.stats {
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.stats__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.75rem;
+  margin: 0;
+}
+
+.stats__item {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1 1 13rem;
+  min-width: 11rem;
+}
+
+.stats__term {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.stats__label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.stats__note {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.85;
+}
+
+.stats__readout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.stats__value {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.stats__level {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.stats__gauge {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: center;
+  height: 4px;
+  background: var(--line);
+}
+
+.stats__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--line-strong);
+}
+
+.stats__item[data-level='faible'] .stats__fill {
+  background: var(--t3);
+}
+
+.stats__item[data-level='moyen'] .stats__fill {
+  background: var(--t2);
+}
+
+.stats__item[data-level='solide'] .stats__fill {
+  background: var(--accent);
+}
+
+.stats__item[data-level='excellent'] .stats__fill {
+  background: var(--t1);
+}
+
+@media (max-width: 1100px) {
+  .stats__note {
+    display: none;
+  }
+}
+
 /* ---------- Légende ---------- */
 
 .legend {
@@ -208,6 +310,26 @@ h2 {
 
 .legend__item[data-level='3'] .legend__swatch {
   background: var(--t3);
+}
+
+.legend__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  max-width: 17rem;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+
+.legend__blink {
+  flex: 0 0 auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: warning-blink 1.1s ease-in-out infinite;
 }
 
 /* ---------- Plateau ---------- */
@@ -508,6 +630,68 @@ h2 {
   color: var(--text);
 }
 
+.zone-list__tension {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.zone-list__tension[data-level='1'] {
+  color: var(--t1-text);
+}
+
+.zone-list__tension[data-level='2'] {
+  color: var(--t2-text);
+}
+
+.zone-list__tension[data-level='3'] {
+  color: var(--t3-text);
+}
+
+/* Pastille d'annonce, à côté du niveau de tension. */
+.zone-list__warning {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: warning-blink 1.1s ease-in-out infinite;
+}
+
+@keyframes warning-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Avertissement sur la carte : le chemin SVG pulse, sans rendu React. */
+.zone-warning {
+  stroke: var(--accent);
+  animation: warning-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes warning-pulse {
+  0%,
+  100% {
+    stroke-width: 1.6;
+    stroke-opacity: 1;
+  }
+
+  50% {
+    stroke-width: 3.4;
+    stroke-opacity: 0.35;
+  }
+}
+
 /* ---------- Vue de rue ---------- */
 
 .street-view {
@@ -668,52 +852,7 @@ h2 {
   color: var(--text-dim);
 }
 
-/* ---------- Bandeau de réglage (temporaire) ---------- */
-
-.devtools {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.devtools__label {
-  padding: 0.05rem 0.35rem;
-  border: 1px solid var(--line-strong);
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.devtools__field {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-}
-
-.devtools__field--muted {
-  color: var(--line-strong);
-}
-
-.devtools select,
-.devtools button {
-  padding: 0.12rem 0.35rem;
-  border: 1px solid var(--line);
-  background: var(--panel-2);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  cursor: pointer;
-}
-
-.devtools button:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+/* ---------- Pied de page ---------- */
 
 /* ---------- Pied de page ---------- */
 
@@ -765,5 +904,17 @@ h2 {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Sans animation, le clignotement disparaîtrait : l'annonce passe alors par
+     un trait plein plus épais et une pastille fixe. L'information survit. */
+  .zone-warning {
+    stroke-width: 3 !important;
+    stroke-opacity: 1 !important;
+  }
+
+  .zone-list__warning {
+    opacity: 1 !important;
+    box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.35);
   }
 }

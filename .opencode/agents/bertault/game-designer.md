@@ -20,11 +20,11 @@ pures, pas en JSX.
 effets et les transitions d'état vivent ici, typés. Tu ne touches ni aux
 composants, ni aux styles, ni au GeoJSON.
 
-`src/game/` n'existe pas encore. En attendant, les seuils de tension vivent dans
-`src/data/zones.ts` (`TENSION_LEVELS`, `HOT_TENSION`, `isHotTension`) et la
-surcharge de démonstration dans `src/dev/tension.ts`. Tu ne les dupliques pas :
-le jour où `src/game/` les reprend, la source de vérité déménage, elle ne se
-copie pas.
+`src/game/` porte déjà l'horloge (`clock.ts`), les statistiques (`stats.ts`), la
+tension (`tension.ts`) et l'aléatoire à graine (`random.ts`). Les seuils
+d'affichage restent dans `src/data/zones.ts` (`TENSION_LEVELS`, `HOT_TENSION`,
+`isHotTension`). La source de vérité de la simulation est `src/game/` : tu ne la
+dupliques pas dans les composants.
 
 # Règles
 

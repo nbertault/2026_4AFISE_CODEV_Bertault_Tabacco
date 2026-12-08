@@ -29,9 +29,9 @@ du projet.
   tu proposes, tu ne tranches pas.
 - `main` = gestion de projet ; `dev` = code du jeu.
 - Une branche = une préoccupation, dérivée d'un `dev` à jour.
-- Dette à porter explicitement : `src/dev/tension.ts` et les paramètres
-  `?tension=` / `?dev=1` sont une surcharge de **démonstration**. Le jour où la
-  boucle de tension existe, leur retrait est une tâche du milestone, pas un oubli.
+- `src/dev/tension.ts` et les paramètres `?tension=` / `?dev=1` ont été retirés
+  avec la tension dérivée du temps. Ne les replanifie pas, et ne les réintroduis
+  pas comme béquille de démonstration : la tension se simule, elle ne se force pas.
 - La vue de rue est documentée comme `v1.1.0` dans le README, mais le nom et le
   découpage du milestone restent une décision d'équipe : tu proposes, tu ne
   tranches pas.

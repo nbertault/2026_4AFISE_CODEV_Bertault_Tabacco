@@ -28,9 +28,11 @@ fichiers de configuration, ni à `.opencode/`, ni à `agents/`.
 - **Hors ligne** : le README dit clairement que l'application ne fait aucun appel
   réseau au runtime, et pourquoi (soutenance hors ligne).
 - **Vue de rue** : le README décrit le diorama 3/4, dit que la géométrie est
-  procédurale et que les noms de rue sont réels sans être cadastraux, et
-  documente les paramètres de démonstration (`?tension=`, `?dev=1`) en précisant
-  qu'ils sont **temporaires** et où ils vivent (`src/dev/tension.ts`).
+  procédurale et que les noms de rue sont réels sans être cadastraux.
+- **Tension et temps** : le README dit que la tension dérive de l'horloge, que la
+  confiance pilote les probabilités, que les effectifs restent hors de l'équation
+  et que le renseignement règle l'avance de l'annonce. Les paramètres d'URL de
+  démonstration (`?tension=`, `?dev=1`) ont disparu : ne les documente pas.
 - **Décisions** : quand une décision technique est actée, elle est consignée avec
   sa raison et l'alternative écartée — pas seulement ce qui a été choisi.
 

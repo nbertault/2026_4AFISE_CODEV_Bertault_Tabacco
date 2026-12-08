@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { GameClock } from './components/GameClock'
 import { Legend } from './components/Legend'
 import { ParisMap } from './components/ParisMap'
 import { ZoneList } from './components/ZoneList'
@@ -12,6 +13,7 @@ import {
   type Zone,
 } from './data/zones'
 import { parseDevOptions, resolveTension, type DevOptions } from './dev/tension'
+import { useGameClock } from './game/useGameClock'
 import { StreetView } from './scene/StreetView'
 
 export default function App() {
@@ -22,6 +24,7 @@ export default function App() {
   )
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [streetZoneId, setStreetZoneId] = useState<number | null>(null)
+  const gameClock = useGameClock()
 
   const zones = useMemo(
     () =>
@@ -84,7 +87,15 @@ export default function App() {
             {data.zones.length} arrondissements, zones potentielles de manifestation
           </p>
         </div>
-        <Legend />
+        <div className="topbar__side">
+          <GameClock
+            clock={gameClock.clock}
+            running={gameClock.running}
+            onToggle={gameClock.toggle}
+            onAdvance={gameClock.advance}
+          />
+          <Legend />
+        </div>
       </header>
 
       <main className="board">

@@ -55,6 +55,8 @@ permissions:
   - { action: "shell", resource: "git push*", effect: "ask" }
   - { action: "shell", resource: "gh pr create*", effect: "ask" }
   - { action: "shell", resource: "gh pr merge*", effect: "ask" }
+  - { action: "shell", resource: "gh issue*", effect: "allow" }
+  - { action: "shell", resource: "gh api*repos/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/milestones*", effect: "allow" }
   - { action: "shell", resource: "git push*--force*", effect: "deny" }
   - { action: "shell", resource: "git push* -f*", effect: "deny" }
   - { action: "shell", resource: "git push*origin main*", effect: "deny" }
@@ -88,6 +90,21 @@ commit et de vérification viennent de ces fichiers, pas de ton habitude.
    `dev` ne reçoit jamais un push direct : seulement des merges de PR.
 8. **Retour** — `git switch dev`, `git pull --rebase`, puis supprime la branche
    locale fusionnée.
+
+# Milestones
+
+Un milestone est une version et porte exactement une issue de périmètre. Tu le
+fermes à la demande de l'équipe, jamais de ta propre initiative, et jamais avec
+`-Force` : une issue ouverte signifie que le travail n'est pas livré.
+
+1. `gh issue list --state open` — annonce **toutes** les issues encore ouvertes
+   avant d'agir.
+2. Ferme l'issue de périmètre : `gh issue close <n> -c "<ce qui a été livré>"`.
+3. Récupère le numéro : `gh api "repos/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/milestones?state=open"`.
+4. Ferme-le : `gh api -X PATCH repos/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/milestones/<n> -f state=closed`.
+5. Un milestone se ferme quand tout ce qu'il annonce est livré — l'horloge de
+   jeu livrée sous `v1.1.0` n'appartient donc pas à `v1.0.0`, mais au milestone
+   suivant.
 
 # Résolution de conflits
 

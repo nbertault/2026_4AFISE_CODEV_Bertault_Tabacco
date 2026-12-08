@@ -73,12 +73,12 @@ la phase d'intégration n'est pas commencée, et `src/data/` appartient à Nolha
 
 ## Références visuelles (externes)
 
-Liens de référence pour caler le style des sprites (inspiration/annotation seulement — **aucun asset importé** dans le dépôt, et la licence de chaque pack doit être vérifiée avant tout usage) :
+Le style des sprites s'inspire des références suivantes (inspiration/annotation seulement — **aucun asset importé** dans le dépôt, et la licence de chaque pack doit être vérifiée avant tout usage) :
 
 | Cible | Référence | Annotation |
 | --- | --- | --- |
-| Manifestants | <https://free-game-assets.itch.io/free-homeless-character-sprite-sheets-pixel-art> | Base de référence pour les sprites de manifestants (silhouette civile, posture, lisibilité pixel art). À adapter au style du projet (pas d'import direct). |
-| Policiers | <https://free-game-assets.itch.io/swat-2d-pixel-art-character-sprite-pack> | Base de référence pour les sprites policiers/SWAT (équipement, posture, gabarit). À adapter à la direction artistique du projet et à la palette fermée. |
+| Policiers | <https://free-game-assets.itch.io/swat-2d-pixel-art-character-sprite-pack> | Le style des policiers s'inspire de ce pack (équipement, posture, gabarit SWAT). À adapter à la direction artistique du projet et à la palette fermée (pas d'import direct). |
+| Manifestants | <https://free-game-assets.itch.io/free-homeless-character-sprite-sheets-pixel-art> | Le style des manifestants s'inspire de ce pack (silhouette civile, posture, lisibilité pixel art). À adapter au style du projet (pas d'import direct). |
 
 ## Suite logique
 

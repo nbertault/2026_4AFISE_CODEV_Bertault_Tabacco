@@ -40,3 +40,6 @@ desktop.ini
 
 # Artefacts Docker
 *.tar
+
+# Équipe d'agents OpenCode de Nolhan — locale, hors dépôt partagé
+.opencode/agents/bertault/

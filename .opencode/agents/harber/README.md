@@ -8,7 +8,7 @@ collision avec les agents globaux ni avec ceux de Nolhan (`bertault/…`).
 
 | Agent | Rôle | Git |
 | --- | --- | --- |
-| `harber/committer` | branches, commits, conflits, push, PR vers `dev`, milestones | `commit` en `ask` (aperçu obligatoire) ; `push`, `gh pr create`, `gh pr merge`, `gh api` en `ask` ; force-push et push direct sur `dev`/`main` interdits |
+| `harber/committer` | branches, commits, conflits, push, PR vers `dev`, milestones | `commit` autorisé (aperçu obligatoire avant exécution) ; `--no-verify` interdit ; `push`, `gh pr create`, `gh pr merge`, `gh api` en `ask` ; force-push et push direct sur `dev`/`main` interdits |
 | `harber/character-designer` | silhouettes, sprites et fiches des personnages et de leurs props | lecture seule ; il affiche les commandes `git` utiles mais ne commite jamais |
 
 Le changement d'agent primaire **conserve la session** : le committer voit le

@@ -34,7 +34,8 @@ permissions:
   - { action: "shell", resource: "git checkout --theirs*", effect: "allow" }
   - { action: "shell", resource: "git restore*", effect: "ask" }
   - { action: "shell", resource: "git diff --check*", effect: "allow" }
-  - { action: "shell", resource: "git commit*", effect: "ask" }
+  - { action: "shell", resource: "git commit*", effect: "allow" }
+  - { action: "shell", resource: "git commit*--no-verify*", effect: "deny" }
   - { action: "shell", resource: "npm run build*", effect: "allow" }
   - { action: "shell", resource: "npm run lint*", effect: "allow" }
   - { action: "shell", resource: "npm run test*", effect: "allow" }
@@ -77,11 +78,11 @@ Ces fichiers décident, pas ton habitude.
    t'arrêtes et tu rapportes la sortie exacte. Pas de commit sur un portail rouge.
 3. **Aperçu obligatoire** — avant d'appeler `git commit`, tu affiches dans la
    conversation : la branche cible, la liste des fichiers indexés
-   (`git diff --cached --stat`) et le message proposé. La boîte d'approbation ne
-   montre que la commande : sans cet aperçu, l'humain valide à l'aveugle.
-4. **Attente** — `git commit` est en `ask`. Un refus ou une correction demandée =
-   tu modifies le staging ou le message, tu représentes l'aperçu, tu redemandes.
-   Jamais de nouvelle tentative pour « forcer » un refus.
+   (`git diff --cached --stat`) et le message proposé. Cet aperçu reste
+   obligatoire même si la permission de commit est accordée.
+4. **Commit** — l'aperçu a été montré (étape 3). Tu peux exécuter `git commit`.
+   Si l'humain a demandé une correction avant l'exécution, tu modifies le staging
+   ou le message, tu représentes l'aperçu, puis tu commites.
 5. **Après accord** — tu rapportes le hash court, le message, et ce qui reste dans
    le working tree.
 

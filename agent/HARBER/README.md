@@ -71,6 +71,15 @@ la phase d'intégration n'est pas commencée, et `src/data/` appartient à Nolha
 - `src/data/`, `src/components/ParisMap.tsx` et les fichiers Docker : intacts.
 - Pas de ressource distante : les outils sont locaux, les données sont versionnées.
 
+## Références visuelles (externes)
+
+Liens de référence pour caler le style des sprites (inspiration/annotation seulement — **aucun asset importé** dans le dépôt, et la licence de chaque pack doit être vérifiée avant tout usage) :
+
+| Cible | Référence | Annotation |
+| --- | --- | --- |
+| Manifestants | <https://free-game-assets.itch.io/free-homeless-character-sprite-sheets-pixel-art> | Base de référence pour les sprites de manifestants (silhouette civile, posture, lisibilité pixel art). À adapter au style du projet (pas d'import direct). |
+| Policiers | <https://free-game-assets.itch.io/swat-2d-pixel-art-character-sprite-pack> | Base de référence pour les sprites policiers/SWAT (équipement, posture, gabarit). À adapter à la direction artistique du projet et à la palette fermée. |
+
 ## Suite logique
 
 1. Valider les 3 décisions ci-dessus.

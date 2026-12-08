@@ -1,0 +1,172 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: square; }
+      .base { fill: #2B3A67; }
+      .shadow { fill: #1E2A4A; }
+      .accent { fill: #4C8DBF; }
+      .white { fill: #F2F4F8; }
+      .ink { fill: #14161B; }
+      .skin { fill: #F2F4F8; }
+    </style>
+  </defs>
+
+  <!-- LAYER: fx (idle = vide) -->
+  <g id="fx"></g>
+
+  <!-- LAYER: prop (matraque, boite 96x48 ancree main droite) -->
+  <g id="prop">
+    <!-- laniere -->
+    <path d="M 80 182 L 76 190 L 78 198" class="c" />
+    <!-- manche -->
+    <rect x="74" y="168" width="16" height="30" rx="2" class="ink" />
+    <rect x="76" y="170" width="4" height="26" rx="1" class="shadow" />
+    <!-- baton (forme cubique) -->
+    <path d="M 16 174 L 76 174 L 78 178 L 78 194 L 76 198 L 16 198 L 12 192 L 12 180 Z" class="white" />
+    <path d="M 16 186 L 76 186 L 78 194 L 76 198 L 16 198 L 12 192 Z" class="shadow" />
+    <path d="M 20 178 L 58 178" class="c" />
+    <path d="M 16 174 L 76 174 L 78 178 L 78 194 L 76 198 L 16 198 L 12 192 L 12 180 Z" class="c" />
+  </g>
+
+  <!-- LAYER: tete -->
+  <g id="tete">
+    <!-- cou -->
+    <rect x="114" y="132" width="28" height="20" class="skin" />
+    <path d="M 128 132 L 128 152" class="c" />
+    <rect x="114" y="132" width="28" height="20" class="c" />
+
+    <!-- oreille gauche -->
+    <rect x="72" y="94" width="8" height="14" rx="2" class="skin" />
+    <path d="M 75 98 L 75 104" class="c" />
+    <rect x="72" y="94" width="8" height="14" rx="2" class="c" />
+
+    <!-- tete (bloc cubique, coins legerement chanfreines) -->
+    <path d="M 84 58 L 172 58 L 180 66 L 180 126 L 172 140 L 148 148 L 108 148 L 84 140 L 76 126 L 76 66 Z" class="skin" />
+    <!-- ombre cote droit du visage -->
+    <path d="M 128 58 L 172 58 L 180 66 L 180 126 L 172 140 L 148 148 L 128 148 Z" class="white" />
+    <path d="M 156 70 L 168 82 L 168 118 L 156 132" class="c" />
+    <!-- contour tete -->
+    <path d="M 84 58 L 172 58 L 180 66 L 180 126 L 172 140 L 148 148 L 108 148 L 84 140 L 76 126 L 76 66 Z" class="c" />
+
+    <!-- kepi cubique (inspire du pixel git: large bloc + visiere) -->
+    <path d="M 72 56 L 184 56 L 188 64 L 188 82 L 68 82 L 68 64 Z" class="base" />
+    <path d="M 128 56 L 184 56 L 188 64 L 188 82 L 128 82 Z" class="shadow" />
+    <!-- bandeau kepi -->
+    <rect x="68" y="74" width="120" height="10" class="shadow" />
+    <!-- visiere (accent unique) -->
+    <path d="M 62 84 L 194 84 L 198 90 L 190 96 L 66 96 L 58 90 Z" class="accent" />
+    <!-- ecusson -->
+    <rect x="122" y="60" width="12" height="12" rx="1" class="white" />
+    <rect x="125" y="63" width="6" height="6" rx="1" class="accent" />
+    <!-- contours kepi -->
+    <path d="M 72 56 L 184 56 L 188 64 L 188 82 L 68 82 L 68 64 Z" class="c" />
+    <path d="M 62 84 L 194 84 L 198 90 L 190 96 L 66 96 L 58 90 Z" class="c" />
+    <rect x="122" y="60" width="12" height="12" rx="1" class="c" />
+
+    <!-- sourcils blocs -->
+    <path d="M 90 98 L 118 94 L 118 100 L 90 102 Z" class="ink" />
+    <path d="M 138 94 L 166 98 L 166 102 L 138 100 Z" class="ink" />
+
+    <!-- yeux (grands, style PVZ2, carres adoucis) -->
+    <rect x="90" y="102" width="28" height="24" rx="4" class="white" />
+    <rect x="138" y="102" width="28" height="24" rx="4" class="white" />
+    <rect x="90" y="102" width="28" height="24" rx="4" class="c" />
+    <rect x="138" y="102" width="28" height="24" rx="4" class="c" />
+    <!-- pupilles (regard gauche) -->
+    <rect x="94" y="108" width="10" height="12" rx="2" class="ink" />
+    <rect x="142" y="108" width="10" height="12" rx="2" class="ink" />
+    <!-- reflets -->
+    <rect x="95" y="109" width="3" height="3" rx="1" class="white" />
+    <rect x="143" y="109" width="3" height="3" rx="1" class="white" />
+
+    <!-- nez cubique -->
+    <path d="M 126 104 L 122 122 L 132 124 L 132 118" class="c" />
+    <!-- bouche -->
+    <path d="M 116 134 L 124 138 L 132 138 L 140 134" class="c" />
+    <!-- menton -->
+    <path d="M 122 144 L 134 144" class="c" />
+  </g>
+
+  <!-- LAYER: corps -->
+  <g id="corps">
+    <!-- col uniforme -->
+    <path d="M 112 148 L 128 166 L 144 148 L 146 158 L 128 174 L 110 158 Z" class="white" />
+    <path d="M 112 148 L 128 166 L 144 148 L 146 158 L 128 174 L 110 158 Z" class="c" />
+    <path d="M 128 166 L 128 174" class="c" />
+
+    <!-- torse bloc (cubique) -->
+    <path d="M 86 152 L 110 148 L 128 174 L 146 148 L 170 152 L 176 176 L 174 224 L 82 224 L 80 176 Z" class="base" />
+    <path d="M 128 174 L 146 148 L 170 152 L 176 176 L 174 224 L 128 224 Z" class="shadow" />
+    <!-- plis / structure veste -->
+    <path d="M 128 174 L 128 224" class="c" />
+    <path d="M 86 176 L 170 176" class="c" />
+    <!-- poche poitrine gauche -->
+    <rect x="92" y="182" width="24" height="18" rx="1" class="base" />
+    <rect x="92" y="182" width="24" height="6" rx="1" class="shadow" />
+    <rect x="92" y="182" width="24" height="18" rx="1" class="c" />
+    <!-- poche poitrine droite -->
+    <rect x="140" y="182" width="24" height="18" rx="1" class="shadow" />
+    <rect x="140" y="182" width="24" height="6" rx="1" class="ink" />
+    <rect x="140" y="182" width="24" height="18" rx="1" class="c" />
+    <!-- boutons -->
+    <rect x="125" y="184" width="6" height="6" rx="1" class="white" />
+    <rect x="125" y="198" width="6" height="6" rx="1" class="white" />
+    <rect x="125" y="212" width="6" height="6" rx="1" class="white" />
+    <rect x="125" y="184" width="6" height="6" rx="1" class="c" />
+    <rect x="125" y="198" width="6" height="6" rx="1" class="c" />
+    <rect x="125" y="212" width="6" height="6" rx="1" class="c" />
+    <!-- contour torse -->
+    <path d="M 86 152 L 110 148 L 128 174 L 146 148 L 170 152 L 176 176 L 174 224 L 82 224 L 80 176 Z" class="c" />
+
+    <!-- epaulettes cubiques -->
+    <path d="M 80 156 L 104 146 L 116 154 L 112 166 L 84 172 Z" class="base" />
+    <path d="M 176 156 L 152 146 L 140 154 L 144 166 L 172 172 Z" class="shadow" />
+    <path d="M 80 156 L 104 146 L 116 154 L 112 166 L 84 172 Z" class="c" />
+    <path d="M 176 156 L 152 146 L 140 154 L 144 166 L 172 172 Z" class="c" />
+
+    <!-- bras droit (vers matraque) -->
+    <path d="M 84 164 L 66 170 L 56 190 L 74 200 L 86 182 L 94 174 Z" class="base" />
+    <path d="M 84 164 L 66 170 L 60 184 L 76 190 L 88 174 Z" class="shadow" />
+    <path d="M 84 164 L 66 170 L 56 190 L 74 200 L 86 182 L 94 174 Z" class="c" />
+    <!-- manchette -->
+    <rect x="54" y="186" width="24" height="12" rx="1" class="white" />
+    <rect x="54" y="186" width="24" height="12" rx="1" class="c" />
+    <!-- main droite grosse (bloc) -->
+    <path d="M 48 194 L 74 194 L 78 202 L 76 216 L 64 222 L 48 220 L 40 210 L 42 200 Z" class="white" />
+    <path d="M 56 202 L 56 216 M 64 202 L 66 216" class="c" />
+    <path d="M 48 194 L 74 194 L 78 202 L 76 216 L 64 222 L 48 220 L 40 210 L 42 200 Z" class="c" />
+
+    <!-- bras gauche -->
+    <path d="M 172 164 L 186 174 L 190 194 L 172 202 L 162 184 L 162 172 Z" class="shadow" />
+    <path d="M 172 164 L 186 174 L 190 194 L 172 202 L 162 184 L 162 172 Z" class="c" />
+    <path d="M 168 196 L 188 196 L 190 208 L 182 216 L 168 214 L 164 206 Z" class="shadow" />
+    <path d="M 168 196 L 188 196 L 190 208 L 182 216 L 168 214 L 164 206 Z" class="c" />
+
+    <!-- ceinture -->
+    <rect x="82" y="220" width="92" height="12" class="ink" />
+    <rect x="122" y="218" width="12" height="16" rx="1" class="white" />
+    <rect x="125" y="221" width="6" height="10" rx="1" class="ink" />
+    <rect x="82" y="220" width="92" height="12" class="c" />
+    <!-- poche ceinture -->
+    <rect x="90" y="222" width="18" height="14" rx="1" class="shadow" />
+    <rect x="90" y="222" width="18" height="14" rx="1" class="c" />
+    <!-- radio/accroche -->
+    <rect x="152" y="218" width="10" height="16" rx="1" class="shadow" />
+    <rect x="152" y="218" width="10" height="16" rx="1" class="c" />
+
+    <!-- jambes cubiques -->
+    <path d="M 98 232 L 124 232 L 122 252 L 96 252 Z" class="base" />
+    <path d="M 132 232 L 158 232 L 160 252 L 134 252 Z" class="shadow" />
+    <!-- plis genoux -->
+    <path d="M 100 242 L 120 242" class="c" />
+    <path d="M 136 242 L 156 242" class="c" />
+    <path d="M 98 232 L 124 232 L 122 252 L 96 252 Z" class="c" />
+    <path d="M 132 232 L 158 232 L 160 252 L 134 252 Z" class="c" />
+
+    <!-- bottes bloc -->
+    <path d="M 90 250 L 124 252 L 126 256 L 88 256 Z" class="ink" />
+    <path d="M 132 252 L 166 250 L 168 256 L 130 256 Z" class="ink" />
+    <path d="M 90 250 L 124 252 L 126 256 L 88 256 Z" class="c" />
+    <path d="M 132 252 L 166 250 L 168 256 L 130 256 Z" class="c" />
+  </g>
+</svg>

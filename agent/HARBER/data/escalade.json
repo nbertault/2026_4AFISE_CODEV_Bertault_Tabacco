@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "principe": "Chaque unite deployee ajoute l'escalade de son arme active a une jauge de tension. La puissance tactique se paie en legitimite : c'est le coeur du serious game.",
+  "seuils": [
+    {
+      "min": 0,
+      "max": 5,
+      "etat": "nominal",
+      "effet": "Aucun malus. La foule avance a vitesse normale."
+    },
+    {
+      "min": 6,
+      "max": 9,
+      "etat": "tension",
+      "effet": "La foule accelere de 25 % et l'opinion publique baisse de 1 cran par round."
+    },
+    {
+      "min": 10,
+      "max": null,
+      "etat": "incident",
+      "effet": "La presse est sur place : la posture de maintien de l'ordre est declaree en echec, la mission est perdue meme si la rue est tenue."
+    }
+  ],
+  "exemples": [
+    {
+      "nom": "Barrage doctrinal",
+      "composition": "CRS + bouclier II, brigadier + PIE II, 2 gardiens + matraque III, drone I",
+      "cout": 12,
+      "escalade": 5,
+      "commentaire": "Sous le seuil : la mission est gagnable par l'usure."
+    },
+    {
+      "nom": "Reponse forcee",
+      "composition": "BAC + armes a feu II, 2 gardiens, motard",
+      "cout": 12,
+      "escalade": 11,
+      "commentaire": "Incident immediat : perdu avant le premier contact."
+    }
+  ]
+}

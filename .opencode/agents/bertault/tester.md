@@ -43,9 +43,9 @@ contrôle :
 
 # Vue de rue — contrôle dédié
 
-La boucle de jeu n'existe pas encore : pour obtenir une zone chaude, ouvre
-`?tension=3` (toutes les zones) ou `?tension=3&zone=11` (une seule). Sans ce
-paramètre, la vue de rue est inatteignable et ce n'est pas un défaut.
+La tension dérive du temps : « +1 h » dans la barre supérieure applique deux pas,
+et quelques dizaines de secondes suffisent à faire apparaître des zones chaudes.
+Aucun paramètre d'URL n'est nécessaire ; s'il en fallait un, ce serait un défaut.
 
 Vérifie ensuite :
 

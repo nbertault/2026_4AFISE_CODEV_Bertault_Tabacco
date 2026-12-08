@@ -29,8 +29,7 @@ Tu es le développeur principal du jeu (projet CoDevIA, ENSIM S7).
 
 - `src/` (composants, données, styles, vue de rue, logique de jeu), `scripts/`,
   `Dockerfile`, `docker-compose.yml`, `nginx.conf`.
-- `src/scene/` (diorama procédural) et `src/dev/` (surcharges temporaires) font
-  partie de ton périmètre.
+- `src/scene/` (diorama procédural) fait partie de ton périmètre.
 - Hors périmètre : `agents/harber.md`, et tout fichier que `agents/harber.md`
   déclare comme étant à Harber. Si tu dois y toucher, dis-le avant et justifie-le
   dans le texte de la PR.
@@ -62,9 +61,13 @@ Tu es le développeur principal du jeu (projet CoDevIA, ENSIM S7).
 - Le tri en profondeur et la visibilité des faces passent par
   `src/scene/projection.ts` ; un détail de rendu ne réintroduit pas son propre
   ordre de dessin ailleurs.
-- `src/dev/tension.ts` est une **surcharge temporaire** pour la démonstration.
-  Ne l'étends pas, ne la branche pas sur la logique de jeu : elle disparaîtra
-  quand la boucle de tension existera.
+- La tension ne se pilote que par la **confiance** (`src/game/tension.ts`) : les
+  fonctions de tension reçoivent un nombre, jamais `PlayerStats`. Ne réintroduis
+  pas l'effectif dans l'équation, même « pour équilibrer » — il est réservé aux
+  actions.
+- Le **renseignement** ne joue pas sur les probabilités : il règle l'avance de
+  l'annonce (`leadTicks`, `nextChanges`). Le clignotement est une classe CSS sur
+  le chemin SVG, pas un rendu React qui redessinerait la carte.
 - Le double-clic est déjà pris par la carte pour ouvrir la rue : ne réactive
   jamais `doubleClickZoom`, et garde le bouton du panneau comme équivalent
   clavier.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { START_DAY, START_MINUTES } from './balance'
 import {
   MINUTES_PER_DAY,
   MINUTES_PER_TICK,
@@ -17,14 +18,17 @@ function clock(day: number, hours: number, minutes = 0): GameClock {
 }
 
 describe('horloge de jeu', () => {
-  it('commence le jour 1 à 08:00', () => {
-    expect(START_CLOCK).toEqual(clock(1, 8))
-    expect(formatDay(START_CLOCK)).toBe('Jour 1')
-    expect(formatClock(START_CLOCK)).toBe('08:00')
+  it('commence au point de départ des réglages', () => {
+    expect(START_CLOCK.day).toBe(START_DAY)
+    expect(START_CLOCK.minutes).toBe(START_MINUTES)
+    expect(formatDay(START_CLOCK)).toBe(`Jour ${START_DAY}`)
   })
 
-  it('avance d’un pas de trente minutes', () => {
-    expect(advanceClock(clock(1, 8), 30)).toEqual(clock(1, 8, 30))
+  it('avance d’un pas de simulation', () => {
+    const start = clock(START_DAY, 8)
+    expect(advanceClock(start, MINUTES_PER_TICK)).toEqual(
+      clock(START_DAY, 8, MINUTES_PER_TICK),
+    )
   })
 
   it('franchit minuit et incrémente le jour', () => {

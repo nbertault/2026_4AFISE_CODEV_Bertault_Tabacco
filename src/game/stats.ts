@@ -3,10 +3,13 @@
  *
  * Trois jauges bornées, décrites par des fonctions pures : la simulation se
  * teste sans React et sans navigateur, et l'interface ne fait que les lire.
+ *
+ * Les valeurs réglables vivent dans `balance.ts`, pas ici.
  */
 
-export const STAT_MIN = 0
-export const STAT_MAX = 100
+import { INITIAL_STAT_VALUES, STAT_MAX, STAT_MIN } from './balance'
+
+export { STAT_MAX, STAT_MIN } from './balance'
 
 export type StatId = 'effectifs' | 'confiance' | 'renseignement'
 
@@ -16,12 +19,8 @@ export interface PlayerStats {
   readonly renseignement: number
 }
 
-/** Départ de partie : tout est engagé, la confiance est neutre, on sait peu. */
-export const INITIAL_STATS: PlayerStats = Object.freeze({
-  effectifs: 100,
-  confiance: 50,
-  renseignement: 25,
-})
+/** Départ de partie, recopié depuis les réglages. */
+export const INITIAL_STATS: PlayerStats = Object.freeze({ ...INITIAL_STAT_VALUES })
 
 export const STAT_IDS: readonly StatId[] = ['effectifs', 'confiance', 'renseignement']
 

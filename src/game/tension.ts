@@ -1,6 +1,17 @@
 import type { TensionLevel } from '../data/zones'
+import {
+  CALM_AT_FULL,
+  CALM_AT_ZERO,
+  DEFAULT_SEED,
+  ESCALATION_AT_FULL,
+  ESCALATION_AT_ZERO,
+  LEAD_MAX,
+  TENSION_MAX,
+} from './balance'
 import { randomFor } from './random'
 import { clampStat } from './stats'
+
+export { DEFAULT_SEED, LEAD_MAX, TENSION_MAX }
 
 /**
  * Tension des arrondissements.
@@ -16,32 +27,14 @@ import { clampStat } from './stats'
  * d'ailleurs qu'un nombre, jamais les statistiques complètes, pour que cette
  * séparation ne puisse pas être contournée par inadvertance.
  *
+ * Les valeurs réglables vivent dans `balance.ts` ; ce module ne fait que les
+ * appliquer.
+ *
  * Tout est pur et à graine fixe : une partie se rejoue à l'identique.
  */
 
 /** Tension par zone. Une zone absente de la table est considérée au calme. */
 export type TensionMap = Readonly<Record<number, TensionLevel | undefined>>
-
-/** Cran maximum d'une zone. */
-export const TENSION_MAX: TensionLevel = 3
-
-/** Graine par défaut, figée pour que la démonstration soit reproductible. */
-export const DEFAULT_SEED = 20_261_208
-
-/** Probabilité de montée quand la confiance est nulle. */
-const ESCALATION_AT_ZERO = 0.18
-
-/** Probabilité de montée quand la confiance est pleine. */
-const ESCALATION_AT_FULL = 0.06
-
-/** Probabilité de descente quand la confiance est nulle. */
-const CALM_AT_ZERO = 0.04
-
-/** Probabilité de descente quand la confiance est pleine. */
-const CALM_AT_FULL = 0.12
-
-/** Avance maximale du signalement, en pas de 30 minutes. */
-export const LEAD_MAX = 10
 
 /** Ensemble vide partagé : évite de recréer une valeur à chaque rendu. */
 export const NO_WARNINGS: ReadonlySet<number> = new Set<number>()

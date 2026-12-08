@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { INITIAL_STAT_VALUES } from './balance'
 import {
   INITIAL_STATS,
   STAT_IDS,
@@ -19,8 +20,8 @@ function stats(effectifs: number, confiance: number, renseignement: number): Pla
 }
 
 describe('statistiques du joueur', () => {
-  it('part de 100 / 50 / 25', () => {
-    expect(INITIAL_STATS).toEqual(stats(100, 50, 25))
+  it('recopie les valeurs de départ des réglages', () => {
+    expect(INITIAL_STATS).toEqual({ ...INITIAL_STAT_VALUES })
     expect(Object.isFrozen(INITIAL_STATS)).toBe(true)
   })
 

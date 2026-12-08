@@ -28,7 +28,7 @@ Dockerfile  docker-compose.yml  nginx.conf
 scripts/fetch-zones.mjs
 src/{main.tsx,App.tsx}
 src/components/{ParisMap,ZonePanel,ZoneList,Legend,StatsBar,GameClock}.tsx
-src/game/{clock,stats,state,random,tension}.ts, src/game/{useGameClock,useGameTension}.ts
+src/game/{balance,clock,stats,state,random,tension}.ts, src/game/{useGameClock,useGameTension}.ts
 src/scene/{prng,projection,street,render}.ts, src/scene/{StreetScene,StreetView}.tsx
 src/data/{arrondissements.geojson,zones.ts,streetNames.ts}
 src/styles/

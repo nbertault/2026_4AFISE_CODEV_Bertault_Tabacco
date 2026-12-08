@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
+  CALM_AT_FULL,
+  CALM_AT_ZERO,
+  ESCALATION_AT_FULL,
+  ESCALATION_AT_ZERO,
+  STAT_MAX,
+  STAT_MIN,
+} from './balance'
+import {
   DEFAULT_SEED,
   LEAD_MAX,
   NO_WARNINGS,
@@ -17,9 +25,9 @@ import {
 
 const ZONES = Array.from({ length: 20 }, (_, index) => index + 1)
 
-const LOW_CONFIANCE = 0
-const NEUTRAL_CONFIANCE = 50
-const HIGH_CONFIANCE = 100
+const LOW_CONFIANCE = STAT_MIN
+const NEUTRAL_CONFIANCE = (STAT_MIN + STAT_MAX) / 2
+const HIGH_CONFIANCE = STAT_MAX
 
 function sum(tension: TensionMap): number {
   return ZONES.reduce((total, id) => total + (tension[id] ?? 0), 0)
@@ -55,16 +63,16 @@ describe('tension des arrondissements', () => {
     )
   })
 
-  it('donne les probabilités annoncées aux bornes', () => {
-    expect(escalateChance(0)).toBeCloseTo(0.18, 10)
-    expect(escalateChance(100)).toBeCloseTo(0.06, 10)
-    expect(deescalateChance(0)).toBeCloseTo(0.04, 10)
-    expect(deescalateChance(100)).toBeCloseTo(0.12, 10)
+  it('atteint les bornes déclarées dans les réglages', () => {
+    expect(escalateChance(STAT_MIN)).toBeCloseTo(ESCALATION_AT_ZERO, 10)
+    expect(escalateChance(STAT_MAX)).toBeCloseTo(ESCALATION_AT_FULL, 10)
+    expect(deescalateChance(STAT_MIN)).toBeCloseTo(CALM_AT_ZERO, 10)
+    expect(deescalateChance(STAT_MAX)).toBeCloseTo(CALM_AT_FULL, 10)
   })
 
   it('borne la confiance hors intervalle', () => {
-    expect(escalateChance(-50)).toBe(escalateChance(0))
-    expect(escalateChance(400)).toBe(escalateChance(100))
+    expect(escalateChance(-50)).toBe(escalateChance(STAT_MIN))
+    expect(escalateChance(400)).toBe(escalateChance(STAT_MAX))
   })
 
   it('reste bornée entre 0 et 3 sur une longue partie', () => {
@@ -155,22 +163,30 @@ describe('anticipation par le renseignement', () => {
   })
 
   it('annonce plus tôt quand le renseignement monte', () => {
-    expect(leadTicks(25)).toBe(3)
-    expect(leadTicks(50)).toBe(5)
-    expect(leadTicks(100)).toBe(LEAD_MAX)
+    const quarter = leadTicks(STAT_MAX / 4)
+    const half = leadTicks(STAT_MAX / 2)
+    expect(quarter).toBeGreaterThan(0)
+    expect(half).toBeGreaterThan(quarter)
+    expect(leadTicks(STAT_MAX)).toBe(LEAD_MAX)
   })
 
   it('ne dépasse jamais l’avance maximale', () => {
-    expect(leadTicks(1000)).toBe(LEAD_MAX)
+    expect(leadTicks(STAT_MAX * 10)).toBe(LEAD_MAX)
     expect(leadTicks(-10)).toBe(0)
   })
 
-  it('annonce une zone dont le changement tombe dans l’avance', () => {
-    const offsets = { 1: 1, 2: 3, 3: 5, 4: null }
-    expect([...warnedZones(offsets, 0)]).toEqual([])
-    expect([...warnedZones(offsets, 20)]).toEqual([1])
-    expect([...warnedZones(offsets, 40)]).toEqual([1, 2])
-    expect([...warnedZones(offsets, 60)]).toEqual([1, 2, 3])
+  it('annonce les zones dont le changement tombe dans l’avance', () => {
+    const offsets: Record<number, number | null> = { 1: 1, 2: 3, 3: 5, 4: null }
+    const connus = [1, 2, 3]
+
+    for (const renseignement of [STAT_MIN, STAT_MAX / 4, STAT_MAX / 2, STAT_MAX]) {
+      const lead = leadTicks(renseignement)
+      const attendu = connus.filter((id) => {
+        const offset = offsets[id]
+        return offset !== null && offset <= lead
+      })
+      expect([...warnedZones(offsets, renseignement)]).toEqual(attendu)
+    }
   })
 
   it('rend un ensemble partagé quand rien n’est annoncé', () => {

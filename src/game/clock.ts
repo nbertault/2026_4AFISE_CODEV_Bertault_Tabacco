@@ -4,16 +4,17 @@
  * Le temps est une valeur absolue, jamais une accumulation d'effets : on le
  * manipule par des fonctions pures, ce qui rend la simulation testable sans
  * navigateur et sans faux timers.
+ *
+ * Le rythme et le point de départ sont des réglages : ils vivent dans
+ * `balance.ts`.
  */
+
+import { MINUTES_PER_TICK, START_DAY, START_MINUTES, TICK_INTERVAL_MS } from './balance'
+
+export { MINUTES_PER_TICK, TICK_INTERVAL_MS }
 
 /** Une journée de jeu, en minutes. */
 export const MINUTES_PER_DAY = 24 * 60
-
-/** Un pas de simulation toutes les 5 secondes réelles. */
-export const TICK_INTERVAL_MS = 5_000
-
-/** Chaque pas fait avancer le jeu d'une demi-heure. */
-export const MINUTES_PER_TICK = 30
 
 export interface GameClock {
   /** Numéro du jour, à partir de 1. */
@@ -22,8 +23,8 @@ export interface GameClock {
   minutes: number
 }
 
-/** Début de partie : jour 1, 08:00. */
-export const START_CLOCK: GameClock = { day: 1, minutes: 8 * 60 }
+/** Début de partie, recopié depuis les réglages. */
+export const START_CLOCK: GameClock = { day: START_DAY, minutes: START_MINUTES }
 
 /** Convertit l'horloge en minutes depuis le début de la partie. */
 export function totalMinutes(clock: GameClock): number {

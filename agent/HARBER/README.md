@@ -1,7 +1,8 @@
 # agent/HARBER — design des policiers et des armes
 
-Espace de travail de l'agent de Harber. Tout le contenu de cette PR vit ici : aucun
-fichier existant du projet n'a été modifié.
+Espace de travail de l'agent de Harber. Tout le contenu de design vit ici ; les
+seuls fichiers hors de ce dossier sont les définitions d'agents
+(`.opencode/agents/harber/`) et les deux fiches de périmètre (`AGENTS`/`agents/`).
 
 ## Ce qu'il y a dedans
 
@@ -46,7 +47,9 @@ ajoutes du texte dans ces scripts, reste en ASCII ou enregistre en UTF-8 avec BO
 
 - **Données** : complètes et validées (`12 unités`, `11 familles`, `33 tiers`,
   `3 seuils`).
-- **Documentation** : direction artistique écrite, aucune image produite.
+- **Documentation** : direction artistique écrite ; variante pixel art produite
+  (`art/police-pixel-roster.png`, `art/police/<id>.png`). Les SVG de production
+  restent à faire.
 - **Code de jeu** : rien. Aucun composant React, aucune mécanique.
 
 Ce dossier est une **spécification**. Il ne contient volontairement pas de `.tsx` :

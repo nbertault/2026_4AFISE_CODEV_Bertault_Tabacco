@@ -248,6 +248,29 @@ h2 {
   background: var(--t1);
 }
 
+/* ---------- Forme des statistiques choisie par le joueur ---------- */
+
+/* « Barre seule » : la valeur et le palier quittent l'écran mais restent dans le
+   document, masqués au seul œil. Un lecteur d'écran continue donc d'annoncer le
+   chiffre exact : la préférence change l'aspect, jamais l'information. */
+.app[data-stats='barre'] .stats__value,
+.app[data-stats='barre'] .stats__level {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* « Chiffre seul » : la jauge disparaît, le nombre et le palier restent. */
+.app[data-stats='chiffre'] .stats__gauge {
+  display: none;
+}
+
 @media (max-width: 1100px) {
   .stats__note {
     display: none;

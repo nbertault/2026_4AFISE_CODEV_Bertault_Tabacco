@@ -1,14 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { GameClock } from './components/GameClock'
 import { StatsBar } from './components/StatsBar'
 import { Legend } from './components/Legend'
 import { ParisMap } from './components/ParisMap'
+import { SettingsPanel } from './components/SettingsPanel'
 import { ZoneList } from './components/ZoneList'
 import { ZonePanel } from './components/ZonePanel'
 import { isHotTension, loadMapData, type TensionLevel, type Zone } from './data/zones'
 import { createInitialState } from './game/state'
 import { useGameClock } from './game/useGameClock'
 import { useGameTension } from './game/useGameTension'
+import { useSettings } from './game/useSettings'
 import { StreetView } from './scene/StreetView'
 
 export default function App() {
@@ -17,6 +19,8 @@ export default function App() {
   const [streetZoneId, setStreetZoneId] = useState<number | null>(null)
   const game = useMemo(() => createInitialState(), [])
   const gameClock = useGameClock()
+  const settings = useSettings()
+  const settingsButtonRef = useRef<HTMLButtonElement>(null)
   const zoneIds = useMemo(() => data.zones.map((zone) => zone.id), [data])
   const gameTension = useGameTension(gameClock.clock, game.stats, zoneIds)
 
@@ -63,7 +67,15 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div
+      className="app"
+      data-theme={settings.preferences.theme}
+      data-text-size={settings.preferences.textSize}
+      data-contrast={settings.preferences.highContrast ? 'eleve' : 'normal'}
+      data-motion={settings.preferences.reduceMotion ? 'reduit' : 'complet'}
+      data-map-labels={settings.preferences.mapLabels ? 'on' : 'off'}
+      data-stats={settings.preferences.statsDisplay}
+    >
       <header className="topbar">
         <div className="topbar__title">
           <p className="topbar__eyebrow">Sécurité publique — maintien de l'ordre</p>
@@ -79,6 +91,16 @@ export default function App() {
             onToggle={gameClock.toggle}
             onAdvance={gameClock.advance}
           />
+          <button
+            type="button"
+            className="topbar__settings"
+            aria-expanded={settings.open}
+            aria-controls={settings.open ? 'settings-panel' : undefined}
+            onClick={settings.togglePanel}
+            ref={settingsButtonRef}
+          >
+            Paramètres
+          </button>
           <Legend />
         </div>
       </header>
@@ -118,6 +140,17 @@ export default function App() {
           />
         ) : null}
       </main>
+
+      {settings.open ? (
+        <SettingsPanel
+          id="settings-panel"
+          preferences={settings.preferences}
+          onChange={settings.setPreference}
+          onReset={settings.resetPreferences}
+          onClose={settings.closePanel}
+          returnFocusTo={settingsButtonRef}
+        />
+      ) : null}
 
       <footer className="attrib">
         <span>

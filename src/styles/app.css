@@ -1154,3 +1154,25 @@ h2 {
     box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.35);
   }
 }
+
+/* ---------- Repli des animations choisi par le joueur ---------- */
+
+/* Rejoue le repli système ci-dessus, cette fois sur la préférence explicite.
+   Les deux sources cohabitent : ni la case cochée ni le réglage système ne
+   peuvent rallumer une animation. Le trait plein et la pastille fixe gardent
+   l'information lisible. */
+.app[data-motion='reduit'],
+.app[data-motion='reduit'] * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+.app[data-motion='reduit'] .zone-warning {
+  stroke-width: 3 !important;
+  stroke-opacity: 1 !important;
+}
+
+.app[data-motion='reduit'] .zone-list__warning {
+  opacity: 1 !important;
+  box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.35);
+}

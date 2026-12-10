@@ -67,6 +67,39 @@ réglage, pas une règle — il ne demande pas de rouvrir un milestone. Si un te
 casse après une modification, c'est que la nouvelle valeur sort des invariants
 documentés dans le fichier.
 
+## Paramètres
+
+Un bouton **« Paramètres »** dans la barre supérieure ouvre un tiroir latéral. Ce
+n'est pas une modale : la carte et l'horloge restent visibles derrière, la
+tabulation peut sortir du panneau, et un clic hors du tiroir le referme (comme
+`Échap` ou le bouton « Fermer »). À l'ouverture, le focus passe au premier
+réglage ; après `Échap` ou « Fermer », il revient au bouton.
+
+Le panneau ne règle **que des préférences d'usage**. Aucune statistique n'y est
+exposée : `effectifs`, `confiance` et `renseignement` restent des valeurs de jeu,
+jamais des réglages.
+
+| Préférence | Valeurs | Défaut |
+| --- | --- | --- |
+| Taille du texte | normal, grand | normal |
+| Thème | clair, sombre, système | système |
+| Contraste élevé | oui, non | non |
+| Réduire les animations | oui, non | non |
+| Vitesse de l'horloge | lent, normal, rapide | normal |
+| Démarrer en pause | oui, non | non |
+| Étiquettes sur la carte | oui, non | oui |
+| Statistiques | complet, barre seule, chiffre seul | complet |
+
+Les choix sont enregistrés dans le navigateur sous la clé
+`tabacco.preferences.v1` et relus au démarrage. Un stockage absent, corrompu ou
+écrit dans une autre version retombe silencieusement sur les défauts : une
+préférence ne peut pas empêcher le jeu de démarrer. Le thème « système » suit
+`prefers-color-scheme` en CSS, sans écouteur JavaScript.
+
+Le modèle vit dans `src/game/preferences.ts` (types, défauts, validation) et le
+stockage dans `src/game/useSettings.ts`. Chaque effet est livré avec son réglage,
+sur sa propre branche.
+
 ## Où vit le code
 
 `main` contient la documentation et les conventions du projet. L'application

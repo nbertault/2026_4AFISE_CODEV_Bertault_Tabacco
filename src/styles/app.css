@@ -1218,3 +1218,34 @@ h2 {
 :root:has(.app[data-text-size='grand']) {
   font-size: 112.5%;
 }
+
+/* ---------- Contraste élevé choisi par le joueur ---------- */
+
+/* Redéfinit les variables de palette à la portée de `.app` : tous les composants
+   qui les consomment suivent, sans qu'aucune règle de couleur ne soit dupliquée.
+   Le fond descend au noir franc et le texte atteint le blanc : le corps de texte
+   passe de 15:1 à 21:1 et le texte secondaire de 6,3:1 à 14:1. Les filets
+   atteignent 4:1, au-delà du minimum de 3:1 attendu pour une bordure d'interface. */
+.app[data-contrast='eleve'] {
+  --bg: #000000;
+  --panel: #0b1117;
+  --panel-2: #131c24;
+  --line: #5a7083;
+  --line-strong: #96b2c6;
+  --text: #ffffff;
+  --text-dim: #c3d6e3;
+  --accent: #ffd75e;
+  --t1-text: #7ee0a8;
+  --t2-text: #ffcf6b;
+  --t3-text: #ff9090;
+}
+
+/* Les étiquettes de la carte écrites en dur gagnent aussi en lisibilité : le
+   numéro passe au blanc et le nom au gris clair. */
+.app[data-contrast='eleve'] .zone-label__num {
+  color: #ffffff;
+}
+
+.app[data-contrast='eleve'] .zone-label__name {
+  color: #d7e6ef;
+}

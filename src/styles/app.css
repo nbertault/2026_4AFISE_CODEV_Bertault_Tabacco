@@ -465,6 +465,13 @@ h2 {
   text-overflow: ellipsis;
 }
 
+/* Étiquettes masquées sur demande : les repères restent dans le document Leaflet
+   mais ne sont plus dessinés. Rien d'autre ne change, la carte et le survol des
+   zones continuent de fonctionner. Le fichier de la carte n'est pas modifié. */
+.app[data-map-labels='off'] .zone-label {
+  display: none;
+}
+
 /* ---------- Panneau de zone ---------- */
 
 .zone-panel {

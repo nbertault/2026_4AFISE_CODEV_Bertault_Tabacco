@@ -48,9 +48,9 @@ l'avance avec laquelle une zone annonce son prochain changement. À 25, trois pa
 d'avance (1 h 30 de jeu) ; à 100, dix pas (5 h).
 
 Une zone annoncée **clignote** sur la carte et porte une pastille dans la liste ;
-la légende en donne le sens. Sans animation (`prefers-reduced-motion`), le
-clignotement cède la place à un trait plein plus épais, pour que l'information
-subsiste.
+la légende en donne le sens. Sans animation — `prefers-reduced-motion` ou la
+préférence « Réduire les animations » —, le clignotement cède la place à un trait
+plein plus épais, pour que l'information subsiste.
 
 Rien n'est accumulé : la tension se recalcule depuis zéro à chaque rendu, sur un
 tirage à graine fixe. Une même partie se rejoue donc à l'identique, et une pause

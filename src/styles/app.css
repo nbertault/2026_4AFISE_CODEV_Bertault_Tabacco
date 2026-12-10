@@ -1176,3 +1176,15 @@ h2 {
   opacity: 1 !important;
   box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.35);
 }
+
+/* ---------- Taille du texte choisie par le joueur ---------- */
+
+/* Les tailles de l'interface sont exprimées en rem : agrandir la police racine
+   agrandit donc tout le texte, sans retoucher chaque règle. L'attribut vit sur
+   `.app`, d'où `:has()` pour remonter jusqu'à `:root`. +12,5 % porte la base de
+   16 px à 18 px, soit deux crans de plus, sans faire déborder la barre
+   supérieure sur deux lignes aux largeurs usuelles. Le rendu reste identique
+   quand le navigateur ignore `:has()` : le texte garde sa taille par défaut. */
+:root:has(.app[data-text-size='grand']) {
+  font-size: 112.5%;
+}

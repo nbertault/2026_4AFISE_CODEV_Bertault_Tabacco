@@ -1,0 +1,282 @@
+{
+  "version": "1.0.0",
+  "echelle": { "min": 0, "max": 10 },
+  "statistiques": ["attaque", "defense", "mobilite"],
+  "formules": {
+    "pointsDeVie": "defense * 20",
+    "degats": "attaque",
+    "rechargeSecondes": "20 - mobilite",
+    "somme": "attaque + defense + mobilite",
+    "rendement": "somme / cout"
+  },
+  "corps": [
+    { "id": "police_nationale", "nom": "Police nationale" },
+    { "id": "gendarmerie", "nom": "Gendarmerie nationale" }
+  ],
+  "unites": [
+    {
+      "id": "gardien_de_la_paix",
+      "nom": "Gardien de la paix",
+      "nomCourt": "Gardien",
+      "corps": "police_nationale",
+      "famille": "police_nationale",
+      "role": "Unite de contact polyvalente, remplacable",
+      "stats": { "attaque": 4, "defense": 5, "mobilite": 6 },
+      "cout": 1,
+      "effectif": 1,
+      "jouable": true,
+      "armeDefaut": "matraque",
+      "armesAutorisees": ["matraque", "bouclier", "sonore"],
+      "visuel": {
+        "archetype": "unite de base",
+        "silhouette": "petit, ventre rond, kepi surdimensionne, jambes quasi invisibles",
+        "couleurPrincipale": "#2B3A67",
+        "couleurAccent": "#4C8DBF",
+        "props": ["matraque", "kepi"],
+        "repere64px": "le kepi deborde de la tete de part et d'autre"
+      }
+    },
+    {
+      "id": "brigadier",
+      "nom": "Brigadier",
+      "nomCourt": "Brigadier",
+      "corps": "police_nationale",
+      "famille": "police_nationale",
+      "role": "Chef d'equipe, soutien par le sifflet",
+      "stats": { "attaque": 6, "defense": 6, "mobilite": 6 },
+      "cout": 2,
+      "effectif": 1,
+      "jouable": true,
+      "armeDefaut": "matraque",
+      "armesAutorisees": ["matraque", "bouclier", "pie"],
+      "visuel": {
+        "archetype": "soutien",
+        "silhouette": "plus grand que le gardien, chevrons sur la manche, joues gonflees",
+        "couleurPrincipale": "#2B3A67",
+        "couleurAccent": "#E8B33C",
+        "props": ["sifflet", "brassard", "matraque"],
+        "repere64px": "le sifflet depasse du profil, deux chevrons sur l'epaule"
+      }
+    },
+    {
+      "id": "major",
+      "nom": "Major",
+      "nomCourt": "Major",
+      "corps": "police_nationale",
+      "famille": "police_nationale",
+      "role": "Encadrement de terrain, tenue du dispositif",
+      "stats": { "attaque": 6, "defense": 8, "mobilite": 5 },
+      "cout": 2,
+      "effectif": 1,
+      "jouable": true,
+      "armeDefaut": "bouclier",
+      "armesAutorisees": ["bouclier", "barrieres", "drone"],
+      "visuel": {
+        "archetype": "unite lourde de milieu de gamme",
+        "silhouette": "epaules carrees, moustache geante, lunettes, classeur sous le bras",
+        "couleurPrincipale": "#2B3A67",
+        "couleurAccent": "#8C2F39",
+        "props": ["lunettes", "classeur", "bouclier"],
+        "repere64px": "la moustache depasse du visage, les lunettes font deux points clairs"
+      }
+    },
+    {
+      "id": "commissaire",
+      "nom": "Commissaire",
+      "nomCourt": "Commissaire",
+      "corps": "police_nationale",
+      "famille": "police_nationale",
+      "role": "Ancrage defensif et commandement, ne monte jamais au contact",
+      "stats": { "attaque": 4, "defense": 10, "mobilite": 4 },
+      "cout": 3,
+      "effectif": 1,
+      "jouable": true,
+      "armeDefaut": "sonore",
+      "armesAutorisees": ["sonore", "drone", "barrieres"],
+      "visuel": {
+        "archetype": "ancre",
+        "silhouette": "trapeze sans jambes visibles, manteau-tente, epaulettes dorees",
+        "couleurPrincipale": "#1F2A4A",
+        "couleurAccent": "#E8B33C",
+        "props": ["manteau", "gants blancs", "main levee"],
+        "repere64px": "la main levee paume ouverte forme un 'stop' lisible"
+      }
+    },
+    {
+      "id": "crs",
+      "nom": "Compagnie republicaine de securite",
+      "nomCourt": "CRS",
+      "corps": "police_nationale",
+      "famille": "maintien_de_l_ordre",
+      "role": "Barrage statique, encaisse et tient une file",
+      "stats": { "attaque": 4, "defense": 10, "mobilite": 5 },
+      "cout": 4,
+      "effectif": 100,
+      "jouable": true,
+      "armeDefaut": "bouclier",
+      "armesAutorisees": ["bouclier", "lacrymogene", "lance_a_eau", "barrieres"],
+      "visuel": {
+        "archetype": "mur",
+        "silhouette": "corps cache derriere un scutum enorme, visiere qui luit",
+        "couleurPrincipale": "#3E4A5B",
+        "couleurAccent": "#8FA3BF",
+        "props": ["bouclier pavois", "casque a visiere", "matraque"],
+        "repere64px": "le bouclier occupe 70 pourcent de la largeur, seule la tete depasse"
+      }
+    },
+    {
+      "id": "gendarme_mobile",
+      "nom": "Gendarme mobile",
+      "nomCourt": "Mobile",
+      "corps": "gendarmerie",
+      "famille": "maintien_de_l_ordre",
+      "role": "Reserve projetable, un peu moins tenace que la CRS",
+      "stats": { "attaque": 5, "defense": 9, "mobilite": 6 },
+      "cout": 4,
+      "effectif": 120,
+      "jouable": true,
+      "armeDefaut": "bouclier",
+      "armesAutorisees": ["bouclier", "lacrymogene", "lance_a_eau", "drone"],
+      "visuel": {
+        "archetype": "variante mobile du mur",
+        "silhouette": "posture plus droite que la CRS, beret, tenue de campagne",
+        "couleurPrincipale": "#4A5D3A",
+        "couleurAccent": "#C9A227",
+        "props": ["bouclier", "beret", "baton"],
+        "repere64px": "le beret incline et l'ecusson hexagonal remplacent la visiere"
+      }
+    },
+    {
+      "id": "bac",
+      "nom": "Brigade anticriminalite",
+      "nomCourt": "BAC",
+      "corps": "police_nationale",
+      "famille": "specialisee",
+      "role": "Frappe rapide et discrete, nulle en tenue de foule",
+      "stats": { "attaque": 8, "defense": 5, "mobilite": 9 },
+      "cout": 3,
+      "effectif": 4,
+      "jouable": true,
+      "armeDefaut": "matraque",
+      "armesAutorisees": ["armes_a_feu", "pie", "matraque"],
+      "visuel": {
+        "archetype": "melee rapide",
+        "silhouette": "capuche + gilet tactique, pas de kepi, lunettes de nuit",
+        "couleurPrincipale": "#24262B",
+        "couleurAccent": "#E4622A",
+        "props": ["capuche", "gilet tactique", "voiture banalisee"],
+        "repere64px": "aucun element de tete officiel : la silhouette doit paraitre civile"
+      }
+    },
+    {
+      "id": "bri",
+      "nom": "Brigade de recherche et d'intervention",
+      "nomCourt": "BRI",
+      "corps": "police_nationale",
+      "famille": "specialisee",
+      "role": "Assaut urbain, perquisition, sommets jouables",
+      "stats": { "attaque": 9, "defense": 7, "mobilite": 8 },
+      "cout": 5,
+      "effectif": 6,
+      "jouable": true,
+      "armeDefaut": "armes_a_feu",
+      "armesAutorisees": ["armes_a_feu", "pie", "outillage"],
+      "visuel": {
+        "archetype": "assaut",
+        "silhouette": "casque, genouilleres, fusil large en travers du corps",
+        "couleurPrincipale": "#243044",
+        "couleurAccent": "#35D0C0",
+        "props": ["casque", "genouilleres", "fusil"],
+        "repere64px": "l'optique cyan est le seul point lumineux : c'est la signature"
+      }
+    },
+    {
+      "id": "brigade_canine",
+      "nom": "Brigade canine",
+      "nomCourt": "Canine",
+      "corps": "police_nationale",
+      "famille": "specialisee",
+      "role": "Detection et pistage, jamais en premiere ligne",
+      "stats": { "attaque": 6, "defense": 4, "mobilite": 6 },
+      "cout": 1,
+      "effectif": 2,
+      "jouable": true,
+      "armeDefaut": "chien",
+      "armesAutorisees": ["chien", "matraque"],
+      "visuel": {
+        "archetype": "unite a deux corps",
+        "silhouette": "chien chibi devant, laisse tendue, langue sortie",
+        "couleurPrincipale": "#2B3A67",
+        "couleurAccent": "#B07A46",
+        "props": ["chien", "laisse", "museau"],
+        "repere64px": "deux paires d'yeux : le chien doit se lire comme une entite distincte"
+      }
+    },
+    {
+      "id": "motard",
+      "nom": "Motard",
+      "nomCourt": "Motard",
+      "corps": "police_nationale",
+      "famille": "specialisee",
+      "role": "Escorte et interception, tempo maximal, aucune tenue de foule",
+      "stats": { "attaque": 4, "defense": 3, "mobilite": 10 },
+      "cout": 1,
+      "effectif": 2,
+      "jouable": true,
+      "armeDefaut": "sonore",
+      "armesAutorisees": ["sonore"],
+      "visuel": {
+        "archetype": "eclaireur",
+        "silhouette": "la moto occupe 70 pourcent de la silhouette, roues enormes",
+        "couleurPrincipale": "#1D2B53",
+        "couleurAccent": "#F2F4F8",
+        "props": ["moto", "casque rond", "gyrophare"],
+        "repere64px": "deux roues rondes + un casque rond : trois cercles, rien d'autre"
+      }
+    },
+    {
+      "id": "gign",
+      "nom": "Groupe d'intervention de la Gendarmerie nationale",
+      "nomCourt": "GIGN",
+      "corps": "gendarmerie",
+      "famille": "elite",
+      "role": "Preneur d'otages, milieu hostile, NPC par defaut",
+      "stats": { "attaque": 10, "defense": 9, "mobilite": 9 },
+      "cout": 7,
+      "effectif": 15,
+      "jouable": false,
+      "armeDefaut": "armes_a_feu",
+      "armesAutorisees": ["armes_a_feu", "bouclier", "outillage"],
+      "visuel": {
+        "archetype": "boss d'assaut",
+        "silhouette": "larme noire : bouclier rond + tete posee dessus, masque a gaz",
+        "couleurPrincipale": "#1C1F26",
+        "couleurAccent": "#C0392B",
+        "props": ["bouclier rond", "masque a gaz", "fusil"],
+        "repere64px": "deux lentilles rouges sur une masse noire : lisible en une seconde"
+      }
+    },
+    {
+      "id": "raid",
+      "nom": "Recherche, assistance, intervention, dissuasion",
+      "nomCourt": "RAID",
+      "corps": "police_nationale",
+      "famille": "elite",
+      "role": "Assaut urbain, negation, NPC par defaut",
+      "stats": { "attaque": 10, "defense": 8, "mobilite": 10 },
+      "cout": 7,
+      "effectif": 30,
+      "jouable": false,
+      "armeDefaut": "armes_a_feu",
+      "armesAutorisees": ["armes_a_feu", "outillage"],
+      "visuel": {
+        "archetype": "boss urbain",
+        "silhouette": "casque visiere relevee, patch blanc, belier tenu comme une cle geante",
+        "couleurPrincipale": "#141821",
+        "couleurAccent": "#F2F4F8",
+        "props": ["belier", "casque", "patch RAID"],
+        "repere64px": "le patch blanc contraste : c'est le seul aplat clair de la silhouette"
+      }
+    }
+  ]
+}

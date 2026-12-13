@@ -5,13 +5,40 @@
 
 ## Périmètre
 
-<!-- Composants, dossiers ou fonctionnalités dont l'IA de Harber a la charge. -->
-- _à définir_
+- Design des personnages et de leurs props : `agent/HARBER/art/`,
+  `agent/HARBER/docs/`, `agent/HARBER/README.md`.
+- Données de design (unités, armes, escalade) : `agent/HARBER/data/`, en lecture
+  seule pour les agents de génération d'assets.
+- Git : branches, commits, conflits, PR vers `dev` et milestones, via l'agent
+  `harber/committer`.
+- Hors périmètre : `src/` (dont `src/components/ParisMap.tsx` et `src/data/`),
+  `Dockerfile`, `docker-compose.yml`, `nginx.conf` — ce sont les fichiers de
+  Nolhan (voir `agents/bertault.md`). Aucun asset n'est branché dans un composant
+  tant que la phase d'intégration n'est pas ouverte.
 
 ## Préférences techniques
 
-<!-- Outils, conventions ou contraintes que Harber veut imposer à son IA. -->
-- _à définir_
+- Rendu **cartoon 2D chunky** : contour `#14161B` 3 px, cel-shading 2 tons,
+  proportions tête ≈ 40 %, silhouette lisible en noir pur à 64 px.
+- Un seul accent saturé par personnage, jamais partagé ; la palette de
+  `agent/HARBER/docs/art-direction.md` §2 est fermée, on n'en invente pas.
+- SVG écrits à la main, `256 × 256`, pieds en `(128, 256)`, regard vers la gauche,
+  calques `fx / prop / tete / corps`.
+- Zéro dépendance ajoutée, zéro requête réseau, zéro asset distant : les outils
+  sont locaux (`powershell`), les fichiers sont versionnés.
+- Les scripts PowerShell restent en ASCII pur (PowerShell 5.1 lit les `.ps1` en
+  ANSI et casse les accents).
+- `agent/HARBER/docs/stats.md` est généré par `tools/Show-Stats.ps1` : jamais
+  édité à la main.
+
+## Milestone courant
+
+- **`design`** — milestone [#3](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/milestone/3), décision du 08/12/2026 : pour le moment, toute PR et toute issue
+  ouvertes par Harber y sont rattachées (`gh pr create --base dev --milestone
+  "design"`).
+- Exception temporaire à la règle « un milestone = une version » d'`AGENTS.md` ;
+  elle se lève sur décision d'équipe, et le prochain milestone versionné sera
+  `v1.3.0`.
 
 ## Règles de collaboration
 

@@ -8,9 +8,9 @@ forme de **webapp dockerisée**. La carte de Paris est le plateau de jeu : les
 
 ## État du projet
 
-**v1.2.0 — tension et temps.** La carte, la sélection clavier et la vue de rue
-sont en place depuis la v1.1.0. La tension des arrondissements n'est plus une
-valeur figée : elle dérive du temps de jeu, selon les statistiques du joueur.
+**v1.1.0 — tension et temps.** La carte, la sélection clavier et la vue de rue
+sont déjà en place avant cette version. La tension des arrondissements n'est plus
+une valeur figée : elle dérive du temps de jeu, selon les statistiques du joueur.
 
 ## Vue de rue
 

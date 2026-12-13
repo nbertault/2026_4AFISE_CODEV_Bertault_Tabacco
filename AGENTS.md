@@ -19,7 +19,13 @@ Lis dans cet ordre :
 - Un milestone = une version = exactement une issue de périmètre qui dit ce que
   « livrer » signifie.
 - Un milestone ne se ferme que lorsque toutes ses issues sont closes.
-- Les noms et le découpage des milestones sont décidés par l'équipe, pas par un agent.
+- Tout milestone porte le titre `<version> - <sujet>` : `v1.1.0 - Gestion de la
+  tension et du temps`, `v1.2.0 - design`, `v1.3.0 - Paramètres joueur`. Un
+  milestone sans préfixe de version est refusé, même temporaire.
+- La version est le prochain mineur libre : le majeur reste à `1`, le correctif
+  à `0`. L'agent qui crée le milestone choisit ce numéro, l'annonce, et ne laisse
+  jamais la version « à définir ».
+- Le découpage — ce que contient une version — reste une décision d'équipe.
 
 ## Branches
 

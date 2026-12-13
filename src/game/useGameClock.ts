@@ -23,10 +23,14 @@ export interface GameClockHandle {
  * intervalle. Toute la logique temporelle reste dans `clock.ts`, donc testable
  * sans rendu React. Le rythme choisi par le joueur ne change que l'espacement
  * réel entre deux pas, jamais les minutes ajoutées à chacun.
+ *
+ * `startPaused` n'est lu qu'au premier rendu : la préférence décide de l'état
+ * d'arrivée, elle ne met pas en pause une partie déjà lancée quand le joueur la
+ * coche. Faute de rechargement, le bouton pause / reprise reste le seul maître.
  */
-export function useGameClock(rhythm: ClockRhythm = 'normal'): GameClockHandle {
+export function useGameClock(rhythm: ClockRhythm = 'normal', startPaused = false): GameClockHandle {
   const [clock, setClock] = useState<GameClock>(START_CLOCK)
-  const [running, setRunning] = useState(true)
+  const [running, setRunning] = useState(() => !startPaused)
 
   useEffect(() => {
     if (!running) {

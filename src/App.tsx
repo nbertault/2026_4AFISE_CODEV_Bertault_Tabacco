@@ -19,7 +19,10 @@ export default function App() {
   const [streetZoneId, setStreetZoneId] = useState<number | null>(null)
   const game = useMemo(() => createInitialState(), [])
   const settings = useSettings()
-  const gameClock = useGameClock(settings.preferences.clockSpeed)
+  const gameClock = useGameClock(
+    settings.preferences.clockSpeed,
+    settings.preferences.startPaused,
+  )
   const settingsButtonRef = useRef<HTMLButtonElement>(null)
   const zoneIds = useMemo(() => data.zones.map((zone) => zone.id), [data])
   const gameTension = useGameTension(gameClock.clock, game.stats, zoneIds)

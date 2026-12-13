@@ -16,6 +16,7 @@
 ## Règles de collaboration
 
 - Lire `AGENTS.md` et `AGENTS.project.md` avant toute intervention.
+- Tout milestone créé porte `v1.x.0 - <sujet>` ; jamais de titre sans version.
 - Ne pas modifier `src/components/ParisMap.tsx`, `src/data/` ni les fichiers Docker
   sans prévenir : ce sont les fichiers de Nolhan (voir `agents/bertault.md`).
 - Toute intervention hors périmètre se justifie dans la description de la PR.

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
+import { tickIntervalMs, type ClockRhythm } from './balance'
 import {
   MINUTES_PER_TICK,
   START_CLOCK,
-  TICK_INTERVAL_MS,
   advanceClock,
   type GameClock,
 } from './clock'
@@ -21,9 +21,10 @@ export interface GameClockHandle {
  *
  * Le hook ne porte aucune règle : il ne fait qu'appeler `advanceClock` à
  * intervalle. Toute la logique temporelle reste dans `clock.ts`, donc testable
- * sans rendu React.
+ * sans rendu React. Le rythme choisi par le joueur ne change que l'espacement
+ * réel entre deux pas, jamais les minutes ajoutées à chacun.
  */
-export function useGameClock(): GameClockHandle {
+export function useGameClock(rhythm: ClockRhythm = 'normal'): GameClockHandle {
   const [clock, setClock] = useState<GameClock>(START_CLOCK)
   const [running, setRunning] = useState(true)
 
@@ -33,9 +34,9 @@ export function useGameClock(): GameClockHandle {
     }
     const id = window.setInterval(() => {
       setClock((current) => advanceClock(current, MINUTES_PER_TICK))
-    }, TICK_INTERVAL_MS)
+    }, tickIntervalMs(rhythm))
     return () => window.clearInterval(id)
-  }, [running])
+  }, [running, rhythm])
 
   const toggle = useCallback(() => setRunning((value) => !value), [])
 

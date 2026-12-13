@@ -8,9 +8,9 @@ forme de **webapp dockerisée**. La carte de Paris est le plateau de jeu : les
 
 ## État du projet
 
-**v1.1.0 — socle, carte tactique et vue de rue.** La carte s'affiche, les 20
-arrondissements sont survolables et sélectionnables, au clic comme au clavier.
-Une zone en tension s'ouvre en double-clic sur un diorama de rue en vue 3/4.
+**v1.2.0 — tension et temps.** La carte, la sélection clavier et la vue de rue
+sont en place depuis la v1.1.0. La tension des arrondissements n'est plus une
+valeur figée : elle dérive du temps de jeu, selon les statistiques du joueur.
 
 ## Vue de rue
 
@@ -27,30 +27,85 @@ glissant horizontalement, `Échap` ou « Remonter » revient à la carte.
 Le rendu est du SVG calculé à la main : aucune dépendance, aucun WebGL, aucune
 requête réseau, quelques dizaines de kilo-octets.
 
-### Voir la fonctionnalité maintenant
+## Tension et temps
 
-La mécanique de tension n'existe pas encore. Pour la démonstration, l'URL accepte
-des paramètres temporaires :
+La tension des 20 arrondissements n'est pas une valeur figée : elle **dérive du
+temps de jeu**. L'horloge avance de trente minutes par pas, et à chaque pas
+chaque zone peut monter ou descendre d'un cran, du calme au critique. La barre
+supérieure affiche l'heure, permet la pause et l'avance manuelle d'une heure.
 
-```
-?tension=3              toutes les zones en critique
-?tension=3&zone=11      seulement le 11e arrondissement
-?dev=1                  affiche le bandeau de réglage en pied de page
-```
+Les probabilités ne dépendent que de **la confiance** :
 
-```powershell
-# exemple
-http://localhost:8080/?tension=3&dev=1
-```
+| Confiance | Montée par pas | Descente par pas |
+| --- | --- | --- |
+| 0 | 18 % | 4 % |
+| 50 | 12 % | 8 % |
+| 100 | 6 % | 12 % |
 
-À supprimer dès que la boucle de jeu gère réellement la tension
-(`src/dev/tension.ts` est le seul point à retirer).
+Les **effectifs** n'entrent pas dans l'équation : c'est la réserve que les
+actions engageront plus tard. Le **renseignement** non plus : il règle seulement
+l'avance avec laquelle une zone annonce son prochain changement. À 25, trois pas
+d'avance (1 h 30 de jeu) ; à 100, dix pas (5 h).
+
+Une zone annoncée **clignote** sur la carte et porte une pastille dans la liste ;
+la légende en donne le sens. Sans animation — `prefers-reduced-motion` ou la
+préférence « Réduire les animations » —, le clignotement cède la place à un trait
+plein plus épais, pour que l'information subsiste.
+
+Rien n'est accumulé : la tension se recalcule depuis zéro à chaque rendu, sur un
+tirage à graine fixe. Une même partie se rejoue donc à l'identique, et une pause
+de l'horloge fige la carte. Il n'y a plus de paramètre d'URL pour forcer un
+niveau.
+
+### Régler l'équilibrage
+
+Toutes les valeurs de jeu sont réunies dans **`src/game/balance.ts`** : valeurs de
+départ, bornes, probabilités, avance maximale, graine, pas de simulation et heure
+de départ. Les modules de `src/game/` les lisent, les tests en dérivent leurs
+bornes : aucun de ces nombres n'est recopié ailleurs. Modifier ce fichier est un
+réglage, pas une règle — il ne demande pas de rouvrir un milestone. Si un test
+casse après une modification, c'est que la nouvelle valeur sort des invariants
+documentés dans le fichier.
+
+## Paramètres
+
+Un bouton **« Paramètres »** dans la barre supérieure ouvre un tiroir latéral. Ce
+n'est pas une modale : la carte et l'horloge restent visibles derrière, la
+tabulation peut sortir du panneau, et un clic hors du tiroir le referme (comme
+`Échap` ou le bouton « Fermer »). À l'ouverture, le focus passe au premier
+réglage ; après `Échap` ou « Fermer », il revient au bouton.
+
+Le panneau ne règle **que des préférences d'usage**. Aucune statistique n'y est
+exposée : `effectifs`, `confiance` et `renseignement` restent des valeurs de jeu,
+jamais des réglages.
+
+| Préférence | Valeurs | Défaut |
+| --- | --- | --- |
+| Taille du texte | normal, grand | normal |
+| Thème | clair, sombre, système | système |
+| Contraste élevé | oui, non | non |
+| Réduire les animations | oui, non | non |
+| Vitesse de l'horloge | lent, normal, rapide | normal |
+| Démarrer en pause | oui, non | non |
+| Étiquettes sur la carte | oui, non | oui |
+| Statistiques | complet, barre seule, chiffre seul | complet |
+
+Les choix sont enregistrés dans le navigateur sous la clé
+`tabacco.preferences.v1` et relus au démarrage. Un stockage absent, corrompu ou
+écrit dans une autre version retombe silencieusement sur les défauts : une
+préférence ne peut pas empêcher le jeu de démarrer. Le thème « système » suit
+`prefers-color-scheme` en CSS, sans écouteur JavaScript.
+
+Le modèle vit dans `src/game/preferences.ts` (types, défauts, validation) et le
+stockage dans `src/game/useSettings.ts`. Chaque effet est livré avec son réglage,
+sur sa propre branche.
 
 ## Où vit le code
 
 `main` contient la documentation et les conventions du projet. L'application
 (code, `Dockerfile`, tests) vit sur `dev` et sur les branches de travail qui en
-dérivent.
+dérivent. La simulation — horloge, statistiques, tension — vit dans `src/game/`,
+en fonctions pures testées sans navigateur ; les composants ne font que l'afficher.
 
 ## Stack
 

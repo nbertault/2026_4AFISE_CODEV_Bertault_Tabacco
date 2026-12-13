@@ -68,6 +68,8 @@ interface ParisMapProps {
   data: MapData
   selectedId: number | null
   tensionByZone: Record<number, TensionLevel>
+  /** Zones dont le prochain changement est annoncé par le renseignement. */
+  warningZones: ReadonlySet<number>
   onSelect: (id: number) => void
   onOpenStreet: (id: number) => void
 }
@@ -76,6 +78,7 @@ export function ParisMap({
   data,
   selectedId,
   tensionByZone,
+  warningZones,
   onSelect,
   onOpenStreet,
 }: ParisMapProps) {
@@ -84,6 +87,7 @@ export function ParisMap({
   const layersRef = useRef(new Map<number, L.Path>())
   const selectedRef = useRef<number | null>(null)
   const levelsRef = useRef<Record<number, TensionLevel>>(tensionByZone)
+  const warningsRef = useRef<ReadonlySet<number>>(warningZones)
   const onSelectRef = useRef(onSelect)
   const onOpenStreetRef = useRef(onOpenStreet)
 
@@ -99,6 +103,9 @@ export function ParisMap({
     layersRef.current.forEach((layer, id) => {
       const level = levelsRef.current[id] ?? 0
       layer.setStyle(styleFor(level, selectedRef.current === id))
+      // L'avertissement vit dans une classe CSS : l'animation ne coûte aucun
+      // rendu React, et Leaflet n'a pas à redessiner le chemin à chaque battement.
+      layer.getElement()?.classList.toggle('zone-warning', warningsRef.current.has(id))
     })
     if (selectedRef.current !== null) {
       layersRef.current.get(selectedRef.current)?.bringToFront()
@@ -209,6 +216,11 @@ export function ParisMap({
     levelsRef.current = tensionByZone
     applyStyles()
   }, [tensionByZone, applyStyles])
+
+  useEffect(() => {
+    warningsRef.current = warningZones
+    applyStyles()
+  }, [warningZones, applyStyles])
 
   useEffect(() => {
     selectedRef.current = selectedId

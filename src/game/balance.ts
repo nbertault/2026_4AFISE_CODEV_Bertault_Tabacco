@@ -64,6 +64,25 @@ export const MINUTES_PER_TICK = 30
 /** Durée réelle d'un pas, en millisecondes. */
 export const TICK_INTERVAL_MS = 5_000
 
+/**
+ * Multiplicateur de la durée réelle d'un pas, selon le rythme choisi par le
+ * joueur. Le temps de jeu par pas ne change pas : seul l'espacement réel entre
+ * deux pas varie. `lent` donne 8 s, `normal` 5 s, `rapide` 3 s.
+ */
+export const CLOCK_SPEED_FACTORS = {
+  lent: 1.6,
+  normal: 1,
+  rapide: 0.6,
+} as const
+
+/** Rythme appliqué quand aucune préférence n'est fournie. */
+export type ClockRhythm = keyof typeof CLOCK_SPEED_FACTORS
+
+/** Durée réelle d'un pas pour un rythme donné, en millisecondes. */
+export function tickIntervalMs(rhythm: ClockRhythm): number {
+  return TICK_INTERVAL_MS * CLOCK_SPEED_FACTORS[rhythm]
+}
+
 /** Début de partie : jour 1 à 08:00. */
 export const START_DAY = 1
 export const START_MINUTES = 8 * 60

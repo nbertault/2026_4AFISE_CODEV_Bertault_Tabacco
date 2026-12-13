@@ -1249,3 +1249,164 @@ h2 {
 .app[data-contrast='eleve'] .zone-label__name {
   color: #d7e6ef;
 }
+
+/* ---------- Thème choisi par le joueur ---------- */
+
+/* Le thème sombre est celui du projet : seule la palette claire est décrite ici.
+   « Système » l'applique quand l'exploitation préfère le clair, en CSS pur, sans
+   écouteur JavaScript. Le bloc est écrit deux fois — choix explicite, puis
+   requête média — parce qu'un sélecteur ne peut pas traverser une @media ; les
+   deux copies doivent rester identiques. Ce bloc vient après le contraste élevé
+   pour que la palette claire l'emporte quand les deux réglages sont actifs : elle
+   est déjà à 17:1 sur le texte courant.
+
+   Les surfaces écrites en dur dans le thème sombre (barre supérieure, vue de
+   rue, attribution, survol des boutons de carte, étiquettes) reçoivent ici leur
+   équivalent clair, sans quoi du texte sombre apparaîtrait sur fond sombre. */
+.app[data-theme='clair'] {
+  color-scheme: light;
+  --bg: #f5f7f9;
+  --panel: #ffffff;
+  --panel-2: #eef2f6;
+  --line: #d3dde5;
+  --line-strong: #9fb4c2;
+  --text: #0e161c;
+  --text-dim: #556a77;
+  --accent: #9a6a00;
+  --t0: #9fb4c2;
+  --t1-text: #1f7346;
+  --t2-text: #8a5a00;
+  --t3-text: #b3261e;
+  background: var(--bg);
+}
+
+.app[data-theme='clair'] .topbar {
+  background: linear-gradient(180deg, #ffffff, var(--bg));
+}
+
+.app[data-theme='clair'] .leaflet-container {
+  background-image:
+    linear-gradient(to right, rgba(85, 106, 119, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 106, 119, 0.16) 1px, transparent 1px);
+}
+
+.app[data-theme='clair'] .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.86) !important;
+}
+
+.app[data-theme='clair'] .leaflet-bar a:hover {
+  background: #e4ebf1;
+}
+
+.app[data-theme='clair'] .zone-list__item[data-selected='true'] {
+  background: #e4eef6;
+}
+
+.app[data-theme='clair'] .zone-label__num {
+  color: #0e161c;
+  text-shadow:
+    0 1px 2px #ffffff,
+    0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.app[data-theme='clair'] .zone-label__name {
+  color: #3f5563;
+  text-shadow:
+    0 1px 2px #ffffff,
+    0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.app[data-theme='clair'] .street-view {
+  background:
+    radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #e8eef3 62%, #dfe7ee 100%);
+}
+
+.app[data-theme='clair'] .street-view__bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 244, 247, 0.9));
+}
+
+/* Les pastilles de tension sont écrites en petit : sur fond clair, elles
+   prennent les variantes sombres prévues pour le texte. */
+.app[data-theme='clair'] .street-view__tension[data-level='2'] {
+  border-color: var(--t2-text);
+  color: var(--t2-text);
+}
+
+.app[data-theme='clair'] .street-view__tension[data-level='3'] {
+  border-color: var(--t3-text);
+  color: var(--t3-text);
+}
+
+@media (prefers-color-scheme: light) {
+  .app[data-theme='auto'] {
+    color-scheme: light;
+    --bg: #f5f7f9;
+    --panel: #ffffff;
+    --panel-2: #eef2f6;
+    --line: #d3dde5;
+    --line-strong: #9fb4c2;
+    --text: #0e161c;
+    --text-dim: #556a77;
+    --accent: #9a6a00;
+    --t0: #9fb4c2;
+    --t1-text: #1f7346;
+    --t2-text: #8a5a00;
+    --t3-text: #b3261e;
+    background: var(--bg);
+  }
+
+  .app[data-theme='auto'] .topbar {
+    background: linear-gradient(180deg, #ffffff, var(--bg));
+  }
+
+  .app[data-theme='auto'] .leaflet-container {
+    background-image:
+      linear-gradient(to right, rgba(85, 106, 119, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(85, 106, 119, 0.16) 1px, transparent 1px);
+  }
+
+  .app[data-theme='auto'] .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.86) !important;
+  }
+
+  .app[data-theme='auto'] .leaflet-bar a:hover {
+    background: #e4ebf1;
+  }
+
+  .app[data-theme='auto'] .zone-list__item[data-selected='true'] {
+    background: #e4eef6;
+  }
+
+  .app[data-theme='auto'] .zone-label__num {
+    color: #0e161c;
+    text-shadow:
+      0 1px 2px #ffffff,
+      0 0 6px rgba(255, 255, 255, 0.9);
+  }
+
+  .app[data-theme='auto'] .zone-label__name {
+    color: #3f5563;
+    text-shadow:
+      0 1px 2px #ffffff,
+      0 0 6px rgba(255, 255, 255, 0.9);
+  }
+
+  .app[data-theme='auto'] .street-view {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #e8eef3 62%, #dfe7ee 100%);
+  }
+
+  .app[data-theme='auto'] .street-view__bar {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 244, 247, 0.9));
+  }
+
+  .app[data-theme='auto'] .street-view__tension[data-level='2'] {
+    border-color: var(--t2-text);
+    color: var(--t2-text);
+  }
+
+  .app[data-theme='auto'] .street-view__tension[data-level='3'] {
+    border-color: var(--t3-text);
+    color: var(--t3-text);
+  }
+}

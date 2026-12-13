@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { START_DAY, START_MINUTES } from './balance'
 import {
   MINUTES_PER_DAY,
+  MINUTES_PER_TICK,
   START_CLOCK,
   advanceClock,
   clockFromTotal,
+  elapsedTicks,
   formatClock,
   formatDay,
   totalMinutes,
@@ -15,14 +18,17 @@ function clock(day: number, hours: number, minutes = 0): GameClock {
 }
 
 describe('horloge de jeu', () => {
-  it('commence le jour 1 à 08:00', () => {
-    expect(START_CLOCK).toEqual(clock(1, 8))
-    expect(formatDay(START_CLOCK)).toBe('Jour 1')
-    expect(formatClock(START_CLOCK)).toBe('08:00')
+  it('commence au point de départ des réglages', () => {
+    expect(START_CLOCK.day).toBe(START_DAY)
+    expect(START_CLOCK.minutes).toBe(START_MINUTES)
+    expect(formatDay(START_CLOCK)).toBe(`Jour ${START_DAY}`)
   })
 
-  it('avance d’un pas de trente minutes', () => {
-    expect(advanceClock(clock(1, 8), 30)).toEqual(clock(1, 8, 30))
+  it('avance d’un pas de simulation', () => {
+    const start = clock(START_DAY, 8)
+    expect(advanceClock(start, MINUTES_PER_TICK)).toEqual(
+      clock(START_DAY, 8, MINUTES_PER_TICK),
+    )
   })
 
   it('franchit minuit et incrémente le jour', () => {
@@ -64,5 +70,37 @@ describe('horloge de jeu', () => {
     const start = clock(2, 10)
     const later = advanceClock(start, 5 * 60)
     expect(totalMinutes(later)).toBe(totalMinutes(start) + 300)
+  })
+})
+
+describe('pas de simulation accomplis', () => {
+  it('vaut zéro au début de la partie', () => {
+    expect(elapsedTicks(START_CLOCK)).toBe(0)
+    expect(elapsedTicks(clock(1, 8, 29))).toBe(0)
+  })
+
+  it('compte un pas par demi-heure écoulée', () => {
+    expect(elapsedTicks(advanceClock(START_CLOCK, MINUTES_PER_TICK))).toBe(1)
+    expect(elapsedTicks(advanceClock(START_CLOCK, 3 * MINUTES_PER_TICK))).toBe(3)
+  })
+
+  it('compte deux pas sur un saut d’une heure', () => {
+    // Le cas que rate un compteur d'événements : un seul appel, deux pas.
+    expect(elapsedTicks(advanceClock(START_CLOCK, 60))).toBe(2)
+  })
+
+  it('ignore le pas entamé', () => {
+    expect(elapsedTicks(advanceClock(START_CLOCK, 59))).toBe(1)
+    expect(elapsedTicks(advanceClock(START_CLOCK, 61))).toBe(2)
+  })
+
+  it('ne descend jamais sous zéro', () => {
+    expect(elapsedTicks(clock(1, 0))).toBe(0)
+    expect(elapsedTicks(clock(1, 7, 59))).toBe(0)
+  })
+
+  it('continue de compter après minuit et sur plusieurs jours', () => {
+    expect(elapsedTicks(clock(2, 8))).toBe(MINUTES_PER_DAY / MINUTES_PER_TICK)
+    expect(elapsedTicks(clock(3, 8))).toBe((2 * MINUTES_PER_DAY) / MINUTES_PER_TICK)
   })
 })

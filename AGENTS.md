@@ -25,6 +25,9 @@ Lis dans cet ordre :
 - La version est le prochain mineur libre : le majeur reste à `1`, le correctif
   à `0`. L'agent qui crée le milestone choisit ce numéro, l'annonce, et ne laisse
   jamais la version « à définir ».
+- Toute issue rattachée à un milestone reprend le même préfixe : `v1.2.0 - Ajouter
+  les sprites de foule`. Une issue sans version reste hors milestone, et ne se
+  rattache jamais à un milestone sans être renommée.
 - Le découpage — ce que contient une version — reste une décision d'équipe.
 
 ## Branches

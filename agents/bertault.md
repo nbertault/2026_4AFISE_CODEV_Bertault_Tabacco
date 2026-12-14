@@ -5,6 +5,8 @@
 - Carte de Paris : `src/components/ParisMap.tsx`, rendu des arrondissements, interactions.
 - Pipeline de données : `scripts/fetch-zones.mjs`, `src/data/`.
 - Docker et infrastructure : `Dockerfile`, `docker-compose.yml`, `nginx.conf`.
+- Rapport de projet : `rapport/` — `contenu.json` pour le texte, `_gabarit/` pour
+  la génération, `rapport-projet.pdf` comme livrable.
 - Git : branches, pull requests, milestones.
 
 ## Préférences

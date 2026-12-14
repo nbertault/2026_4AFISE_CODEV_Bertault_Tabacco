@@ -41,5 +41,5 @@ desktop.ini
 # Artefacts Docker
 *.tar
 
-# Équipe d'agents OpenCode de Nolhan — locale, hors dépôt partagé
-.opencode/agents/bertault/
+# Énoncé du professeur — document de cours, hors dépôt
+Consignes.pdf

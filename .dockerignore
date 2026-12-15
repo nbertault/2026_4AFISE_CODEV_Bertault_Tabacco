@@ -18,3 +18,7 @@ coverage
 *.md
 .vscode
 .idea
+rapport/
+docs/
+tools/
+.opencode/

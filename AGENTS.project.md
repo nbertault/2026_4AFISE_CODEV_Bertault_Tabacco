@@ -24,8 +24,9 @@ Vérification : onglet Réseau du navigateur, zéro requête hors `localhost`.
 ## Arborescence
 
 ```
-Dockerfile  docker-compose.yml  nginx.conf
-scripts/fetch-zones.mjs
+Dockerfile  docker-compose.yml  docker/nginx.conf
+tools/fetch-zones.mjs
+docs/agents/{bertault,harber}.md  .opencode/agents/bertault/
 src/{main.tsx,App.tsx}
 src/components/{ParisMap,ZonePanel,ZoneList,Legend,StatsBar,GameClock,SettingsPanel}.tsx
 src/game/{balance,clock,stats,state,preferences,random,tension}.ts, src/game/{useGameClock,useGameTension,useSettings}.ts

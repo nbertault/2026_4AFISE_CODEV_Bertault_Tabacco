@@ -10,7 +10,7 @@ GitHub: nbertault/2026_4AFISE_CODEV_Bertault_Tabacco (public).
 Lis dans cet ordre :
 
 1. `AGENTS.project.md` — stack, arborescence, conventions, données, qualité.
-2. `agents/<ton-nom>.md` — ton périmètre et tes préférences (`bertault` ou `harber`).
+2. `docs/agents/<ton-nom>.md` — ton périmètre et tes préférences (`bertault` ou `harber`).
 
 ## Versions et milestones
 
@@ -62,7 +62,7 @@ passage `dev` → `main`.
 
 - Trois personnes : Nolhan, Harber, et le professeur (`manumoi`) qui évalue en lecture seule.
 - Ne pas réécrire le travail d'un autre sans le signaler dans la pull request.
-- Toucher un fichier hors de son périmètre (voir `agents/<nom>.md`) se justifie dans
+- Toucher un fichier hors de son périmètre (voir `docs/agents/<nom>.md`) se justifie dans
   la description de la PR.
 - Une PR indique ce qui a été vérifié, pas seulement ce qui a été fait.
 

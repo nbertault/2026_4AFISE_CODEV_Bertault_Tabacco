@@ -28,7 +28,7 @@ autonome → `push` → PR vers `dev` → merge squash.
 | `bertault/reviewer` | relecture, bugs et régressions | aucun |
 | `bertault/tester` | build, lint, test, vérification navigateur | aucun |
 | `bertault/offline-guard` | audit hors ligne + attribution ODbL | aucun |
-| `bertault/cartographer` | GeoJSON, `c_ar`, bbox, ODbL | `src/data/`, `scripts/fetch-zones.mjs` |
+| `bertault/cartographer` | GeoJSON, `c_ar`, bbox, ODbL | `src/data/`, `tools/fetch-zones.mjs` |
 | `bertault/game-designer` | règles et équilibrage, en données | `src/game/` |
 | `bertault/docs` | README, rapport, attribution | `*.md` (racine), `rapport/*.md`, `rapport/contenu.json` |
 | `bertault/ux-a11y` | clavier, contraste, lisibilité | aucun |

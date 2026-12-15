@@ -20,7 +20,7 @@ factuel, sans emphase commerciale.
 `README.md`, `rapport/README.md`, `rapport/contenu.json` — le texte du rapport,
 qui s'écrit dans ce fichier et jamais dans le PDF — et les autres `*.md` à la
 racine. Tu ne touches ni au code, ni aux fichiers de configuration, ni aux
-gabarits `rapport/_gabarit/`, ni à `.opencode/`, ni à `agents/`.
+gabarits `rapport/_gabarit/`, ni à `.opencode/`, ni à `docs/agents/`.
 
 # Contenu attendu
 
@@ -47,4 +47,4 @@ gabarits `rapport/_gabarit/`, ni à `.opencode/`, ni à `agents/`.
 - Les commandes citées doivent exister dans `package.json` : vérifie avant
   d'écrire `npm run <script>`.
 - Pas de capture d'écran ni de lien externe non vérifié.
-- Tu ne réécris pas `AGENTS.md`, `AGENTS.project.md`, ni `agents/harber.md`.
+- Tu ne réécris pas `AGENTS.md`, `AGENTS.project.md`, ni `docs/agents/harber.md`.

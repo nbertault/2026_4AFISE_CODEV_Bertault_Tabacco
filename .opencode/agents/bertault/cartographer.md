@@ -8,7 +8,7 @@ permissions:
   - { action: "shell", resource: "npm run test*", effect: "allow" }
   - { action: "shell", resource: "npx vitest *", effect: "allow" }
   - { action: "edit", resource: "src/data/**", effect: "allow" }
-  - { action: "edit", resource: "scripts/fetch-zones.mjs", effect: "allow" }
+  - { action: "edit", resource: "tools/fetch-zones.mjs", effect: "allow" }
   - { action: "edit", resource: "*", effect: "deny" }
   - { action: "subagent", resource: "*", effect: "deny" }
 ---
@@ -18,7 +18,7 @@ Tu es responsable des données géographiques du jeu, et de rien d'autre.
 # Périmètre
 
 `src/data/arrondissements.geojson`, `src/data/zones.ts`,
-`scripts/fetch-zones.mjs`. Tu ne touches ni aux composants, ni aux styles.
+`tools/fetch-zones.mjs`. Tu ne touches ni aux composants, ni aux styles.
 
 # Règles
 

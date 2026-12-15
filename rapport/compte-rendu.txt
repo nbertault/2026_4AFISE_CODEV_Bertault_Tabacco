@@ -1,0 +1,84 @@
+=====================================================================
+COMPTE RENDU DE GÉNÉRATION — rapport de projet CoDevIA
+Groupe : Bertault Nolhan & Hugo Tabacco — ENSIM 4A Informatique, S7
+Date : 13/12/2026
+Version du document : 1
+=====================================================================
+
+DOCUMENT DE TRAVAIL — retrace ce qui a été produit et vérifié.
+À conserver comme trace de la démarche, ou à archiver avant le rendu.
+
+---------------------------------------------------------------------
+FICHIERS PRODUITS
+---------------------------------------------------------------------
+
+rapport/rapport-projet.pdf      livrable, 5 pages, 383 Ko
+rapport/rapport-projet.docx     source modifiable, même contenu
+rapport/contenu.json            texte du rapport, en blocs typés
+rapport/_gabarit/charte.py      construction DOCX selon la charte
+rapport/_gabarit/generer.py     génération en deux passes + conversion PDF
+rapport/_gabarit/verifier.py    contrôle du PDF
+rapport/_gabarit/pages.json     pages relevées pour le sommaire
+rapport/_gabarit/logos/         couverture groupe et logo ENSIM de bandeau
+.opencode/agents/rapport-codia.md  agent primaire de rédaction
+
+---------------------------------------------------------------------
+CONTRÔLES EXÉCUTÉS
+---------------------------------------------------------------------
+
+[OK] Génération DOCX par python-docx, sans erreur.
+[OK] Conversion PDF par LibreOffice headless, profil utilisateur dédié
+     (sans -env:UserInstallation, aucun PDF n'est produit sur cette machine).
+[OK] Pagination : 5 pages.
+[OK] Les cinq sections imposées sont présentes et localisées :
+       1. Règles du jeu sérieux ................ p. 3
+       2. Contrôles et mécanismes d'interaction . p. 3
+       3. Modélisation du domaine ............... p. 4
+       4. Système de score ...................... p. 4
+       5. Co-développement avec l'IA ............ p. 5
+[OK] Sommaire rempli : numéros de page cohérents avec le PDF (deux passes,
+     pagination identique après reconstruction).
+[OK] Couverture : logos ENSIM et Le Mans Université, titre, sous-titre,
+     deux noms, ligne vidéo, filet turquoise.
+[OK] Bandeau et pied de page sur les pages 2 à 5, pagination « n/5 ».
+[OK] Bandeau : logo ENSIM à gauche, « Co Dev IA » au centre, « 4A Informatique | S7 » à droite. Aucun nom d'auteur dans l'en-tête.
+[OK] Tableaux : en-tête turquoise, texte blanc, aucune ligne coupée.
+[OK] Mention ODbL présente (section 3).
+[OK] Aucune occurrence de « HARBER » ni de « 3A Informatique ».
+[OK] Contrôle visuel des 5 pages rendues en PNG.
+
+---------------------------------------------------------------------
+ÉCARTS AVEC LA CONSIGNE
+---------------------------------------------------------------------
+
+- Longueur : 5 pages au total (couverture + sommaire + 3 pages de contenu),
+  pour une consigne de 2 à 3 pages. Écart assumé par choix de charte,
+  signalé en tête de points-ouverts.txt.
+- Score : section 4 rédigée comme une proposition explicitement marquée
+  « à valider » ; aucun score n'existe dans src/ à ce jour.
+- Vidéo : URI factice « https://… (à compléter) » sur la couverture et en
+  page 3, en attendant l'enregistrement.
+
+---------------------------------------------------------------------
+PROCHAINE ACTION
+---------------------------------------------------------------------
+
+1. Trancher la longueur (point 1) et fournir l'URI de la vidéo (point 3).
+2. Valider ou remplacer le barème de score (point 2).
+3. Relire le texte des sections 1 à 3, qui décrivent l'existant.
+4. Régénérer : py rapport/_gabarit/generer.py
+5. Copier rapport/ dans le dépôt GitHub, sur une branche dédiée.
+
+---------------------------------------------------------------------
+MISE À JOUR DU 14/12/2026 — version du document 2
+---------------------------------------------------------------------
+
+- `rapport/` est versionné dans le dépôt, sur `dev` : le livrable et sa chaîne
+  de production vivent au même endroit que le code qu'ils décrivent.
+- Section 5 réécrite : elle cite les pull requests #30 à #41 et les milestones
+  v1.1.0 à v1.3.0, au lieu de décrire l'organisation « de mémoire ». La phrase
+  « main ne contient que la gestion de projet » était devenue fausse depuis la
+  PR #39 et a été corrigée.
+- Régénération faite sur la machine de Nolhan avec `py` (Python 3.13) après
+  installation de python-docx et pypdf ; LibreOffice inchangé.
+- Le point 5 de la prochaine action est fait ; les points 1 à 3 restent ouverts.

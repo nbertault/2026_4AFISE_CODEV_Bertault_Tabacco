@@ -10,7 +10,7 @@ GitHub: nbertault/2026_4AFISE_CODEV_Bertault_Tabacco (public).
 Lis dans cet ordre :
 
 1. `AGENTS.project.md` — stack, arborescence, conventions, données, qualité.
-2. `agents/<ton-nom>.md` — ton périmètre et tes préférences (`bertault` ou `harber`).
+2. `docs/agents/<ton-nom>.md` — ton périmètre et tes préférences (`bertault` ou `harber`).
 
 ## Versions et milestones
 
@@ -19,7 +19,16 @@ Lis dans cet ordre :
 - Un milestone = une version = exactement une issue de périmètre qui dit ce que
   « livrer » signifie.
 - Un milestone ne se ferme que lorsque toutes ses issues sont closes.
-- Les noms et le découpage des milestones sont décidés par l'équipe, pas par un agent.
+- Tout milestone porte le titre `<version> - <sujet>` : `v1.1.0 - Gestion de la
+  tension et du temps`, `v1.2.0 - design`, `v1.3.0 - Paramètres joueur`. Un
+  milestone sans préfixe de version est refusé, même temporaire.
+- La version est le prochain mineur libre : le majeur reste à `1`, le correctif
+  à `0`. L'agent qui crée le milestone choisit ce numéro, l'annonce, et ne laisse
+  jamais la version « à définir ».
+- Toute issue rattachée à un milestone reprend le même préfixe : `v1.2.0 - Ajouter
+  les sprites de foule`. Une issue sans version reste hors milestone, et ne se
+  rattache jamais à un milestone sans être renommée.
+- Le découpage — ce que contient une version — reste une décision d'équipe.
 
 ## Branches
 
@@ -53,7 +62,7 @@ passage `dev` → `main`.
 
 - Trois personnes : Nolhan, Harber, et le professeur (`manumoi`) qui évalue en lecture seule.
 - Ne pas réécrire le travail d'un autre sans le signaler dans la pull request.
-- Toucher un fichier hors de son périmètre (voir `agents/<nom>.md`) se justifie dans
+- Toucher un fichier hors de son périmètre (voir `docs/agents/<nom>.md`) se justifie dans
   la description de la PR.
 - Une PR indique ce qui a été vérifié, pas seulement ce qui a été fait.
 

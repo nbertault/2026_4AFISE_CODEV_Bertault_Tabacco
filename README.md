@@ -8,9 +8,9 @@ forme de **webapp dockerisée**. La carte de Paris est le plateau de jeu : les
 
 ## État du projet
 
-**v1.2.0 — tension et temps.** La carte, la sélection clavier et la vue de rue
-sont en place depuis la v1.1.0. La tension des arrondissements n'est plus une
-valeur figée : elle dérive du temps de jeu, selon les statistiques du joueur.
+**v1.1.0 — tension et temps.** La carte, la sélection clavier et la vue de rue
+sont déjà en place avant cette version. La tension des arrondissements n'est plus
+une valeur figée : elle dérive du temps de jeu, selon les statistiques du joueur.
 
 ## Vue de rue
 
@@ -100,12 +100,21 @@ Le modèle vit dans `src/game/preferences.ts` (types, défauts, validation) et l
 stockage dans `src/game/useSettings.ts`. Chaque effet est livré avec son réglage,
 sur sa propre branche.
 
+## Rapport de projet
+
+Le rapport rendu pour la consigne vit dans **`rapport/`** : `rapport-projet.pdf`
+est le livrable, `rapport-projet.docx` la source modifiable, et `contenu.json`
+le texte, seul fichier à éditer. La mise en page se régénère par
+`py rapport/_gabarit/generer.py`, qui construit le DOCX, relève la pagination
+réelle, refait le sommaire en deux passes puis vérifie le PDF. Le mode d'emploi
+complet est dans `rapport/README.md`.
+
 ## Où vit le code
 
-`main` contient la documentation et les conventions du projet. L'application
-(code, `Dockerfile`, tests) vit sur `dev` et sur les branches de travail qui en
-dérivent. La simulation — horloge, statistiques, tension — vit dans `src/game/`,
-en fonctions pures testées sans navigateur ; les composants ne font que l'afficher.
+`main` ne bouge qu'à une release, par pull request depuis `dev` ; les deux
+branches partagent le même arbre, et les branches de travail dérivent de `dev`.
+La simulation — horloge, statistiques, tension — vit dans `src/game/`, en
+fonctions pures testées sans navigateur ; les composants ne font que l'afficher.
 
 ## Stack
 
@@ -162,7 +171,7 @@ dérivée reste sous ODbL. L'attribution est affichée dans l'interface.
 | `dev` | Intégration. Les changements arrivent ici en premier. |
 
 Les conventions de travail sont dans `AGENTS.md`, `AGENTS.project.md` et
-`agents/<nom>.md`.
+`docs/agents/<nom>.md`.
 
 ## Contributeurs
 

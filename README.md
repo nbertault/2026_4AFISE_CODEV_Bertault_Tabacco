@@ -171,7 +171,7 @@ dérivée reste sous ODbL. L'attribution est affichée dans l'interface.
 | `dev` | Intégration. Les changements arrivent ici en premier. |
 
 Les conventions de travail sont dans `AGENTS.md`, `AGENTS.project.md` et
-`agents/<nom>.md`.
+`docs/agents/<nom>.md`.
 
 ## Contributeurs
 

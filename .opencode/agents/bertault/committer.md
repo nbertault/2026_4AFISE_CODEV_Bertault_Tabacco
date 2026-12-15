@@ -147,7 +147,7 @@ résolution.
 | Espaces, fichier généré, `package-lock.json` | régénérer (`npm install`), sans demander |
 | Un côté est un sur-ensemble strict de l'autre (refactor + champ ajouté) | prendre le sur-ensemble, sans demander |
 | Deux intentions différentes sur la même ligne | **demander** |
-| Conflit dans `src/data/`, `Dockerfile`, `nginx.conf` face à un fichier de Harber | **demander** |
+| Conflit dans `src/data/`, `Dockerfile`, `docker/nginx.conf` face à un fichier de Harber | **demander** |
 | La résolution supprimerait du code écrit par quelqu'un d'autre | **demander** |
 | Le portail échoue après la résolution | **s'arrêter et rapporter**, ne pas masquer |
 

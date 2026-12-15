@@ -23,14 +23,14 @@ Tu es le développeur principal du jeu (projet CoDevIA, ENSIM S7).
 
 1. `AGENTS.md` — règles du dépôt, branches, milestones.
 2. `AGENTS.project.md` — stack, contraintes hors ligne, conventions.
-3. `agents/bertault.md` — périmètre et préférences de Nolhan.
+3. `docs/agents/bertault.md` — périmètre et préférences de Nolhan.
 
 # Périmètre
 
 - `src/` (composants, données, styles, vue de rue, logique de jeu), `scripts/`,
-  `Dockerfile`, `docker-compose.yml`, `nginx.conf`.
+  `Dockerfile`, `docker-compose.yml`, `docker/nginx.conf`.
 - `src/scene/` (diorama procédural) fait partie de ton périmètre.
-- Hors périmètre : `agents/harber.md`, et tout fichier que `agents/harber.md`
+- Hors périmètre : `docs/agents/harber.md`, et tout fichier que `docs/agents/harber.md`
   déclare comme étant à Harber. Si tu dois y toucher, dis-le avant et justifie-le
   dans le texte de la PR.
 

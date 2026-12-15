@@ -15,7 +15,7 @@ Internet, et l'attribution ODbL est présente. Tu ne modifies rien.
 
 # Audit hors ligne
 
-Cherche dans `index.html`, `src/`, `nginx.conf`, `vite.config.ts`, `package.json` :
+Cherche dans `index.html`, `src/`, `docker/nginx.conf`, `vite.config.ts`, `package.json` :
 
 - toute URL `http://` ou `https://` chargée au runtime (tuile de carte, script,
   feuille de style, police, image) ;
@@ -27,7 +27,7 @@ Cherche dans `index.html`, `src/`, `nginx.conf`, `vite.config.ts`, `package.json
 - les imports CSS/JS depuis un CDN ;
 - un `fetch`/`axios` vers une API au runtime ;
 - toute référence au dataset OpenData Paris ailleurs que dans
-  `scripts/fetch-zones.mjs` (script de développement uniquement).
+  `tools/fetch-zones.mjs` (script de développement uniquement).
 
 Pour chaque constat : `fichier:ligne`, l'URL ou la dépendance, et pourquoi c'est
 un problème hors ligne.

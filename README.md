@@ -109,6 +109,15 @@ le texte, seul fichier à éditer. La mise en page se régénère par
 réelle, refait le sommaire en deux passes puis vérifie le PDF. Le mode d'emploi
 complet est dans `rapport/README.md`.
 
+## Historique des versions
+
+Les décisions prises version par version sont dans **`Milestones/`** : une fiche
+par milestone (v1.0.0 à v1.3.0), avec la chronologie des branches, les décisions
+structurantes et leur trace, les alternatives écartées et les points restés
+ouverts. Les règles qui ne dépendent d'aucune version — rôle des branches,
+nommage, permissions des agents, licence — sont dans
+`Milestones/decisions-transverses.md`.
+
 ## Où vit le code
 
 `main` ne bouge qu'à une release, par pull request depuis `dev` ; les deux

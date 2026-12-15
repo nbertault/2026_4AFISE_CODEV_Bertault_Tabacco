@@ -1,0 +1,82 @@
+=====================================================================
+POINTS OUVERTS — rapport de projet CoDevIA
+Groupe : Bertault Nolhan & Hugo Tabacco — ENSIM 4A Informatique, S7
+Mis à jour : 13/12/2026
+Livraison : 28/12/2026 à 23 h 59 (heure française)
+=====================================================================
+
+DOCUMENT DE TRAVAIL — non évalué. À archiver ou retirer de rapport/
+avant la livraison finale du dépôt.
+
+---------------------------------------------------------------------
+BLOQUANT — le rapport ne peut pas être finalisé sans ces réponses
+---------------------------------------------------------------------
+
+1. NOMBRE DE PAGES
+   Constat : la charte retenue (couverture pleine page + sommaire) occupe
+   deux pages liminaires. Avec trois pages de contenu, le PDF fait 5 pages,
+   alors que la consigne demande 2 à 3 pages.
+   Décision attendue : accepter l'écart, ou supprimer couverture et
+   sommaire pour revenir à 3 pages au total.
+   Impact : premier critère de conformité visible par l'enseignant.
+
+2. SYSTÈME DE SCORE
+   Constat : aucune occurrence de « score » dans src/. La section 4 décrit
+   un barème proposé, signalé « à valider » dans le document.
+   Décision attendue : valider ou remplacer le barème, puis l'implémenter
+   (ou assumer la description d'une cible).
+   Impact : section imposée par la consigne.
+
+3. URI DE LA VIDÉO DE DÉMONSTRATION
+   Constat : non fournie. Le document affiche « https://… (à compléter) »
+   sur la couverture et dans l'encadré de la page 3.
+   Contrainte : 90 à 120 s, commentaire audio des deux membres, accessible
+   en ligne et non transmise en pièce jointe.
+   Impact : la consigne exige l'URI en tête du rapport.
+
+---------------------------------------------------------------------
+NON BLOQUANT — à trancher avant la relecture finale
+---------------------------------------------------------------------
+
+4. CAPTURES D'ÉCRAN
+   Aucune image d'interface n'est insérée (hors couverture). Décider s'il en
+   faut une ou deux (carte, vue de rue) : cela renforcerait la démonstration
+   mais consomme de la place sur 3 pages.
+
+5. CONTRÔLES DÉCRITS D'APRÈS LE CODE
+   Les interactions de la section 2 proviennent de src/App.tsx,
+   src/components/ et src/scene/StreetView.tsx. Une vérification visuelle
+   dans le navigateur reste à faire : double-clic, bouton « Descendre dans
+   la rue », Échap, tiroir Paramètres, molette.
+
+6. EFFECTIFS NON BRANCHÉS
+   La jauge « effectifs » existe (100 au départ) mais aucune action ne la
+   consomme encore. Le rapport le dit explicitement ; à confirmer comme
+   choix assumé pour cette version.
+
+7. TITRE DU RAPPORT
+   « Maintien de l'ordre à Paris », sous-titre « Serious game de gestion de
+   la sécurité publique — rapport de projet ». À valider ou remplacer,
+   notamment si le jeu a un nom officiel.
+
+---------------------------------------------------------------------
+RÉSOLU
+---------------------------------------------------------------------
+
+- Composition de l'équipe : Bertault Nolhan et Hugo Tabacco. Le pseudo
+  GitHub de Hugo n'apparaît pas dans le document ; il n'est jamais cité.
+- Niveau : 4A Informatique, et non 3A. Bandeau et couverture corrigés.
+- Charte : « groupe », turquoise #31ABC2, couverture sans logo nominatif
+  mais avec les deux noms sous le titre.
+- En-tête : logo de l'école (ENSIM), et non un logo personnel.
+- En-tête : les deux noms sont retirés ; ils ne restent que sur la couverture
+  et dans le pied de page. Le centre du bandeau porte « Co Dev IA ».
+- Attribution ODbL : ajoutée en section 3 (Ville de Paris — Direction de
+  l'Urbanisme, licence ODbL).
+- Sommaire : rendu statique en deux passes, car le champ TOC ressort vide
+  à l'export LibreOffice.
+- Emplacement du livrable : `rapport/` est versionné dans le dépôt, sur `dev`,
+  depuis le 14/12/2026 — plus besoin de copie manuelle.
+- Historique de co-développement : le rapport vit désormais dans le dépôt git ;
+  la section 5 cite les pull requests #30 à #41 et les milestones v1.0.0 à
+  v1.3.0, au lieu de décrire l'organisation de mémoire.

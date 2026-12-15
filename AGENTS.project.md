@@ -32,6 +32,8 @@ src/game/{balance,clock,stats,state,preferences,random,tension}.ts, src/game/{us
 src/scene/{prng,projection,street,render}.ts, src/scene/{StreetScene,StreetView}.tsx
 src/data/{arrondissements.geojson,zones.ts,streetNames.ts}
 src/styles/
+rapport/{README.md,contenu.json,rapport-projet.pdf,rapport-projet.docx}
+rapport/_gabarit/{charte,generer,verifier}.py, rapport/_gabarit/logos/
 ```
 
 ## Vue de rue

@@ -100,12 +100,21 @@ Le modèle vit dans `src/game/preferences.ts` (types, défauts, validation) et l
 stockage dans `src/game/useSettings.ts`. Chaque effet est livré avec son réglage,
 sur sa propre branche.
 
+## Rapport de projet
+
+Le rapport rendu pour la consigne vit dans **`rapport/`** : `rapport-projet.pdf`
+est le livrable, `rapport-projet.docx` la source modifiable, et `contenu.json`
+le texte, seul fichier à éditer. La mise en page se régénère par
+`py rapport/_gabarit/generer.py`, qui construit le DOCX, relève la pagination
+réelle, refait le sommaire en deux passes puis vérifie le PDF. Le mode d'emploi
+complet est dans `rapport/README.md`.
+
 ## Où vit le code
 
-`main` contient la documentation et les conventions du projet. L'application
-(code, `Dockerfile`, tests) vit sur `dev` et sur les branches de travail qui en
-dérivent. La simulation — horloge, statistiques, tension — vit dans `src/game/`,
-en fonctions pures testées sans navigateur ; les composants ne font que l'afficher.
+`main` ne bouge qu'à une release, par pull request depuis `dev` ; les deux
+branches partagent le même arbre, et les branches de travail dérivent de `dev`.
+La simulation — horloge, statistiques, tension — vit dans `src/game/`, en
+fonctions pures testées sans navigateur ; les composants ne font que l'afficher.
 
 ## Stack
 

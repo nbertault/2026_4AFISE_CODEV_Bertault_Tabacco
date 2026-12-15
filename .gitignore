@@ -18,6 +18,7 @@ coverage/
 .parcel-cache/
 .eslintcache
 .npm/
+__pycache__/
 
 # Environnement et secrets
 .env

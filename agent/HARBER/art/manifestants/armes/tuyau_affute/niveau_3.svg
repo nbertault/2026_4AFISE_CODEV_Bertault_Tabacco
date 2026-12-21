@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Tuyau affute - tier III - prop 96x48 - ancre main droite (88,34) - pointe vers la gauche - detail lumineux : reflet d'acier -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .metal { fill: #2E333D; }
+      .metal-dark { fill: #181B22; }
+      .grip { fill: #4A4640; }
+      .lum { fill: #F2F4F8; }
+    </style>
+  </defs>
+  <!-- pointe aiguisee longue -->
+  <path d="M 18 22 L 2 34 L 18 46 Z" class="metal" />
+  <path d="M 18 34 L 2 34 L 18 46 Z" class="metal-dark" />
+  <path d="M 18 22 L 2 34 L 18 46 Z" class="c" />
+  <!-- fût long -->
+  <rect x="18" y="28" width="70" height="12" rx="3" class="metal" />
+  <rect x="20" y="35" width="68" height="5" rx="2" class="metal-dark" />
+  <rect x="18" y="28" width="70" height="12" rx="3" class="c" />
+  <!-- manchon -->
+  <rect x="38" y="25" width="9" height="18" rx="2" class="metal-dark" />
+  <rect x="38" y="25" width="9" height="18" rx="2" class="c" />
+  <!-- poignee -->
+  <rect x="76" y="27" width="12" height="14" rx="3" class="grip" />
+  <rect x="76" y="27" width="12" height="14" rx="3" class="c" />
+  <!-- reflet unique sur la lame -->
+  <path d="M 16 28 L 7 34 L 16 40" fill="none" stroke="#F2F4F8" stroke-width="3" stroke-linecap="round" />
+</svg>

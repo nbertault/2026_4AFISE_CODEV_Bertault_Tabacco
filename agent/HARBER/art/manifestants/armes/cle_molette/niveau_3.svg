@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Cle a molette - tier III - prop 96x48 - ancre main droite (88,34) - machoire vers la gauche - detail lumineux : reflet d'acier -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .metal { fill: #2E333D; }
+      .metal-dark { fill: #181B22; }
+      .lum { fill: #F2F4F8; }
+    </style>
+  </defs>
+  <!-- manche long -->
+  <rect x="18" y="30" width="70" height="10" rx="4" class="metal" />
+  <rect x="20" y="36" width="68" height="4" rx="2" class="metal-dark" />
+  <rect x="18" y="30" width="70" height="10" rx="4" class="c" />
+  <!-- tete : machoire ouverte vers la gauche -->
+  <rect x="10" y="16" width="16" height="28" rx="4" class="metal" />
+  <rect x="2" y="14" width="18" height="10" rx="3" class="metal" />
+  <rect x="4" y="36" width="16" height="10" rx="3" class="metal" />
+  <rect x="10" y="16" width="16" height="6" rx="3" class="metal-dark" />
+  <rect x="10" y="16" width="16" height="28" rx="4" class="c" />
+  <rect x="2" y="14" width="18" height="10" rx="3" class="c" />
+  <rect x="4" y="36" width="16" height="10" rx="3" class="c" />
+  <!-- vis de reglage -->
+  <rect x="16" y="22" width="7" height="12" rx="1" class="metal-dark" />
+  <rect x="16" y="22" width="7" height="12" rx="1" class="c" />
+  <!-- reflet unique sur la machoire -->
+  <rect x="6" y="16" width="11" height="3" rx="1" class="lum" />
+</svg>

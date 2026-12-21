@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Manifestant casseur - idle_01 - 256x256 - pieds (128,256) - regard vers la gauche -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: square; }
+      .base { fill: #3F4A52; }
+      .dark { fill: #28323A; }
+      .kit { fill: #1C1F26; }
+      .accent { fill: #D6453D; }
+      .wood { fill: #7A5230; }
+      .wood-dark { fill: #4E331E; }
+      .nail { fill: #D8D2C4; }
+      .skin { fill: #E9C4A0; }
+      .skin-dark { fill: #C99B76; }
+      .white { fill: #F2F4F8; }
+      .ink { fill: #14161B; }
+    </style>
+  </defs>
+
+  <!-- LAYER: corps -->
+  <g id="corps">
+    <!-- jambes larges -->
+    <rect x="88" y="204" width="34" height="44" class="base" />
+    <rect x="134" y="204" width="34" height="44" class="dark" />
+    <rect x="88" y="204" width="34" height="44" class="c" />
+    <rect x="134" y="204" width="34" height="44" class="c" />
+    <!-- bottes -->
+    <path d="M 76 244 L 124 244 L 126 256 L 74 256 Z" class="ink" />
+    <path d="M 132 244 L 180 244 L 182 256 L 130 256 Z" class="ink" />
+    <path d="M 76 244 L 124 244 L 126 256 L 74 256 Z" class="c" />
+    <path d="M 132 244 L 180 244 L 182 256 L 130 256 Z" class="c" />
+
+    <!-- torse large, epaules carrees -->
+    <path d="M 70 148 L 100 132 L 156 132 L 186 148 L 194 186 L 188 224 L 68 224 L 62 186 Z" class="base" />
+    <path d="M 128 132 L 156 132 L 186 148 L 194 186 L 188 224 L 128 224 Z" class="dark" />
+    <path d="M 70 148 L 100 132 L 156 132 L 186 148 L 194 186 L 188 224 L 68 224 L 62 186 Z" class="c" />
+
+    <!-- gilet tactique sombre -->
+    <path d="M 88 154 L 168 154 L 174 218 L 84 218 Z" class="kit" />
+    <path d="M 88 154 L 168 154 L 174 218 L 84 218 Z" class="c" />
+    <rect x="98" y="178" width="24" height="28" rx="3" class="dark" />
+    <rect x="132" y="178" width="24" height="28" rx="3" class="dark" />
+    <rect x="98" y="178" width="24" height="28" rx="3" class="c" />
+    <rect x="132" y="178" width="24" height="28" rx="3" class="c" />
+
+    <!-- bandana accent au cou -->
+    <path d="M 96 128 L 160 128 L 168 150 L 128 162 L 88 150 Z" class="accent" />
+    <path d="M 96 128 L 160 128 L 168 150 L 128 162 L 88 150 Z" class="c" />
+    <path d="M 88 150 L 104 152 L 94 176 L 80 172 Z" class="accent" />
+    <path d="M 88 150 L 104 152 L 94 176 L 80 172 Z" class="c" />
+
+    <!-- bras avant -->
+    <path d="M 72 150 L 44 168 L 32 188 L 44 206 L 68 192 L 86 172 Z" class="base" />
+    <path d="M 32 188 L 44 206 L 56 198 L 42 180 Z" class="dark" />
+    <path d="M 72 150 L 44 168 L 32 188 L 44 206 L 68 192 L 86 172 Z" class="c" />
+
+    <!-- bras arriere -->
+    <path d="M 184 150 L 204 168 L 204 192 L 190 198 L 176 186 L 176 164 Z" class="dark" />
+    <path d="M 184 150 L 204 168 L 204 192 L 190 198 L 176 186 L 176 164 Z" class="c" />
+
+    <!-- main avant (2x trop grosse) -->
+    <rect x="24" y="184" width="28" height="28" rx="8" class="skin" />
+    <rect x="24" y="184" width="28" height="28" rx="8" class="c" />
+  </g>
+
+  <!-- LAYER: tete -->
+  <g id="tete">
+    <!-- cou epais -->
+    <rect x="110" y="118" width="36" height="26" class="skin-dark" />
+    <rect x="110" y="118" width="36" height="26" class="c" />
+
+    <!-- tete large -->
+    <path d="M 84 48 L 172 48 L 186 66 L 186 102 L 176 124 L 152 136 L 104 136 L 80 124 L 70 102 L 70 66 Z" class="skin" />
+    <path d="M 128 48 L 172 48 L 186 66 L 186 102 L 176 124 L 152 136 L 128 136 Z" class="skin-dark" />
+    <path d="M 84 48 L 172 48 L 186 66 L 186 102 L 176 124 L 152 136 L 104 136 L 80 124 L 70 102 L 70 66 Z" class="c" />
+
+    <!-- barbe courte -->
+    <path d="M 86 108 L 170 108 L 160 128 L 148 136 L 108 136 L 96 128 Z" class="dark" />
+    <path d="M 86 108 L 170 108 L 160 128 L 148 136 L 108 136 L 96 128 Z" class="c" />
+    <!-- rictus -->
+    <path d="M 112 118 L 144 116 L 140 124 L 118 124 Z" class="ink" />
+    <rect x="118" y="118" width="16" height="4" rx="1" class="white" />
+
+    <!-- casquette + bandana accent -->
+    <path d="M 84 28 L 172 28 L 180 52 L 76 52 Z" class="dark" />
+    <path d="M 84 28 L 172 28 L 180 52 L 76 52 Z" class="c" />
+    <!-- visiere vers la gauche -->
+    <path d="M 80 46 L 44 52 L 44 62 L 86 60 Z" class="dark" />
+    <path d="M 80 46 L 44 52 L 44 62 L 86 60 Z" class="c" />
+    <!-- bandana sur le front -->
+    <rect x="76" y="50" width="108" height="18" rx="5" class="accent" />
+    <rect x="76" y="50" width="108" height="18" rx="5" class="c" />
+
+    <!-- yeux : 2 gros ovales blancs, pupille flottante vers la gauche -->
+    <rect x="84" y="74" width="36" height="28" rx="11" class="white" />
+    <rect x="136" y="74" width="36" height="28" rx="11" class="white" />
+    <rect x="84" y="74" width="36" height="28" rx="11" class="c" />
+    <rect x="136" y="74" width="36" height="28" rx="11" class="c" />
+    <rect x="89" y="81" width="14" height="15" rx="4" class="ink" />
+    <rect x="141" y="81" width="14" height="15" rx="4" class="ink" />
+    <rect x="90" y="82" width="4" height="4" rx="1" class="white" />
+    <rect x="142" y="82" width="4" height="4" rx="1" class="white" />
+    <!-- sourcils feroce -->
+    <path d="M 82 68 L 118 74 L 118 80 L 80 74 Z" class="ink" />
+    <path d="M 174 68 L 138 74 L 138 80 L 176 74 Z" class="ink" />
+  </g>
+
+  <!-- LAYER: prop (batte cloutee, boite 96x48 ancree a la main droite) -->
+  <g id="prop" transform="rotate(18 128 170)">
+    <!-- fut de la batte -->
+    <path d="M 12 154 L 128 148 L 128 192 L 12 186 Q 2 182 2 170 Q 2 158 12 154 Z" class="wood" />
+    <!-- ombre 2e ton -->
+    <path d="M 12 170 L 128 170 L 128 192 L 12 186 Q 4 180 12 170 Z" class="wood-dark" />
+    <path d="M 12 154 L 128 148 L 128 192 L 12 186 Q 2 182 2 170 Q 2 158 12 154 Z" class="c" />
+    <!-- poignee -->
+    <path d="M 128 162 L 196 164 L 196 176 L 128 178 Z" class="wood-dark" />
+    <path d="M 128 162 L 196 164 L 196 176 L 128 178 Z" class="c" />
+    <!-- clous traversants -->
+    <rect x="22" y="136" width="9" height="22" rx="2" class="nail" />
+    <rect x="48" y="132" width="9" height="22" rx="2" class="nail" />
+    <rect x="76" y="136" width="9" height="20" rx="2" class="nail" />
+    <rect x="102" y="140" width="9" height="16" rx="2" class="nail" />
+    <rect x="40" y="182" width="9" height="18" rx="2" class="nail" />
+    <rect x="74" y="186" width="9" height="18" rx="2" class="nail" />
+    <rect x="22" y="136" width="9" height="22" rx="2" class="c" />
+    <rect x="48" y="132" width="9" height="22" rx="2" class="c" />
+    <rect x="76" y="136" width="9" height="20" rx="2" class="c" />
+    <rect x="102" y="140" width="9" height="16" rx="2" class="c" />
+    <rect x="40" y="182" width="9" height="18" rx="2" class="c" />
+    <rect x="74" y="186" width="9" height="18" rx="2" class="c" />
+    <!-- reflet sur un clou -->
+    <rect x="25" y="140" width="3" height="4" class="white" />
+  </g>
+
+  <!-- LAYER: fx (idle = vide) -->
+  <g id="fx"></g>
+</svg>

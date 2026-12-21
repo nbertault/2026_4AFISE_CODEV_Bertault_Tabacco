@@ -8,6 +8,12 @@
     grille de 48 x 56 pixels, puis contournee automatiquement et exportee en PNG
     (System.Drawing, plus proche voisin) et en SVG.
 
+    Les trois unites de police : Policier flashball, Policier fumigene, Policier fusil.
+    Les trois manifestants : Manifestant isole, Manifestant casseur, Manifestant
+    echauffeur, ainsi que leurs 5 armes (molotov, batte cloutee, cle a molette,
+    bouteille cassee, tuyau affute).
+    Le script nettoie les anciennes sorties avant de regenerer.
+
     Aucune dependance externe, aucun acces reseau. Compatible avec la contrainte
     hors ligne du projet (AGENTS.project.md).
 
@@ -45,6 +51,11 @@ if (-not (Test-Path -LiteralPath $unitsDir)) {
     New-Item -ItemType Directory -Path $unitsDir -Force | Out-Null
 }
 
+# Nettoyage : les 12 anciennes unites sont remplacees par les 3 nouveaux types.
+Get-ChildItem -LiteralPath $unitsDir -Filter '*.png' -File -ErrorAction SilentlyContinue | Remove-Item -Force
+$obsoleteDir = Join-Path $unitsDir 'gardien_de_la_paix'
+if (Test-Path -LiteralPath $obsoleteDir) { Remove-Item -LiteralPath $obsoleteDir -Recurse -Force }
+
 $W = 48
 $H = 56
 
@@ -58,18 +69,25 @@ $globalPalette = @{
 }
 
 $units = @(
-    @{ id = 'gardien_de_la_paix'; nom = 'Gardien de la paix'; base = '#2B3A67'; dark = '#1F2A4A'; accent = '#4C8DBF'; prop = '#3A3F4B'; propDark = '#24262B'; head = 'kepi' }
-    @{ id = 'brigadier'; nom = 'Brigadier'; base = '#2B3A67'; dark = '#1F2A4A'; accent = '#E8B33C'; prop = '#3A3F4B'; propDark = '#24262B'; head = 'kepi'; chevrons = $true }
-    @{ id = 'major'; nom = 'Major'; base = '#2B3A67'; dark = '#1F2A4A'; accent = '#8C2F39'; prop = '#D8D2C4'; propDark = '#A39C8C'; head = 'kepi'; moustache = $true }
-    @{ id = 'commissaire'; nom = 'Commissaire'; base = '#1F2A4A'; dark = '#141B30'; accent = '#E8B33C'; prop = '#F2F4F8'; propDark = '#C9CDD6'; head = 'kepi'; noLegs = $true }
-    @{ id = 'crs'; nom = 'CRS'; base = '#3E4A5B'; dark = '#2A3340'; accent = '#8FA3BF'; prop = '#3E4A5B'; propDark = '#232A35'; head = 'visor'; shield = 'pavois'; shieldBase = '#5B6A7F'; shieldRim = '#8FA3BF' }
-    @{ id = 'gendarme_mobile'; nom = 'Gendarme mobile'; base = '#4A5D3A'; dark = '#334228'; accent = '#C9A227'; prop = '#4A5D3A'; propDark = '#334228'; head = 'beret'; shield = 'petit'; shieldBase = '#5F7048'; shieldRim = '#C9A227' }
-    @{ id = 'bac'; nom = 'BAC'; base = '#24262B'; dark = '#15171A'; accent = '#E4622A'; prop = '#3A3F4B'; propDark = '#24262B'; head = 'hood' }
-    @{ id = 'bri'; nom = 'BRI'; base = '#243044'; dark = '#18202E'; accent = '#35D0C0'; prop = '#3A3F4B'; propDark = '#24262B'; head = 'helmet'; rifle = $true }
-    @{ id = 'brigade_canine'; nom = 'Brigade canine'; base = '#2B3A67'; dark = '#1F2A4A'; accent = '#B07A46'; prop = '#B07A46'; propDark = '#7E5632'; head = 'kepi'; dog = $true }
-    @{ id = 'motard'; nom = 'Motard'; base = '#1D2B53'; dark = '#131C3A'; accent = '#F2F4F8'; prop = '#24262B'; propDark = '#15171A'; head = 'roundhelmet'; moto = $true }
-    @{ id = 'gign'; nom = 'GIGN'; base = '#1C1F26'; dark = '#12141A'; accent = '#C0392B'; prop = '#1C1F26'; propDark = '#12141A'; head = 'gasmask'; bouclier = $true; shieldBase = '#24272F'; shieldRim = '#3A3F4B' }
-    @{ id = 'raid'; nom = 'RAID'; base = '#141821'; dark = '#0C0F15'; accent = '#F2F4F8'; prop = '#F2F4F8'; propDark = '#C9CDD6'; head = 'helmet'; ram = $true }
+    @{ id = 'flashball'; nom = 'Policier flashball'; kind = 'flashball'; base = '#243044'; dark = '#151B29'; accent = '#4C8DBF'; prop = '#2E333D'; propDark = '#181B22' }
+    @{ id = 'fumigene'; nom = 'Policier fumigene'; kind = 'fumigene'; base = '#243044'; dark = '#151B29'; accent = '#E8B33C'; prop = '#2E333D'; propDark = '#181B22'; shieldBase = '#3E4A5B'; shieldRim = '#8FA3BF' }
+    @{ id = 'fusil'; nom = 'Policier fusil'; kind = 'fusil'; base = '#243044'; dark = '#151B29'; accent = '#E4622A'; prop = '#2E333D'; propDark = '#181B22' }
+)
+
+# Manifestants : 3 types (planches Homeless_1, Homeless_2, Homeless_3, dedoublonnees).
+$manifUnits = @(
+    @{ id = 'isole'; nom = 'Manifestant isole'; kind = 'isole'; base = '#4A4640'; dark = '#2E2A26'; accent = '#5FAF4C'; prop = '#5E8C7A'; propDark = '#35594C' }
+    @{ id = 'casseur'; nom = 'Manifestant casseur'; kind = 'casseur'; base = '#3F4A52'; dark = '#28323A'; accent = '#D6453D'; prop = '#7A5230'; propDark = '#4E331E' }
+    @{ id = 'echauffeur'; nom = 'Manifestant echauffeur'; kind = 'echauffeur'; base = '#4E4438'; dark = '#322B23'; accent = '#B84FA8'; prop = '#5E8C7A'; propDark = '#35594C' }
+)
+
+# Armes des manifestants : 5 familles (5 icones uniques, sans doublon).
+$manifWeapons = @(
+    @{ id = 'molotov'; nom = 'Cocktail molotov'; prop = '#5E8C7A'; propDark = '#35594C'; accent = '#F2D16B' }
+    @{ id = 'batte_cloutee'; nom = 'Batte cloutee'; prop = '#7A5230'; propDark = '#4E331E'; accent = '#F2F4F8' }
+    @{ id = 'cle_molette'; nom = 'Cle a molette'; prop = '#2E333D'; propDark = '#181B22'; accent = '#F2F4F8' }
+    @{ id = 'bouteille_cassee'; nom = 'Bouteille cassee'; prop = '#5E8C7A'; propDark = '#35594C'; accent = '#F2F4F8' }
+    @{ id = 'tuyau_affute'; nom = 'Tuyau affute'; prop = '#2E333D'; propDark = '#181B22'; accent = '#F2F4F8' }
 )
 
 # --- Primitives ------------------------------------------------------------
@@ -175,166 +193,256 @@ function Has-Key {
 function Draw-Officer {
     param($Grid, $Spec)
 
-    $skipEyes = $false
-    $eyeY = 16
+    # Jambes courtes et bottes
+    Draw-Rect $Grid 16 42 21 50 'A'
+    Draw-Rect $Grid 27 42 32 50 'A'
+    Draw-Rect $Grid 18 42 21 50 'B'
+    Draw-Rect $Grid 29 42 32 50 'B'
+    Draw-Rect $Grid 14 50 22 54 'Q'
+    Draw-Rect $Grid 26 50 34 54 'Q'
 
-    # Corps
-    if (Has-Key $Spec 'moto') {
-        Draw-Circle $Grid 13 45 7 'Q'
-        Draw-Circle $Grid 13 45 3 'C'
-        Draw-Circle $Grid 35 45 7 'Q'
-        Draw-Circle $Grid 35 45 3 'C'
-        Draw-Rect $Grid 13 38 35 42 'C'
-        Draw-Rect $Grid 20 24 32 38 'A'
-        Draw-Rect $Grid 20 24 32 26 'B'
-        $eyeY = 14
-    }
-    elseif (Has-Key $Spec 'noLegs') {
-        for ($y = 26; $y -le 53; $y++) {
-            $spread = [int](($y - 26) * 0.22)
-            Draw-Rect $Grid (14 - $spread) $y (34 + $spread) $y 'A'
-        }
-        Draw-Rect $Grid 12 26 16 29 'C'
-        Draw-Rect $Grid 32 26 36 29 'C'
-        Draw-Rect $Grid 20 30 28 44 'B'
-    }
-    else {
-        Draw-Rect $Grid 16 44 21 53 'B'
-        Draw-Rect $Grid 27 44 32 53 'B'
-        Draw-Rect $Grid 13 26 35 44 'A'
-        Draw-Rect $Grid 13 40 35 44 'B'
-        Draw-Rect $Grid 10 28 13 40 'A'
-        Draw-Rect $Grid 35 28 38 40 'A'
-        Draw-Rect $Grid 10 38 13 41 'S'
-        Draw-Rect $Grid 35 38 38 41 'S'
+    # Torse : gilet tactique sur uniforme bleu nuit
+    Draw-Rect $Grid 13 22 35 41 'A'
+    Draw-Rect $Grid 15 26 33 37 'B'
+    Draw-Rect $Grid 17 29 21 35 'P'
+    Draw-Rect $Grid 23 29 27 35 'P'
+    Draw-Rect $Grid 29 29 33 35 'P'
+    Draw-Rect $Grid 13 38 35 41 'Q'
+
+    # Bras et gants
+    Draw-Rect $Grid 10 25 13 37 'A'
+    Draw-Rect $Grid 35 25 38 37 'A'
+    Draw-Rect $Grid 10 35 13 38 'Q'
+    Draw-Rect $Grid 35 35 38 38 'Q'
+
+    # Patch d'epaule (accent) pour le fusil
+    if ($Spec['kind'] -eq 'fusil') {
+        Draw-Rect $Grid 32 23 36 25 'C'
     }
 
-    # Tete : base
-    if ($Spec.head -eq 'gasmask') {
-        Draw-Circle $Grid 24 13 8 'A'
-        $skipEyes = $true
-    }
-    elseif ($Spec.head -eq 'hood') {
-        Draw-Circle $Grid 24 17 12 'A'
-        Draw-Circle $Grid 24 18 7 'S'
-        $eyeY = 18
-    }
-    elseif (Has-Key $Spec 'moto') {
-        Draw-Circle $Grid 26 15 9 'S'
-        $eyeY = 14
-    }
-    else {
-        Draw-Circle $Grid 24 17 10 'S'
-    }
+    # Cou cagoule et tete casquee
+    Draw-Rect $Grid 19 19 29 22 'Q'
+    Draw-Circle $Grid 24 11 10 'B'
 
-    # Couvre-chef
-    switch ($Spec.head) {
-        'kepi' {
-            Draw-Rect $Grid 15 5 33 11 'A'
-            Draw-Rect $Grid 15 11 33 13 'C'
-            Draw-Rect $Grid 11 13 37 14 'B'
+    # Calotte du casque
+    Draw-Rect $Grid 15 2 33 6 'A'
+
+    # Visiere large (accent unique de l'unite)
+    Draw-Rect $Grid 14 6 34 15 'C'
+    Draw-Rect $Grid 16 15 32 20 'B'
+
+    # Yeux dans la visiere (2 gros ovales blancs, pupille flottante)
+    Draw-Circle $Grid 20 10 3 'W'
+    Draw-Circle $Grid 28 10 3 'W'
+    Set-Px $Grid 19 10 'E'
+    Set-Px $Grid 20 11 'E'
+    Set-Px $Grid 27 10 'E'
+    Set-Px $Grid 28 11 'E'
+
+    # Prop : arme ou bouclier, lu par la forme
+    switch ($Spec['kind']) {
+        'flashball' {
+            Draw-Rect $Grid 2 31 40 33 'P'
+            Draw-Rect $Grid 38 29 46 36 'Q'
+            Draw-Circle $Grid 26 36 3 'Q'
+            Draw-Rect $Grid 8 29 16 30 'Q'
+            Set-Px $Grid 4 31 'C'
+            Set-Px $Grid 5 31 'C'
         }
-        'beret' {
-            Draw-Ellipse $Grid 22 8 13 5 'A'
-            Draw-Rect $Grid 12 11 34 12 'B'
+        'fumigene' {
+            Draw-Rect $Grid 5 22 19 53 'R'
+            Draw-Rect $Grid 5 22 19 24 'T'
+            Draw-Rect $Grid 5 51 19 53 'T'
+            Draw-Rect $Grid 5 22 7 53 'T'
+            Draw-Rect $Grid 17 22 19 53 'T'
+            Draw-Rect $Grid 10 28 14 32 'C'
+            Draw-Rect $Grid 2 19 14 21 'P'
+            Draw-Rect $Grid 12 17 16 23 'Q'
         }
-        'visor' {
-            Draw-Rect $Grid 15 5 33 12 'A'
-            Draw-Rect $Grid 14 12 34 14 'C'
-            Draw-Rect $Grid 11 14 37 15 'B'
-        }
-        'helmet' {
-            Draw-Circle $Grid 24 13 11 'A'
-            Draw-Rect $Grid 12 14 36 16 'A'
-            Draw-Rect $Grid 13 16 35 17 'B'
-            $eyeY = 18
-        }
-        'roundhelmet' {
-            Draw-Circle $Grid 26 13 10 'A'
-            Draw-Rect $Grid 18 17 34 19 'C'
-            $eyeY = 20
-        }
-        'gasmask' {
-            Draw-Rect $Grid 17 5 31 9 'A'
-            Draw-Circle $Grid 20 13 3 'C'
-            Draw-Circle $Grid 28 13 3 'C'
+        'fusil' {
+            Draw-Rect $Grid 2 31 42 33 'P'
+            Draw-Rect $Grid 34 28 46 36 'Q'
+            Draw-Rect $Grid 22 33 25 39 'Q'
+            Draw-Rect $Grid 8 28 12 30 'Q'
+            Set-Px $Grid 4 31 'C'
+            Set-Px $Grid 5 31 'C'
         }
     }
+}
 
-    # Yeux (toujours apres le couvre-chef)
-    if (-not $skipEyes) {
-        $leftX = 24 - 5
-        $rightX = 24 + 4
-        if (Has-Key $Spec 'moto') { $leftX = 26 - 4; $rightX = 26 + 3 }
-        Draw-Circle $Grid $leftX $eyeY 3 'W'
-        Draw-Circle $Grid $rightX $eyeY 3 'W'
-        Set-Px $Grid ($leftX + 1) ($eyeY + 1) 'E'
-        Set-Px $Grid ($rightX + 1) ($eyeY + 1) 'E'
-    }
+# --- Anatomie des manifestants --------------------------------------------
 
-    # Details
-    if (Has-Key $Spec 'moustache') {
-        Draw-Rect $Grid 18 21 30 23 'K'
-    }
+function Draw-Manifestant {
+    param($Grid, $Spec)
 
-    if (Has-Key $Spec 'chevrons') {
-        Draw-Rect $Grid 35 30 38 31 'C'
-        Draw-Rect $Grid 35 33 38 34 'C'
-        Draw-Rect $Grid 34 22 37 25 'C'
-    }
-
-    if (Has-Key $Spec 'rifle') {
-        Draw-Line $Grid 28 40 44 28 'P'
-        Draw-Line $Grid 28 41 44 29 'Q'
-        Set-Px $Grid 40 30 'C'
-    }
-
-    if (Has-Key $Spec 'shield') {
-        $grand = ($Spec.shield -eq 'pavois')
-        if ($grand) {
-            Draw-Rect $Grid 5 23 42 53 'R'
-            Draw-Rect $Grid 5 23 42 25 'T'
-            Draw-Rect $Grid 5 51 42 53 'T'
-            Draw-Rect $Grid 5 23 7 53 'T'
-            Draw-Rect $Grid 40 23 42 53 'T'
-            Draw-Rect $Grid 21 28 25 50 'T'
+    switch ($Spec['kind']) {
+        'isole' {
+            # jambes courtes + bottes
+            Draw-Rect $Grid 16 44 21 52 'B'
+            Draw-Rect $Grid 27 44 32 52 'B'
+            Draw-Rect $Grid 14 51 22 55 'K'
+            Draw-Rect $Grid 26 51 34 55 'K'
+            # veste usee (base + ombre)
+            Draw-Rect $Grid 13 25 35 46 'A'
+            Draw-Rect $Grid 24 25 35 46 'B'
+            # echarpe accent
+            Draw-Rect $Grid 16 22 32 25 'C'
+            # bras avant tendu vers la gauche + main
+            Draw-Rect $Grid 8 27 14 37 'A'
+            Draw-Rect $Grid 7 35 14 39 'S'
+            # bras arriere
+            Draw-Rect $Grid 35 27 39 41 'B'
+            Draw-Rect $Grid 35 39 39 43 'S'
+            # tete + barbe + bonnet
+            Draw-Circle $Grid 24 13 10 'S'
+            Draw-Rect $Grid 16 18 32 23 'B'
+            Draw-Rect $Grid 15 3 33 8 'A'
+            Draw-Rect $Grid 14 8 34 11 'C'
+            # yeux
+            Draw-Circle $Grid 20 13 3 'W'
+            Draw-Circle $Grid 28 13 3 'W'
+            Set-Px $Grid 19 13 'E'
+            Set-Px $Grid 20 14 'E'
+            Set-Px $Grid 27 13 'E'
+            Set-Px $Grid 28 14 'E'
+            # bouteille cassee tenue vers la gauche
+            Draw-Rect $Grid 1 30 11 34 'P'
+            Draw-Rect $Grid 1 30 11 31 'Q'
+            Draw-Rect $Grid 1 28 4 31 'P'
+            Set-Px $Grid 0 26 'P'
+            Set-Px $Grid 2 25 'P'
+            Set-Px $Grid 4 26 'P'
+            Set-Px $Grid 3 32 'W'
         }
-        else {
-            Draw-Rect $Grid 12 27 36 53 'R'
-            Draw-Rect $Grid 12 27 36 29 'T'
-            Draw-Rect $Grid 12 51 36 53 'T'
-            Draw-Rect $Grid 12 27 14 53 'T'
-            Draw-Rect $Grid 34 27 36 53 'T'
+        'casseur' {
+            # jambes larges
+            Draw-Rect $Grid 14 45 22 53 'B'
+            Draw-Rect $Grid 26 45 34 53 'B'
+            Draw-Rect $Grid 12 52 22 55 'K'
+            Draw-Rect $Grid 26 52 36 55 'K'
+            # torse large (epaules carrees)
+            Draw-Rect $Grid 10 24 38 46 'A'
+            Draw-Rect $Grid 24 24 38 46 'B'
+            # gilet sombre
+            Draw-Rect $Grid 15 27 33 44 'Q'
+            # bandana accent
+            Draw-Rect $Grid 16 21 32 25 'C'
+            # bras avant + main
+            Draw-Rect $Grid 6 26 12 38 'A'
+            Draw-Rect $Grid 5 36 12 41 'S'
+            # bras arriere + main
+            Draw-Rect $Grid 36 26 42 40 'B'
+            Draw-Rect $Grid 36 38 42 43 'S'
+            # tete + crane + bandana
+            Draw-Circle $Grid 24 12 9 'S'
+            Draw-Rect $Grid 15 3 33 8 'B'
+            Draw-Rect $Grid 14 8 34 11 'C'
+            Draw-Rect $Grid 19 18 29 20 'B'
+            # yeux
+            Draw-Circle $Grid 20 12 3 'W'
+            Draw-Circle $Grid 28 12 3 'W'
+            Set-Px $Grid 19 12 'E'
+            Set-Px $Grid 20 13 'E'
+            Set-Px $Grid 27 12 'E'
+            Set-Px $Grid 28 13 'E'
+            # batte cloutee en travers, tenue par la main arriere
+            Draw-Line $Grid 38 39 4 28 'P'
+            Draw-Line $Grid 38 40 4 29 'Q'
+            Draw-Circle $Grid 5 28 2 'P'
+            Set-Px $Grid 3 24 'W'
+            Set-Px $Grid 7 23 'W'
+            Set-Px $Grid 2 29 'W'
+            Set-Px $Grid 8 27 'W'
+        }
+        'echauffeur' {
+            # jambes fines
+            Draw-Rect $Grid 17 46 22 53 'B'
+            Draw-Rect $Grid 27 46 32 53 'B'
+            Draw-Rect $Grid 15 52 23 55 'K'
+            Draw-Rect $Grid 26 52 34 55 'K'
+            # sweat a capuche
+            Draw-Rect $Grid 14 25 34 47 'A'
+            Draw-Rect $Grid 24 25 34 47 'B'
+            Draw-Rect $Grid 17 36 31 42 'Q'
+            # echarpe accent + pan qui pend
+            Draw-Rect $Grid 16 21 32 25 'C'
+            Draw-Rect $Grid 30 25 34 34 'C'
+            # bras arriere
+            Draw-Rect $Grid 35 27 39 41 'B'
+            Draw-Rect $Grid 35 39 39 43 'S'
+            # bras avant leve + main
+            Draw-Rect $Grid 6 20 13 27 'A'
+            Draw-Rect $Grid 5 15 12 21 'S'
+            # capuche + visage
+            Draw-Circle $Grid 24 12 11 'A'
+            Draw-Circle $Grid 24 13 8 'B'
+            Draw-Circle $Grid 24 14 6 'S'
+            # yeux
+            Draw-Circle $Grid 20 13 2 'W'
+            Draw-Circle $Grid 27 13 2 'W'
+            Set-Px $Grid 19 13 'E'
+            Set-Px $Grid 26 13 'E'
+            # cocktail molotov tenu en haut a gauche
+            Draw-Rect $Grid 4 3 9 16 'P'
+            Draw-Rect $Grid 5 1 8 3 'P'
+            Draw-Rect $Grid 6 5 7 14 'Q'
+            Draw-Rect $Grid 3 0 10 2 'C'
         }
     }
+}
 
-    if (Has-Key $Spec 'bouclier') {
-        Draw-Circle $Grid 24 38 16 'T'
-        Draw-Circle $Grid 24 38 15 'R'
-        Draw-Circle $Grid 24 38 12 'B'
-        Set-Px $Grid 24 30 'T'
-        Set-Px $Grid 23 38 'T'
-        Set-Px $Grid 25 38 'T'
-    }
+function Draw-Weapon {
+    param($Grid, $Spec)
 
-    if (Has-Key $Spec 'ram') {
-        Draw-Rect $Grid 30 31 45 35 'P'
-        Draw-Rect $Grid 30 35 45 36 'Q'
-        Draw-Rect $Grid 43 29 45 37 'Q'
-        Draw-Rect $Grid 31 36 33 39 'B'
-        Draw-Rect $Grid 38 36 40 39 'B'
-    }
-
-    if (Has-Key $Spec 'dog') {
-        Draw-Ellipse $Grid 7 46 5 4 'D'
-        Draw-Rect $Grid 4 49 5 52 'Q'
-        Draw-Rect $Grid 9 49 10 52 'Q'
-        Draw-Circle $Grid 10 38 4 'D'
-        Draw-Rect $Grid 7 33 8 35 'D'
-        Draw-Rect $Grid 11 33 12 35 'D'
-        Draw-Rect $Grid 13 38 15 40 'D'
-        Draw-Rect $Grid 1 40 2 43 'D'
-        Set-Px $Grid 11 38 'E'
+    switch ($Spec['id']) {
+        'molotov' {
+            Draw-Rect $Grid 18 24 29 45 'P'
+            Draw-Rect $Grid 28 26 29 45 'Q'
+            Draw-Rect $Grid 20 20 27 24 'P'
+            Draw-Rect $Grid 22 14 25 20 'P'
+            Draw-Rect $Grid 20 10 27 14 'C'
+            Set-Px $Grid 21 7 'C'
+            Set-Px $Grid 25 6 'C'
+            Set-Px $Grid 23 8 'C'
+        }
+        'batte_cloutee' {
+            Draw-Line $Grid 8 14 40 44 'P'
+            Draw-Line $Grid 9 14 41 44 'Q'
+            Draw-Circle $Grid 9 14 3 'P'
+            Set-Px $Grid 5 10 'C'
+            Set-Px $Grid 11 8 'C'
+            Set-Px $Grid 3 15 'C'
+            Set-Px $Grid 14 12 'C'
+            Set-Px $Grid 8 18 'C'
+        }
+        'cle_molette' {
+            Draw-Line $Grid 8 42 32 18 'P'
+            Draw-Line $Grid 9 42 33 18 'Q'
+            Draw-Rect $Grid 28 8 34 22 'P'
+            Draw-Rect $Grid 34 8 44 13 'P'
+            Draw-Rect $Grid 34 18 40 22 'P'
+            Draw-Rect $Grid 30 14 34 16 'Q'
+            Set-Px $Grid 42 9 'C'
+        }
+        'bouteille_cassee' {
+            Draw-Rect $Grid 18 20 29 44 'P'
+            Draw-Rect $Grid 28 22 29 44 'Q'
+            Draw-Rect $Grid 21 12 26 20 'P'
+            Set-Px $Grid 20 9 'P'
+            Set-Px $Grid 22 7 'P'
+            Set-Px $Grid 24 10 'P'
+            Set-Px $Grid 26 6 'P'
+            Set-Px $Grid 27 11 'P'
+            Set-Px $Grid 20 34 'C'
+        }
+        'tuyau_affute' {
+            Draw-Line $Grid 7 43 38 12 'P'
+            Draw-Line $Grid 9 45 40 14 'Q'
+            Draw-Line $Grid 38 12 46 4 'P'
+            Draw-Line $Grid 40 14 46 4 'Q'
+            Draw-Rect $Grid 20 26 26 32 'Q'
+            Set-Px $Grid 43 6 'C'
+        }
     }
 }
 
@@ -428,6 +536,59 @@ function Convert-GridToSvg {
     return ($parts -join "`n")
 }
 
+function Export-SpriteSet {
+    param($Sprites, [string]$UnitsDir, [string]$RosterPrefix)
+
+    foreach ($sprite in $Sprites) {
+        $path = Join-Path $UnitsDir ("{0}.png" -f $sprite.id)
+        Save-GridPng $sprite.grid $sprite.spec $path $Scale 0 $W $true
+    }
+
+    $spacing = 6
+    $rosterWidth = ($Sprites.Count * $W) + (($Sprites.Count - 1) * $spacing)
+    $rosterScale = 4
+    $rosterBitmap = New-Object System.Drawing.Bitmap ($rosterWidth * $rosterScale), ($H * $rosterScale)
+    $rosterGraphics = [System.Drawing.Graphics]::FromImage($rosterBitmap)
+    $rosterGraphics.Clear([System.Drawing.Color]::FromArgb(255, 22, 25, 32))
+    $rosterCache = New-BrushCache
+    $svgParts = New-Object System.Collections.Generic.List[string]
+
+    try {
+        for ($index = 0; $index -lt $Sprites.Count; $index++) {
+            $sprite = $Sprites[$index]
+            for ($x = 0; $x -lt $W; $x++) {
+                for ($y = 0; $y -lt $H; $y++) {
+                    $letter = $sprite.grid[$x, $y]
+                    if ([string]::IsNullOrEmpty($letter)) { continue }
+                    $brush = Get-Brush $rosterCache (Get-ColorKey $letter $sprite.spec)
+                    $px = (($index * ($W + $spacing)) + $x) * $rosterScale
+                    $rosterGraphics.FillRectangle($brush, $px, $y * $rosterScale, $rosterScale, $rosterScale)
+                }
+            }
+            $svgParts.Add((Convert-GridToSvg $sprite.grid $sprite.spec ($index * ($W + $spacing))))
+        }
+        $rosterPng = Join-Path $OutDir ("{0}.png" -f $RosterPrefix)
+        $rosterBitmap.Save($rosterPng, [System.Drawing.Imaging.ImageFormat]::Png)
+    }
+    finally {
+        foreach ($brush in $rosterCache.Values) { $brush.Dispose() }
+        $rosterGraphics.Dispose()
+        $rosterBitmap.Dispose()
+    }
+
+    $svgContent = @"
+<svg xmlns="http://www.w3.org/2000/svg" width="$($rosterWidth * 8)" height="$($H * 8)" viewBox="0 0 $rosterWidth $H" shape-rendering="crispEdges">
+<rect width="$rosterWidth" height="$H" fill="#161920"/>
+$($svgParts -join "`n")
+</svg>
+"@
+
+    $rosterSvg = Join-Path $OutDir ("{0}.svg" -f $RosterPrefix)
+    Set-Content -LiteralPath $rosterSvg -Value $svgContent -Encoding UTF8
+    Write-Host ("Planche  : {0}" -f $rosterPng) -ForegroundColor Green
+    Write-Host ("Vectoriel: {0}" -f $rosterSvg) -ForegroundColor Green
+}
+
 # --- Generation ------------------------------------------------------------
 
 Write-Host ''
@@ -506,4 +667,59 @@ Write-Host ''
 Write-Host ("Planche  : {0}" -f $rosterPath) -ForegroundColor Green
 Write-Host ("Vectoriel: {0}" -f $svgPath) -ForegroundColor Green
 Write-Host ("Sprites  : {0} fichiers dans {1}" -f $sprites.Count, $unitsDir) -ForegroundColor Green
+
+# --- Manifestants et leurs armes -------------------------------------------
+
+$manifDir = Join-Path $OutDir 'manifestants'
+if (-not (Test-Path -LiteralPath $manifDir)) {
+    New-Item -ItemType Directory -Path $manifDir -Force | Out-Null
+}
+$manifArmesDir = Join-Path $manifDir 'armes'
+if (-not (Test-Path -LiteralPath $manifArmesDir)) {
+    New-Item -ItemType Directory -Path $manifArmesDir -Force | Out-Null
+}
+Get-ChildItem -LiteralPath $manifDir -Filter '*.png' -File -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -LiteralPath $manifArmesDir -Filter '*.png' -File -ErrorAction SilentlyContinue | Remove-Item -Force
+
+Write-Host ''
+Write-Host 'Sprites pixel art - manifestants' -ForegroundColor Cyan
+$manifSprites = New-Object System.Collections.Generic.List[object]
+
+foreach ($unit in $manifUnits) {
+    $grid = New-Grid
+    Draw-Manifestant $grid $unit
+
+    $outline = Get-Outline $grid
+    for ($x = 0; $x -lt $W; $x++) {
+        for ($y = 0; $y -lt $H; $y++) {
+            if ($outline[$x, $y]) { $grid.SetValue('K', $x, $y) }
+        }
+    }
+
+    $manifSprites.Add([pscustomobject]@{ id = $unit.id; nom = $unit.nom; grid = $grid; spec = $unit })
+    Write-Host ("  {0,-24} -> manifestants/{1}.png" -f $unit.nom, $unit.id)
+}
+
+Export-SpriteSet $manifSprites $manifDir 'manifestants-pixel-roster'
+
+Write-Host ''
+Write-Host 'Sprites pixel art - armes des manifestants' -ForegroundColor Cyan
+$weaponSprites = New-Object System.Collections.Generic.List[object]
+
+foreach ($weapon in $manifWeapons) {
+    $grid = New-Grid
+    Draw-Weapon $grid $weapon
+
+    $outline = Get-Outline $grid
+    for ($x = 0; $x -lt $W; $x++) {
+        for ($y = 0; $y -lt $H; $y++) {
+            if ($outline[$x, $y]) { $grid.SetValue('K', $x, $y) }
+        }
+    }
+
+    $weaponSprites.Add([pscustomobject]@{ id = $weapon.id; nom = $weapon.nom; grid = $grid; spec = $weapon })
+    Write-Host ("  {0,-24} -> manifestants/armes/{1}.png" -f $weapon.nom, $weapon.id)
+}
+
+Export-SpriteSet $weaponSprites $manifArmesDir 'manifestants-armes-pixel-roster'
 exit 0

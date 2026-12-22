@@ -7,6 +7,9 @@
 
 - Design des personnages et de leurs props : `agent/HARBER/art/`,
   `agent/HARBER/docs/`, `agent/HARBER/README.md`.
+- Animation des personnages : états, transitions et comportements selon la
+  situation, dans `agent/HARBER/art/` et `agent/HARBER/docs/`, via l'agent
+  `harber/animator`.
 - Données de design (unités, armes, escalade) : `agent/HARBER/data/`, en lecture
   seule pour les agents de génération d'assets.
 - Git : branches, commits, conflits, PR vers `dev` et milestones, via l'agent
@@ -24,6 +27,9 @@
   `agent/HARBER/docs/art-direction.md` §2 est fermée, on n'en invente pas.
 - SVG écrits à la main, `256 × 256`, pieds en `(128, 256)`, regard vers la gauche,
   calques `fx / prop / tete / corps`.
+- Animation : feuilles `idle` 8, `spawn` 6, `attaque` 6, `touche` 2, `mort` 8 et
+  courbes de `art-direction.md` §5 ; comportement déterministe par situation,
+  tout ajout non acté marqué `[proposé]`.
 - Zéro dépendance ajoutée, zéro requête réseau, zéro asset distant : les outils
   sont locaux (`powershell`), les fichiers sont versionnés.
 - Les scripts PowerShell restent en ASCII pur (PowerShell 5.1 lit les `.ps1` en

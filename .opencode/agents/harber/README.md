@@ -1,20 +1,22 @@
 # Équipe d'agents — Harber
 
 Jeu d'agents OpenCode personnel, versionné dans le dépôt. Les identifiants sont
-préfixés par le chemin : `harber/committer`, `harber/character-designer`. Aucune
-collision avec les agents globaux ni avec ceux de Nolhan (`bertault/…`).
+préfixés par le chemin : `harber/committer`, `harber/character-designer`,
+`harber/animator`. Aucune collision avec les agents globaux ni avec ceux de
+Nolhan (`bertault/…`).
 
-## Les deux agents primaires — `Tab` pour passer de l'un à l'autre
+## Les trois agents primaires — `Tab` pour passer de l'un à l'autre
 
 | Agent | Rôle | Git |
 | --- | --- | --- |
 | `harber/committer` | branches, commits, conflits, push, PR vers `dev`, milestones | `commit` autorisé (aperçu obligatoire avant exécution) ; `--no-verify` interdit ; `push`, `gh pr create`, `gh pr merge`, `gh api` en `ask` ; force-push et push direct sur `dev`/`main` interdits |
 | `harber/character-designer` | silhouettes, sprites et fiches des personnages et de leurs props | lecture seule ; il affiche les commandes `git` utiles mais ne commite jamais |
+| `harber/animator` | états d'animation, transitions et comportements des personnages selon la situation | lecture seule ; il écrit dans `agent/HARBER/art/**` et `agent/HARBER/docs/**` et ne commite jamais |
 
 Le changement d'agent primaire **conserve la session** : le committer voit le
-contexte et le diff que le designer vient de produire. Le trajet normal est
-designer → `Tab` → committer → portail vert → aperçu → accord → commit → push →
-PR → merge.
+contexte et le diff que le designer ou l'animateur vient de produire. Le trajet
+normal est designer/animateur → `Tab` → committer → portail vert → aperçu →
+accord → commit → push → PR → merge.
 
 ## Différence avec `bertault/committer`
 
@@ -32,8 +34,8 @@ exception temporaire à la règle « un milestone = une version » d'`AGENTS.md`
 
 ## Utilisation
 
-- Les deux agents sont primaires : `Tab` les fait tourner, aucun ne lance l'autre.
-- Aucun des deux n'a de sous-agent : ils travaillent seuls et rapportent.
+- Les trois agents sont primaires : `Tab` les fait tourner, aucun ne lance l'autre.
+- Aucun des trois n'a de sous-agent : ils travaillent seuls et rapportent.
 - Pour faire de `harber/committer` l'agent par défaut de ce dépôt, l'ajouter dans
   la configuration **globale** (`~/.config/opencode/opencode.json`) et non dans le
   dépôt, sinon le réglage s'applique aussi à Nolhan :

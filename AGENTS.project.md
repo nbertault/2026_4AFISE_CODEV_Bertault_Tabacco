@@ -24,15 +24,24 @@ Vérification : onglet Réseau du navigateur, zéro requête hors `localhost`.
 ## Arborescence
 
 ```
-Dockerfile  docker-compose.yml  nginx.conf
-scripts/fetch-zones.mjs
+Dockerfile  docker-compose.yml  docker/nginx.conf
+tools/fetch-zones.mjs
+docs/agents/{bertault,harber}.md  .opencode/agents/bertault/
+Milestones/{README.md,decisions-transverses.md,v1.*.md}
 src/{main.tsx,App.tsx}
 src/components/{ParisMap,ZonePanel,ZoneList,Legend,StatsBar,GameClock,SettingsPanel}.tsx
 src/game/{balance,clock,stats,state,preferences,random,tension}.ts, src/game/{useGameClock,useGameTension,useSettings}.ts
 src/scene/{prng,projection,street,render}.ts, src/scene/{StreetScene,StreetView}.tsx
 src/data/{arrondissements.geojson,zones.ts,streetNames.ts}
 src/styles/
+rapport/{README.md,contenu.json,rapport-projet.pdf,rapport-projet.docx}
+rapport/_gabarit/{charte,generer,verifier}.py, rapport/_gabarit/logos/
 ```
+
+L'historique des décisions, version par version, vit dans **`Milestones/`** :
+une fiche par milestone, plus les règles transverses. Une décision qui n'a pas de
+trace dans une issue ou une pull request n'y entre pas, ou y entre signalée comme
+reconstituée.
 
 ## Vue de rue
 

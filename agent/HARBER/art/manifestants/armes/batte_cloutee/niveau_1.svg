@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Batte cloutee - tier I - prop 96x48 - ancre main droite (88,34) - pointe vers la gauche -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .wood { fill: #7A5230; }
+      .wood-dark { fill: #4E331E; }
+      .nail { fill: #B8B2A6; }
+    </style>
+  </defs>
+  <!-- fut court -->
+  <path d="M 46 25 L 68 28 L 68 40 L 46 43 Q 38 42 38 34 Q 38 26 46 25 Z" class="wood" />
+  <path d="M 46 34 L 68 34 L 68 40 L 46 43 Q 40 42 39 36 Z" class="wood-dark" />
+  <path d="M 46 25 L 68 28 L 68 40 L 46 43 Q 38 42 38 34 Q 38 26 46 25 Z" class="c" />
+  <!-- poignee -->
+  <rect x="68" y="30" width="20" height="8" rx="3" class="wood-dark" />
+  <rect x="68" y="30" width="20" height="8" rx="3" class="c" />
+  <!-- clous -->
+  <rect x="48" y="17" width="5" height="12" rx="1" class="nail" />
+  <rect x="60" y="41" width="5" height="9" rx="1" class="nail" />
+  <rect x="48" y="17" width="5" height="12" rx="1" class="c" />
+  <rect x="60" y="41" width="5" height="9" rx="1" class="c" />
+</svg>

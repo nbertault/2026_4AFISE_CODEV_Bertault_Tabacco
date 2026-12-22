@@ -1,0 +1,185 @@
+{
+  "titre": "Maintien de l'ordre à Paris",
+  "sous_titre": "Serious game de gestion de la sécurité publique — rapport de projet",
+  "auteurs_couverture": "Bertault Nolhan & Hugo Tabacco • ENSIM 4A",
+  "entete_centre": "Co Dev IA",
+  "auteurs_pied": "BERTAULT Nolhan & TABACCO Hugo",
+  "titre_pied": "Rapport de projet",
+  "mention_droite": "4A Informatique | S7",
+  "video": "https://… (à compléter)",
+  "avant_propos": [
+    {
+      "type": "encadre",
+      "texte": "Vidéo de démonstration : https://… (à compléter) — 90 à 120 secondes, commentaire audio des deux membres de l'équipe."
+    }
+  ],
+  "sections": [
+    {
+      "titre": "1. Règles du jeu sérieux",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Le joueur dirige une cellule de sécurité publique chargée de tenir les vingt arrondissements de Paris. Le plateau est la carte réelle de la ville, découpée en zones issues du jeu de données de la Ville de Paris. Chaque zone porte un niveau de tension à quatre crans — calme, vigilance, tension, critique — qui évolue avec le temps."
+        },
+        {
+          "type": "p",
+          "texte": "Le temps est la ressource centrale. L'horloge démarre au jour 1 à 08:00 et avance de trente minutes de jeu par pas : cinq secondes réelles au rythme normal, huit au rythme lent, trois au rythme rapide. Le joueur peut suspendre le temps ou l'avancer d'une heure, ce qui saute deux pas."
+        },
+        {
+          "type": "p",
+          "texte": "Trois jauges, bornées de 0 à 100, décrivent l'état du joueur. Les effectifs (100 au départ) sont la réserve à engager ; la confiance (50) représente le regard de la population et pilote les probabilités de changement d'état ; le renseignement (25) règle l'avance avec laquelle une zone annonce son prochain changement."
+        },
+        {
+          "type": "p",
+          "texte": "La partie n'a pas de condition de fin propre : l'horloge avance tant que le joueur ne la suspend pas. L'objectif — garder le plus de zones possible sous le cran « tension » — est mesuré par le score décrit en section 4."
+        },
+        {
+          "type": "p",
+          "texte": "Une partie est reproductible : la tension est recalculée depuis le calme à chaque rendu, à partir d'une graine fixe et du nombre de pas écoulés. Aucun état n'est accumulé, si bien que rejouer la même partie redonne exactement la même carte et qu'une pause fige la simulation."
+        }
+      ]
+    },
+    {
+      "titre": "2. Contrôles et mécanismes d'interaction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "La carte se pilote à la souris et au clavier. Un clic sélectionne un arrondissement ; la liste latérale propose les vingt zones sous forme de boutons, atteignables à la tabulation, ce qui offre un chemin clavier complet vers chaque zone."
+        },
+        {
+          "type": "p",
+          "texte": "Une zone dont la tension atteint le cran « tension » ouvre la vue de rue. Deux gestes y mènent : le double-clic sur la zone, ou le bouton « Descendre dans la rue » du panneau latéral. Le double-clic ne sert qu'à cela : le zoom de la carte est désactivé pour ne pas entrer en conflit avec l'ouverture."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Vue de rue : glisser horizontalement fait tourner la caméra ; Échap ou « Remonter » revient à la carte.",
+            "Horloge : Pause / Reprendre, et « +1 h » pour avancer de deux pas d'un coup.",
+            "Paramètres : un tiroir latéral, fermé par Échap, par le bouton « Fermer » ou par un clic extérieur ; le focus revient au bouton d'ouverture.",
+            "Réduction des animations : si le système la demande, la transition vers la rue et le clignotement des alertes cèdent la place à des signaux statiques."
+          ]
+        },
+        {
+          "type": "p",
+          "texte": "Les zones annoncées portent une pastille dans la liste et clignotent sur la carte ; la légende donne le sens des quatre crans. L'application ne fait aucune requête réseau : ni tuile, ni police, ni script distant."
+        },
+        {
+          "type": "table",
+          "entetes": ["Action", "Souris", "Clavier"],
+          "largeurs": [5.2, 5.6, 6.6],
+          "lignes": [
+            ["Sélectionner une zone", "Clic sur la carte ou dans la liste", "Tabulation puis Entrée"],
+            ["Ouvrir la vue de rue", "Double-clic sur une zone en tension", "Bouton « Descendre dans la rue »"],
+            ["Tourner la caméra", "Glisser horizontalement", "Non disponible"],
+            ["Revenir à la carte", "Bouton « Remonter »", "Échap"],
+            ["Suspendre le temps", "Bouton « Pause / Reprendre »", "Tabulation puis Entrée"],
+            ["Avancer d'une heure", "Bouton « +1 h »", "Tabulation puis Entrée"],
+            ["Ouvrir les paramètres", "Bouton « Paramètres »", "Tabulation puis Entrée"]
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "3. Modélisation du domaine",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Le domaine est décrit par cinq objets, tous séparés de l'interface et testés sans navigateur."
+        },
+        {
+          "type": "table",
+          "entetes": ["Objet", "Attributs", "Rôle dans la simulation"],
+          "largeurs": [2.6, 7.2, 7.6],
+          "lignes": [
+            ["Zone", "id (c_ar), nom, centroïde, surface, tension", "Unité spatiale ; l'identifiant de la source sert de clé partout."],
+            ["Tension", "cran de 0 à 3", "État dérivé du temps, jamais stocké."],
+            ["Statistiques", "effectifs, confiance, renseignement (0 à 100)", "Ressources et paramètres du joueur."],
+            ["Horloge", "jour, minutes", "Temps de jeu, avance par pas de 30 min."],
+            ["Annonce", "premier changement, avance en pas", "Signalement anticipé d'une zone."]
+          ]
+        },
+        {
+          "type": "p",
+          "texte": "Deux processus font tourner le modèle. À chaque pas, chaque zone tire un nombre reproductible à partir de la graine, du numéro de pas et de son identifiant, puis monte, descend ou reste selon deux probabilités qui ne dépendent que de la confiance : p(monte) = 0,18 − 0,12 × confiance/100 et p(descend) = 0,04 + 0,08 × confiance/100. À confiance nulle, une zone monte donc dans 18 % des pas et redescend dans 4 % ; à confiance pleine, 6 % et 12 %. Le second processus relève, pour chaque zone, le premier pas où elle changera, puis compare cet écart à l'avance permise par le renseignement : de zéro à dix pas, soit cinq heures de jeu au maximum. Une zone dont le changement tombe dans cette fenêtre est annoncée."
+        },
+        {
+          "type": "p",
+          "texte": "Les effectifs n'entrent volontairement dans aucune de ces équations : ce sont des moyens à engager, pas un facteur de tension. La signature des fonctions ne reçoit d'ailleurs qu'un nombre, jamais les statistiques complètes, ce qui rend la séparation vérifiable par le compilateur."
+        },
+        {
+          "type": "p",
+          "texte": "La vue de rue prolonge le modèle sans le simuler : chaque arrondissement produit un décor déterministe, semé par son identifiant, avec des noms de rues réels et des façades procédurales. La projection est orthographique et inclinée ; le rendu est du SVG trié en profondeur, sans WebGL ni requête."
+        },
+        {
+          "type": "note",
+          "texte": "Données : Ville de Paris — Direction de l'Urbanisme, licence ODbL ; toute base dérivée reste sous ODbL."
+        }
+      ]
+    },
+    {
+      "titre": "4. Système de score",
+      "blocs": [
+        {
+          "type": "note",
+          "texte": "Section à valider : aucun mécanisme de score n'est encore implémenté dans src/. Le barème ci-dessous est une proposition cohérente avec les mécaniques existantes, à confirmer avant intégration."
+        },
+        {
+          "type": "p",
+          "texte": "Le score doit mesurer ce que le jeu demande réellement : tenir la ville sans la laisser basculer. Un score de stabilité est donc évalué à chaque pas, sur l'ensemble des zones."
+        },
+        {
+          "type": "table",
+          "entetes": ["Situation", "Effet sur le score"],
+          "largeurs": [11.4, 6.0],
+          "lignes": [
+            ["Zone calme ou en vigilance", "+10 points par pas"],
+            ["Zone en tension", "0 point"],
+            ["Zone critique", "−15 points par pas"],
+            ["Zone qui redescend d'un cran", "+5 points"],
+            ["Passage en critique non annoncé", "−10 points"],
+            ["Changement annoncé, zone restée stable", "+5 points"]
+          ]
+        },
+        {
+          "type": "p",
+          "texte": "Le total s'affiche en continu dans la barre supérieure et se fige en fin de partie. Les effectifs n'y entrent pas tant que les actions de terrain ne sont pas livrées : ils constituent la réserve qu'elles consommeront, et le barème sera étendu à ce moment-là. Le score reste ainsi adossé à des mécaniques réelles, et non à des compteurs décoratifs."
+        }
+      ]
+    },
+    {
+      "titre": "5. Éléments de co-développement avec l'IA",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Le dépôt est organisé pour qu'un agent travaille sans improviser. Trois fichiers de règles encadrent chaque session : AGENTS.md fixe le cadre général, AGENTS.project.md décrit la pile technique, l'arborescence et les conventions, et un fichier de périmètre par membre précise qui touche quoi. Ces documents sont lus avant toute intervention."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Milestones : chaque version porte un numéro et un sujet — v1.1.0 « Gestion de la tension et du temps », v1.2.0 « design », v1.3.0 « Paramètres joueur » — et contient une issue de périmètre qui définit ce que « livrer » signifie ; un titre sans préfixe de version est refusé, l'agent choisit le prochain mineur libre et l'annonce (PR #40 et #41).",
+            "Branches : une préoccupation par branche, dérivée d'un dev à jour ; main ne bouge qu'à une release, par pull request, et partage son arbre avec dev (PR #39).",
+            "Intégration : rebase sur dev, puis build et tests verts avant tout push ; une branche divergente ne se pousse pas.",
+            "Revue : la description d'une pull request indique ce qui a été vérifié, et tout fichier touché hors périmètre y est justifié.",
+            "Tests : la simulation est faite de fonctions pures couvertes par Vitest ; les bornes des tests dérivent des réglages de balance.ts."
+          ]
+        },
+        {
+          "type": "p",
+          "texte": "Le recours à l'IA est lui-même encadré : l'agent qui produit ce rapport n'a le droit d'écrire que dans rapport/ et n'exécute que les commandes de génération ; il ne peut ni modifier le code, ni consulter le réseau. Les valeurs de jeu restent dans balance.ts, seul endroit où un réglage se modifie sans rouvrir un milestone."
+        },
+        {
+          "type": "p",
+          "texte": "Les décisions de conception sont tracées dans le code lui-même : chaque module explique le choix retenu et l'alternative écartée, par exemple l'absence de react-leaflet, le SVG plutôt que WebGL, ou l'état recalculé plutôt qu'accumulé. Le rapport est lui-même produit par un agent dédié, à partir de ce dépôt et d'un gabarit de mise en page versionné : la chaîne de production du document est donc reproductible et contrôlable."
+        },
+        {
+          "type": "p",
+          "texte": "Enfin, la contrainte hors ligne structure la démarche : aucune tuile, aucune police, aucun CDN. Le GeoJSON est versionné dans src/data/ et n'est régénéré qu'en développement. Le dépôt ne contient donc que ce qui est nécessaire pour construire et évaluer le jeu."
+        },
+        {
+          "type": "p",
+          "texte": "Pris ensemble, ces éléments forment une boucle vérifiable : les règles du dépôt bornent ce que l'agent peut faire, les milestones bornent ce qu'il doit livrer, les tests et la revue bornent ce qui est accepté. L'IA accélère l'écriture ; la validation reste humaine et laisse sa trace dans le dépôt. La livraison du panneau de paramètres l'illustre : une PR de socle (#30), une par réglage (#31 à #38), toutes soumises au même portail, qui compte aujourd'hui 144 tests sur 12 fichiers."
+        }
+      ]
+    }
+  ]
+}

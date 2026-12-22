@@ -1,0 +1,354 @@
+{
+  "version": "1.0.0",
+  "regles": {
+    "niveaux": 3,
+    "echelleEscalade": [0, 4],
+    "monteeDeNiveau": "usage en scenario, jamais d'achat",
+    "seuilNiveau2": "3 scenarios ou l'arme a servi",
+    "seuilNiveau3": "1 objectif doctrinal reussi sous le seuil de tension"
+  },
+  "familles": [
+    {
+      "id": "matraque",
+      "nom": "Matraque",
+      "usage": "contact",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Matraque telescopique",
+          "stats": { "attaque": 2 },
+          "cout": 0,
+          "escalade": 1
+        },
+        {
+          "niveau": 2,
+          "nom": "Baton de defense 70 cm",
+          "stats": { "attaque": 4 },
+          "cout": 1,
+          "escalade": 1
+        },
+        {
+          "niveau": 3,
+          "nom": "Tonfa",
+          "stats": { "attaque": 5, "defense": 1 },
+          "cout": 1,
+          "escalade": 1,
+          "trait": "parade",
+          "traitDescription": "Reduit de 20 % les degats subis au contact."
+        }
+      ]
+    },
+    {
+      "id": "bouclier",
+      "nom": "Bouclier",
+      "usage": "protection",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Bouclier anti-emeute",
+          "stats": { "defense": 3, "mobilite": -1 },
+          "cout": 1,
+          "escalade": 0
+        },
+        {
+          "niveau": 2,
+          "nom": "Pavois",
+          "stats": { "defense": 6, "mobilite": -2 },
+          "cout": 2,
+          "escalade": 0
+        },
+        {
+          "niveau": 3,
+          "nom": "Bouclier de siege",
+          "stats": { "defense": 9, "mobilite": -3 },
+          "cout": 3,
+          "escalade": 0,
+          "trait": "impermeable",
+          "traitDescription": "Immunise l'unite aux gaz lacrymogenes."
+        }
+      ]
+    },
+    {
+      "id": "lacrymogene",
+      "nom": "Lacrymogene",
+      "usage": "zone",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Fumigene",
+          "stats": {},
+          "cout": 1,
+          "escalade": 1,
+          "trait": "masque",
+          "traitDescription": "Masque la vision de la file pendant 1 round."
+        },
+        {
+          "niveau": 2,
+          "nom": "Grenade lacrymogene",
+          "stats": { "attaque": 3 },
+          "cout": 2,
+          "escalade": 2
+        },
+        {
+          "niveau": 3,
+          "nom": "Lanceur de grenades",
+          "stats": { "attaque": 6 },
+          "cout": 3,
+          "escalade": 3,
+          "trait": "nuage_persistant",
+          "traitDescription": "Le nuage reste 2 rounds sur la case."
+        }
+      ]
+    },
+    {
+      "id": "lance_a_eau",
+      "nom": "Lance a eau",
+      "usage": "zone",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Lance a eau portative",
+          "stats": { "attaque": 2, "defense": 1 },
+          "cout": 1,
+          "escalade": 1
+        },
+        {
+          "niveau": 2,
+          "nom": "Fourgon-citerne",
+          "stats": { "attaque": 4, "defense": 2, "mobilite": -1 },
+          "cout": 3,
+          "escalade": 2
+        },
+        {
+          "niveau": 3,
+          "nom": "Canon a eau",
+          "stats": { "attaque": 7, "defense": 3, "mobilite": -2 },
+          "cout": 5,
+          "escalade": 2,
+          "trait": "repousse",
+          "traitDescription": "Repousse la foule d'une case vers la gauche."
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "nom": "Pistolet a impulsion electrique",
+      "usage": "neutralisation",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "PIE simple",
+          "stats": { "attaque": 3 },
+          "cout": 1,
+          "escalade": 2
+        },
+        {
+          "niveau": 2,
+          "nom": "PIE double",
+          "stats": { "attaque": 4 },
+          "cout": 2,
+          "escalade": 2,
+          "trait": "double_cible",
+          "traitDescription": "Peut neutraliser 2 cibles dans la meme file."
+        },
+        {
+          "niveau": 3,
+          "nom": "PIE a cartouche longue portee",
+          "stats": { "attaque": 5 },
+          "cout": 3,
+          "escalade": 2,
+          "trait": "recharge_courte",
+          "traitDescription": "Reduit de 3 secondes la recharge de l'unite."
+        }
+      ]
+    },
+    {
+      "id": "armes_a_feu",
+      "nom": "Armes a feu",
+      "usage": "force",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Pistolet de dotation",
+          "stats": { "attaque": 5 },
+          "cout": 2,
+          "escalade": 3
+        },
+        {
+          "niveau": 2,
+          "nom": "Fusil a pompe",
+          "stats": { "attaque": 7, "defense": 1 },
+          "cout": 4,
+          "escalade": 3
+        },
+        {
+          "niveau": 3,
+          "nom": "Fusil d'assaut",
+          "stats": { "attaque": 10 },
+          "cout": 6,
+          "escalade": 4,
+          "trait": "suppressif",
+          "traitDescription": "Fige la file visee pendant 1 round."
+        }
+      ]
+    },
+    {
+      "id": "sonore",
+      "nom": "Dissuasion sonore",
+      "usage": "soutien",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Megaphone",
+          "stats": { "defense": 1 },
+          "cout": 0,
+          "escalade": 0,
+          "trait": "sommation",
+          "traitDescription": "Retarde l'avancee de la foule d'un round."
+        },
+        {
+          "niveau": 2,
+          "nom": "Sirene de dispositif",
+          "stats": { "defense": 2 },
+          "cout": 1,
+          "escalade": 0
+        },
+        {
+          "niveau": 3,
+          "nom": "Diffuseur sonore directionnel",
+          "stats": { "defense": 3 },
+          "cout": 2,
+          "escalade": 1,
+          "trait": "dispersion",
+          "traitDescription": "Fait reculer la foule d'une case, sans degats."
+        }
+      ]
+    },
+    {
+      "id": "drone",
+      "nom": "Drone d'observation",
+      "usage": "renseignement",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Drone d'observation",
+          "stats": { "mobilite": 2 },
+          "cout": 1,
+          "escalade": 0,
+          "trait": "vision_simple",
+          "traitDescription": "Revele l'etat de la file survolee."
+        },
+        {
+          "niveau": 2,
+          "nom": "Camera thermique",
+          "stats": { "mobilite": 3 },
+          "cout": 2,
+          "escalade": 0,
+          "trait": "vision_double",
+          "traitDescription": "Revele 2 files et ignore la fumee."
+        },
+        {
+          "niveau": 3,
+          "nom": "Detecteur de mouvement",
+          "stats": { "mobilite": 4 },
+          "cout": 3,
+          "escalade": 0,
+          "trait": "alerte_precoce",
+          "traitDescription": "Annonce la vague suivante un round a l'avance."
+        }
+      ]
+    },
+    {
+      "id": "barrieres",
+      "nom": "Barrieres",
+      "usage": "protection",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Barriere Vauban",
+          "stats": { "defense": 2, "mobilite": -1 },
+          "cout": 0,
+          "escalade": 0
+        },
+        {
+          "niveau": 2,
+          "nom": "Herse",
+          "stats": { "defense": 4, "mobilite": -2 },
+          "cout": 1,
+          "escalade": 0
+        },
+        {
+          "niveau": 3,
+          "nom": "Cheval de frise",
+          "stats": { "defense": 6, "mobilite": -3 },
+          "cout": 2,
+          "escalade": 1,
+          "trait": "blessant",
+          "traitDescription": "Inflige des degats passifs a la foule qui force le passage."
+        }
+      ]
+    },
+    {
+      "id": "chien",
+      "nom": "Chien de police",
+      "usage": "renseignement",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Chien de recherche",
+          "stats": { "attaque": 1, "mobilite": 1 },
+          "cout": 1,
+          "escalade": 0,
+          "trait": "detection",
+          "traitDescription": "Revele les unites cachees dans la file."
+        },
+        {
+          "niveau": 2,
+          "nom": "Chien de defense",
+          "stats": { "attaque": 3, "defense": 1 },
+          "cout": 2,
+          "escalade": 0
+        },
+        {
+          "niveau": 3,
+          "nom": "Chien de piste",
+          "stats": { "attaque": 4, "mobilite": 2 },
+          "cout": 3,
+          "escalade": 0,
+          "trait": "pistage",
+          "traitDescription": "Marque une cible : elle ne peut plus changer de file."
+        }
+      ]
+    },
+    {
+      "id": "outillage",
+      "nom": "Outillage de force",
+      "usage": "obstacle",
+      "tiers": [
+        {
+          "niveau": 1,
+          "nom": "Pied-de-biche",
+          "stats": { "attaque": 2 },
+          "cout": 1,
+          "escalade": 0
+        },
+        {
+          "niveau": 2,
+          "nom": "Belier",
+          "stats": { "attaque": 4 },
+          "cout": 2,
+          "escalade": 1
+        },
+        {
+          "niveau": 3,
+          "nom": "Belier hydraulique",
+          "stats": { "attaque": 6 },
+          "cout": 3,
+          "escalade": 1,
+          "trait": "ouverture",
+          "traitDescription": "Ouvre un mur ou une barricade en 1 round."
+        }
+      ]
+    }
+  ]
+}

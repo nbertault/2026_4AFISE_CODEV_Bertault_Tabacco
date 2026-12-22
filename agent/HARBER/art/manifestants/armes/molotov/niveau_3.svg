@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Cocktail molotov - tier III - prop 96x48 - ancre main droite (88,40) - pointe vers la gauche - detail lumineux : flamme -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .glass { fill: #5E8C7A; }
+      .glass-dark { fill: #35594C; }
+      .cloth { fill: #C9C2B4; }
+      .cloth-dark { fill: #8E8778; }
+      .flame { fill: #F2D16B; }
+    </style>
+  </defs>
+  <g transform="rotate(12 88 40)">
+    <!-- flamme (seul detail lumineux du tier III) -->
+    <path d="M 12 22 L 4 24 L 0 32 L 6 30 L 6 35 L 12 34 Z" class="flame" />
+    <path d="M 12 22 L 4 24 L 0 32 L 6 30 L 6 35 L 12 34 Z" class="c" />
+    <!-- bouteille longue -->
+    <rect x="54" y="24" width="34" height="20" rx="4" class="glass" />
+    <path d="M 54 24 L 46 29 L 46 39 L 54 44 Z" class="glass" />
+    <rect x="14" y="29" width="32" height="10" class="glass" />
+    <rect x="54" y="35" width="34" height="9" rx="3" class="glass-dark" />
+    <path d="M 46 34 L 54 38 L 54 44 L 46 39 Z" class="glass-dark" />
+    <rect x="12" y="25" width="12" height="18" rx="2" class="cloth" />
+    <rect x="18" y="26" width="3" height="16" class="cloth-dark" />
+    <!-- contours -->
+    <rect x="54" y="24" width="34" height="20" rx="4" class="c" />
+    <path d="M 54 24 L 46 29 L 46 39 L 54 44 Z" class="c" />
+    <rect x="14" y="29" width="32" height="10" class="c" />
+    <rect x="12" y="25" width="12" height="18" rx="2" class="c" />
+  </g>
+</svg>

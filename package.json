@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
-    "data:zones": "node scripts/fetch-zones.mjs"
+    "data:zones": "node tools/fetch-zones.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

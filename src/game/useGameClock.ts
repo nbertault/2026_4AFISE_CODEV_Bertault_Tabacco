@@ -14,6 +14,10 @@ export interface GameClockHandle {
   toggle: () => void
   /** Avance manuellement, sans attendre le prochain pas. */
   advance: (minutes: number) => void
+  /** Arrête l'horloge : appelé quand la partie est terminée. */
+  stop: () => void
+  /** Repart de l'heure de départ, pour une nouvelle partie. */
+  reset: () => void
 }
 
 /**
@@ -27,6 +31,8 @@ export interface GameClockHandle {
  * `startPaused` n'est lu qu'au premier rendu : la préférence décide de l'état
  * d'arrivée, elle ne met pas en pause une partie déjà lancée quand le joueur la
  * coche. Faute de rechargement, le bouton pause / reprise reste le seul maître.
+ * `reset` fait exception : une nouvelle partie repart de l'état d'arrivée, donc
+ * de la préférence, comme un rechargement.
  */
 export function useGameClock(rhythm: ClockRhythm = 'normal', startPaused = false): GameClockHandle {
   const [clock, setClock] = useState<GameClock>(START_CLOCK)
@@ -48,5 +54,12 @@ export function useGameClock(rhythm: ClockRhythm = 'normal', startPaused = false
     setClock((current) => advanceClock(current, minutes))
   }, [])
 
-  return { clock, running, toggle, advance }
+  const stop = useCallback(() => setRunning(false), [])
+
+  const reset = useCallback(() => {
+    setClock(START_CLOCK)
+    setRunning(!startPaused)
+  }, [startPaused])
+
+  return { clock, running, toggle, advance, stop, reset }
 }

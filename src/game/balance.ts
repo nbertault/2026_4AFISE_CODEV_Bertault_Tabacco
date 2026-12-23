@@ -56,6 +56,27 @@ export const LEAD_MAX = 10
 /** Graine de la simulation : la changer rejoue une autre partie. */
 export const DEFAULT_SEED = 20_261_208
 
+/* ---------- Score ---------- */
+
+/**
+ * Points accordés par pas, selon le cran de tension d'une zone.
+ *
+ * Ordre imposé : strictement décroissant. Une table qui ne décroît plus
+ * récompenserait la tension, ce que la note finale signalerait comme un
+ * défaut de modèle plutôt que comme un réglage.
+ */
+export const SCORE_POINTS_PER_LEVEL = [1, 0, -1, -2] as const
+
+/**
+ * Poids des deux composantes de la note finale.
+ *
+ * La réactivité n'est mesurable que lorsque les actions du joueur existeront :
+ * tant qu'aucune intervention n'est enregistrée, la note est celle du calme et
+ * ces poids ne s'appliquent pas.
+ */
+export const SCORE_CALM_WEIGHT = 0.7
+export const SCORE_REACTIVITY_WEIGHT = 0.3
+
 /* ---------- Temps ---------- */
 
 /** Minutes de jeu ajoutées à chaque pas. */
@@ -86,3 +107,26 @@ export function tickIntervalMs(rhythm: ClockRhythm): number {
 /** Début de partie : jour 1 à 08:00. */
 export const START_DAY = 1
 export const START_MINUTES = 8 * 60
+
+/**
+ * Horizon de la partie, en pas de simulation.
+ *
+ * Un mois de jeu : 30 jours de 24 h, à raison d'un pas de 30 minutes, soit
+ * 1 440 pas. À vitesse normale, cela fait deux heures de jeu réelles. C'est un
+ * réglage : raccourcir l'horizon raccourcit la partie et resserre la note, sans
+ * toucher au modèle de score.
+ */
+export const GAME_HORIZON_TICKS = 1440
+
+/**
+ * Nombre de zones critiques simultanées qui fait perdre la partie avant
+ * l'horizon.
+ *
+ * Mesuré sur la graine de départ, sans action du joueur : le seuil est atteint
+ * au pas 35, soit le jour 2 à 01:30. C'est tôt parce que la tension dérive vers
+ * le haut à confiance 50 (12 % de montée contre 8 % de descente par pas) : sur
+ * un mois, les vingt zones finissent au niveau critique. Le seuil est donc
+ * volontairement gardé à 8 plutôt que relevé pour masquer la dérive — c'est
+ * elle que les actions du joueur corrigeront, pas le barème.
+ */
+export const DEFEAT_CRITICAL_ZONES = 8

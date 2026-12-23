@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Manifestant echauffeur - idle_01 - 256x256 - pieds (128,256) - regard vers la gauche -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: square; }
+      .base { fill: #4E4438; }
+      .dark { fill: #322B23; }
+      .accent { fill: #B84FA8; }
+      .glass { fill: #5E8C7A; }
+      .glass-dark { fill: #35594C; }
+      .skin { fill: #E9C4A0; }
+      .skin-dark { fill: #C99B76; }
+      .white { fill: #F2F4F8; }
+      .ink { fill: #14161B; }
+    </style>
+  </defs>
+
+  <!-- LAYER: corps -->
+  <g id="corps">
+    <!-- jambes fines -->
+    <rect x="100" y="208" width="24" height="42" class="base" />
+    <rect x="134" y="208" width="24" height="42" class="dark" />
+    <rect x="100" y="208" width="24" height="42" class="c" />
+    <rect x="134" y="208" width="24" height="42" class="c" />
+    <!-- bottes -->
+    <path d="M 88 244 L 124 244 L 126 256 L 86 256 Z" class="ink" />
+    <path d="M 134 244 L 172 244 L 174 256 L 132 256 Z" class="ink" />
+    <path d="M 88 244 L 124 244 L 126 256 L 86 256 Z" class="c" />
+    <path d="M 134 244 L 172 244 L 174 256 L 132 256 Z" class="c" />
+
+    <!-- sweat a capuche -->
+    <path d="M 88 152 L 112 140 L 144 140 L 168 152 L 176 190 L 172 224 L 84 224 L 80 190 Z" class="base" />
+    <path d="M 128 140 L 144 140 L 168 152 L 176 190 L 172 224 L 128 224 Z" class="dark" />
+    <path d="M 88 152 L 112 140 L 144 140 L 168 152 L 176 190 L 172 224 L 84 224 L 80 190 Z" class="c" />
+    <!-- poche kangourou -->
+    <path d="M 96 184 L 160 184 L 154 212 L 102 212 Z" class="dark" />
+    <path d="M 96 184 L 160 184 L 154 212 L 102 212 Z" class="c" />
+
+    <!-- echarpe accent au col -->
+    <path d="M 92 128 L 164 128 L 170 148 L 128 160 L 86 148 Z" class="accent" />
+    <path d="M 92 128 L 164 128 L 170 148 L 128 160 L 86 148 Z" class="c" />
+    <!-- pan d'echarpe qui pend a droite -->
+    <path d="M 156 144 L 176 146 L 180 200 L 162 202 Z" class="accent" />
+    <path d="M 156 144 L 176 146 L 180 200 L 162 202 Z" class="c" />
+
+    <!-- bras arriere -->
+    <path d="M 166 152 L 188 166 L 188 190 L 174 196 L 162 186 L 162 164 Z" class="dark" />
+    <path d="M 166 152 L 188 166 L 188 190 L 174 196 L 162 186 L 162 164 Z" class="c" />
+    <!-- main arriere (2x trop grosse) -->
+    <rect x="156" y="186" width="28" height="26" rx="8" class="skin" />
+    <rect x="156" y="186" width="28" height="26" rx="8" class="c" />
+
+    <!-- bras avant leve vers la gauche -->
+    <path d="M 90 152 L 64 136 L 44 98 L 62 84 L 90 118 L 106 142 Z" class="base" />
+    <path d="M 44 98 L 62 84 L 72 98 L 54 112 Z" class="dark" />
+    <path d="M 90 152 L 64 136 L 44 98 L 62 84 L 90 118 L 106 142 Z" class="c" />
+  </g>
+
+  <!-- LAYER: tete -->
+  <g id="tete">
+    <!-- capuche : contour epais et interieur sombre -->
+    <path d="M 128 20 L 168 30 L 188 58 L 190 104 L 174 132 L 146 146 L 110 146 L 82 132 L 66 104 L 68 58 L 88 30 Z" class="base" />
+    <path d="M 128 20 L 168 30 L 188 58 L 190 104 L 174 132 L 146 146 L 128 146 Z" class="dark" />
+    <path d="M 128 20 L 168 30 L 188 58 L 190 104 L 174 132 L 146 146 L 110 146 L 82 132 L 66 104 L 68 58 L 88 30 Z" class="c" />
+
+    <!-- ouverture sombre de la capuche -->
+    <path d="M 128 42 L 156 50 L 168 72 L 168 100 L 156 120 L 128 128 L 100 120 L 88 100 L 88 72 L 100 50 Z" class="dark" />
+    <path d="M 128 42 L 156 50 L 168 72 L 168 100 L 156 120 L 128 128 L 100 120 L 88 100 L 88 72 L 100 50 Z" class="c" />
+
+    <!-- visage -->
+    <path d="M 128 50 L 152 58 L 160 76 L 158 100 L 146 116 L 128 120 L 110 116 L 98 100 L 96 76 L 104 58 Z" class="skin" />
+    <path d="M 128 50 L 152 58 L 160 76 L 158 100 L 146 116 L 128 120 Z" class="skin-dark" />
+    <path d="M 128 50 L 152 58 L 160 76 L 158 100 L 146 116 L 128 120 L 110 116 L 98 100 L 96 76 L 104 58 Z" class="c" />
+
+    <!-- bouche ouverte (cri) -->
+    <rect x="116" y="102" width="24" height="14" rx="6" class="ink" />
+    <rect x="120" y="104" width="16" height="4" rx="2" class="white" />
+
+    <!-- yeux : 2 gros ovales blancs, pupille flottante vers la gauche -->
+    <rect x="96" y="70" width="30" height="26" rx="11" class="white" />
+    <rect x="134" y="70" width="30" height="26" rx="11" class="white" />
+    <rect x="96" y="70" width="30" height="26" rx="11" class="c" />
+    <rect x="134" y="70" width="30" height="26" rx="11" class="c" />
+    <rect x="100" y="77" width="13" height="14" rx="4" class="ink" />
+    <rect x="138" y="77" width="13" height="14" rx="4" class="ink" />
+    <rect x="101" y="78" width="4" height="4" rx="1" class="white" />
+    <rect x="139" y="78" width="4" height="4" rx="1" class="white" />
+  </g>
+
+  <!-- LAYER: prop (cocktail molotov leve, boite 96x48 ancree a la main droite) -->
+  <g id="prop">
+    <!-- bouteille en verre -->
+    <path d="M 36 44 L 62 44 L 62 98 L 36 98 Z" class="glass" />
+    <path d="M 54 46 L 62 46 L 62 98 L 54 98 Z" class="glass-dark" />
+    <path d="M 38 44 L 44 26 L 54 26 L 60 44 Z" class="glass" />
+    <rect x="41" y="16" width="16" height="12" class="glass" />
+    <path d="M 36 44 L 62 44 L 62 98 L 36 98 Z" class="c" />
+    <path d="M 38 44 L 44 26 L 54 26 L 60 44 Z" class="c" />
+    <rect x="41" y="16" width="16" height="12" class="c" />
+    <!-- reflet du verre -->
+    <rect x="40" y="52" width="5" height="22" rx="2" class="white" />
+    <!-- chiffon imbibe (accent unique de l'unite) -->
+    <path d="M 36 4 L 62 0 L 66 14 L 58 20 L 48 16 L 38 20 Z" class="accent" />
+    <path d="M 36 4 L 62 0 L 66 14 L 58 20 L 48 16 L 38 20 Z" class="c" />
+    <!-- main avant par-dessus la bouteille (2x trop grosse) -->
+    <rect x="34" y="62" width="30" height="28" rx="8" class="skin" />
+    <rect x="34" y="62" width="30" height="28" rx="8" class="c" />
+  </g>
+
+  <!-- LAYER: fx (idle = vide) -->
+  <g id="fx"></g>
+</svg>

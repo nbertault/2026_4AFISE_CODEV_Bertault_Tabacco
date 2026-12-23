@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Batte cloutee - tier III - prop 96x48 - ancre main droite (88,34) - pointe vers la gauche - detail lumineux : reflet d'acier -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .wood { fill: #7A5230; }
+      .wood-dark { fill: #4E331E; }
+      .nail { fill: #B8B2A6; }
+      .lum { fill: #F2F4F8; }
+    </style>
+  </defs>
+  <!-- fut long -->
+  <path d="M 8 22 L 68 28 L 68 40 L 8 46 Q 2 42 2 34 Q 2 26 8 22 Z" class="wood" />
+  <path d="M 8 34 L 68 34 L 68 40 L 8 46 Q 4 43 3 36 Z" class="wood-dark" />
+  <path d="M 8 22 L 68 28 L 68 40 L 8 46 Q 2 42 2 34 Q 2 26 8 22 Z" class="c" />
+  <!-- poignee -->
+  <rect x="68" y="30" width="20" height="8" rx="3" class="wood-dark" />
+  <rect x="68" y="30" width="20" height="8" rx="3" class="c" />
+  <!-- clous nombreux -->
+  <rect x="10" y="13" width="5" height="14" rx="1" class="nail" />
+  <rect x="24" y="15" width="5" height="13" rx="1" class="nail" />
+  <rect x="40" y="17" width="5" height="12" rx="1" class="nail" />
+  <rect x="56" y="19" width="5" height="10" rx="1" class="nail" />
+  <rect x="18" y="40" width="5" height="9" rx="1" class="nail" />
+  <rect x="42" y="40" width="5" height="9" rx="1" class="nail" />
+  <rect x="10" y="13" width="5" height="14" rx="1" class="c" />
+  <rect x="24" y="15" width="5" height="13" rx="1" class="c" />
+  <rect x="40" y="17" width="5" height="12" rx="1" class="c" />
+  <rect x="56" y="19" width="5" height="10" rx="1" class="c" />
+  <rect x="18" y="40" width="5" height="9" rx="1" class="c" />
+  <rect x="42" y="40" width="5" height="9" rx="1" class="c" />
+  <!-- reflet unique sur un clou -->
+  <rect x="12" y="15" width="2" height="6" class="lum" />
+</svg>

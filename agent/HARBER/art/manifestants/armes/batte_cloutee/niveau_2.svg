@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Batte cloutee - tier II - prop 96x48 - ancre main droite (88,34) - pointe vers la gauche -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .wood { fill: #7A5230; }
+      .wood-dark { fill: #4E331E; }
+      .nail { fill: #B8B2A6; }
+    </style>
+  </defs>
+  <!-- fut moyen -->
+  <path d="M 24 24 L 68 28 L 68 40 L 24 44 Q 16 42 16 34 Q 16 26 24 24 Z" class="wood" />
+  <path d="M 24 34 L 68 34 L 68 40 L 24 44 Q 18 42 17 36 Z" class="wood-dark" />
+  <path d="M 24 24 L 68 28 L 68 40 L 24 44 Q 16 42 16 34 Q 16 26 24 24 Z" class="c" />
+  <!-- poignee -->
+  <rect x="68" y="30" width="20" height="8" rx="3" class="wood-dark" />
+  <rect x="68" y="30" width="20" height="8" rx="3" class="c" />
+  <!-- clous -->
+  <rect x="26" y="16" width="5" height="13" rx="1" class="nail" />
+  <rect x="44" y="17" width="5" height="12" rx="1" class="nail" />
+  <rect x="58" y="40" width="5" height="9" rx="1" class="nail" />
+  <rect x="26" y="16" width="5" height="13" rx="1" class="c" />
+  <rect x="44" y="17" width="5" height="12" rx="1" class="c" />
+  <rect x="58" y="40" width="5" height="9" rx="1" class="c" />
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Bouteille cassee - tier II - prop 96x48 - ancre main droite (88,34) - pointe vers la gauche -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+      .glass { fill: #5E8C7A; }
+      .glass-dark { fill: #35594C; }
+    </style>
+  </defs>
+  <!-- corps de la bouteille -->
+  <rect x="42" y="18" width="46" height="24" rx="8" class="glass" />
+  <rect x="44" y="34" width="42" height="8" rx="3" class="glass-dark" />
+  <rect x="42" y="18" width="46" height="24" rx="8" class="c" />
+  <!-- col casse et dents de verre -->
+  <path d="M 44 18 L 28 14 L 36 23 L 26 30 L 36 37 L 28 46 L 44 42 Z" class="glass" />
+  <path d="M 44 18 L 28 14 L 36 23 L 26 30 L 36 37 L 28 46 L 44 42 Z" class="c" />
+</svg>

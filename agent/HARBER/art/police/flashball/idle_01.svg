@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Policier flashball - idle_01 - 256x256 - pieds (128,256) - regard vers la gauche -->
+  <defs>
+    <style>
+      .c { fill: none; stroke: #14161B; stroke-width: 3; stroke-linejoin: round; stroke-linecap: square; }
+      .base { fill: #243044; }
+      .dark { fill: #151B29; }
+      .kit { fill: #1C1F26; }
+      .metal { fill: #2E333D; }
+      .metal-dark { fill: #181B22; }
+      .white { fill: #F2F4F8; }
+      .ink { fill: #14161B; }
+      .accent { fill: #4C8DBF; }
+    </style>
+  </defs>
+
+  <!-- LAYER: corps -->
+  <g id="corps">
+    <!-- jambes courtes -->
+    <path d="M 100 224 L 126 224 L 124 248 L 98 248 Z" class="base" />
+    <path d="M 132 224 L 158 224 L 160 248 L 134 248 Z" class="dark" />
+    <path d="M 100 224 L 126 224 L 124 248 L 98 248 Z" class="c" />
+    <path d="M 132 224 L 158 224 L 160 248 L 134 248 Z" class="c" />
+    <!-- bottes -->
+    <path d="M 88 246 L 124 248 L 126 256 L 86 256 Z" class="ink" />
+    <path d="M 132 248 L 166 246 L 168 256 L 130 256 Z" class="ink" />
+    <path d="M 88 246 L 124 248 L 126 256 L 86 256 Z" class="c" />
+    <path d="M 132 248 L 166 246 L 168 256 L 130 256 Z" class="c" />
+
+    <!-- torse (uniforme bleu nuit) -->
+    <path d="M 86 158 L 112 148 L 144 148 L 172 158 L 180 188 L 176 228 L 80 228 L 78 188 Z" class="base" />
+    <path d="M 128 148 L 144 148 L 172 158 L 180 188 L 176 228 L 128 228 Z" class="dark" />
+    <path d="M 86 158 L 112 148 L 144 148 L 172 158 L 180 188 L 176 228 L 80 228 L 78 188 Z" class="c" />
+
+    <!-- gilet tactique + pochettes -->
+    <path d="M 90 162 L 168 162 L 170 212 L 88 212 Z" class="kit" />
+    <path d="M 90 162 L 168 162 L 170 212 L 88 212 Z" class="c" />
+    <rect x="96" y="188" width="20" height="22" rx="2" class="metal" />
+    <rect x="118" y="188" width="20" height="22" rx="2" class="metal" />
+    <rect x="140" y="188" width="20" height="22" rx="2" class="metal" />
+    <rect x="96" y="188" width="20" height="22" rx="2" class="c" />
+    <rect x="118" y="188" width="20" height="22" rx="2" class="c" />
+    <rect x="140" y="188" width="20" height="22" rx="2" class="c" />
+
+    <!-- bras avant (cote gauche, vers la main sur le canon) -->
+    <path d="M 86 160 L 64 176 L 48 192 L 60 208 L 84 192 L 98 176 Z" class="base" />
+    <path d="M 48 192 L 60 208 L 72 200 L 60 186 Z" class="dark" />
+    <path d="M 86 160 L 64 176 L 48 192 L 60 208 L 84 192 L 98 176 Z" class="c" />
+    <!-- bras arriere (vers la poignee) -->
+    <path d="M 166 158 L 190 170 L 190 190 L 176 196 L 112 202 L 108 188 L 170 180 Z" class="dark" />
+    <path d="M 166 158 L 190 170 L 190 190 L 176 196 L 112 202 L 108 188 L 170 180 Z" class="c" />
+
+    <!-- ceinture -->
+    <rect x="80" y="216" width="96" height="14" class="ink" />
+    <rect x="120" y="216" width="16" height="14" rx="2" class="white" />
+    <rect x="90" y="218" width="18" height="16" rx="2" class="metal" />
+    <rect x="150" y="218" width="18" height="14" rx="2" class="metal" />
+    <rect x="80" y="216" width="96" height="14" class="c" />
+    <rect x="120" y="216" width="16" height="14" rx="2" class="c" />
+    <rect x="90" y="218" width="18" height="16" rx="2" class="c" />
+    <rect x="150" y="218" width="18" height="14" rx="2" class="c" />
+
+    <!-- col montant -->
+    <path d="M 112 148 L 128 160 L 144 148 L 146 156 L 128 168 L 110 156 Z" class="dark" />
+    <path d="M 112 148 L 128 160 L 144 148 L 146 156 L 128 168 L 110 156 Z" class="c" />
+  </g>
+
+  <!-- LAYER: tete -->
+  <g id="tete">
+    <!-- cou cagoule -->
+    <rect x="116" y="136" width="28" height="22" class="dark" />
+    <rect x="116" y="136" width="28" height="22" class="c" />
+
+    <!-- oreillette radio -->
+    <rect x="172" y="104" width="10" height="18" rx="2" class="kit" />
+    <rect x="172" y="104" width="10" height="18" rx="2" class="c" />
+
+    <!-- tete casquee (environ 40 % de la hauteur) -->
+    <path d="M 86 60 L 170 60 L 182 74 L 182 124 L 172 142 L 148 150 L 108 150 L 86 142 L 74 124 L 74 74 Z" class="base" />
+    <path d="M 128 60 L 170 60 L 182 74 L 182 124 L 172 142 L 148 150 L 128 150 Z" class="dark" />
+    <path d="M 86 60 L 170 60 L 182 74 L 182 124 L 172 142 L 148 150 L 108 150 L 86 142 L 74 124 L 74 74 Z" class="c" />
+
+    <!-- calotte de casque -->
+    <path d="M 80 62 L 176 62 L 186 74 L 180 84 L 76 84 L 70 74 Z" class="kit" />
+    <path d="M 80 62 L 176 62 L 186 74 L 180 84 L 76 84 L 70 74 Z" class="c" />
+
+    <!-- visiere large : accent unique de l'unite -->
+    <path d="M 80 86 L 176 86 L 184 96 L 184 118 L 174 128 L 82 128 L 72 118 L 72 96 Z" class="accent" />
+    <path d="M 80 86 L 176 86 L 184 96 L 184 118 L 174 128 L 82 128 L 72 118 L 72 96 Z" class="c" />
+
+    <!-- yeux : 2 gros ovales blancs, pupille flottante regard vers la gauche -->
+    <rect x="92" y="94" width="32" height="26" rx="11" class="white" />
+    <rect x="136" y="94" width="32" height="26" rx="11" class="white" />
+    <rect x="92" y="94" width="32" height="26" rx="11" class="c" />
+    <rect x="136" y="94" width="32" height="26" rx="11" class="c" />
+    <rect x="97" y="100" width="13" height="14" rx="4" class="ink" />
+    <rect x="141" y="100" width="13" height="14" rx="4" class="ink" />
+    <rect x="98" y="101" width="4" height="4" rx="1" class="white" />
+    <rect x="142" y="101" width="4" height="4" rx="1" class="white" />
+
+    <!-- bas du visage : masque balaclava -->
+    <path d="M 92 128 L 164 128 L 156 146 L 148 150 L 108 150 L 98 142 Z" class="dark" />
+    <path d="M 92 128 L 164 128 L 156 146 L 148 150 L 108 150 L 98 142 Z" class="c" />
+    <path d="M 118 134 L 138 134" class="c" />
+    <path d="M 122 140 L 134 140" class="c" />
+  </g>
+
+  <!-- LAYER: prop (lanceur flashball, boite 96x48 ancree a la main droite) -->
+  <g id="prop">
+    <!-- fût et canon -->
+    <rect x="16" y="176" width="58" height="12" rx="3" class="metal" />
+    <!-- tube flashball sous le canon -->
+    <rect x="24" y="188" width="54" height="14" rx="4" class="metal" />
+    <rect x="24" y="188" width="54" height="14" rx="4" class="c" />
+    <!-- boitier / culasse -->
+    <path d="M 70 170 L 102 170 L 104 198 L 68 198 Z" class="metal-dark" />
+    <path d="M 70 170 L 102 170 L 104 198 L 68 198 Z" class="c" />
+    <!-- crosse -->
+    <path d="M 100 176 L 116 180 L 116 198 L 100 198 Z" class="metal-dark" />
+    <path d="M 100 176 L 116 180 L 116 198 L 100 198 Z" class="c" />
+    <!-- organe de visée -->
+    <rect x="76" y="164" width="14" height="8" class="metal-dark" />
+    <rect x="76" y="164" width="14" height="8" class="c" />
+    <!-- poignée avant -->
+    <rect x="54" y="200" width="10" height="12" rx="2" class="metal-dark" />
+    <rect x="54" y="200" width="10" height="12" rx="2" class="c" />
+    <!-- canon, contour et lueur d'accent -->
+    <rect x="16" y="176" width="58" height="12" rx="3" class="c" />
+    <rect x="12" y="178" width="6" height="8" rx="2" class="kit" />
+    <rect x="12" y="178" width="6" height="8" rx="2" class="c" />
+    <rect x="26" y="180" width="4" height="4" class="accent" />
+    <!-- gants par-dessus l'arme -->
+    <rect x="94" y="184" width="20" height="20" rx="5" class="ink" />
+    <rect x="94" y="184" width="20" height="20" rx="5" class="c" />
+    <rect x="48" y="186" width="18" height="16" rx="5" class="ink" />
+    <rect x="48" y="186" width="18" height="16" rx="5" class="c" />
+  </g>
+
+  <!-- LAYER: fx (idle = vide) -->
+  <g id="fx"></g>
+</svg>

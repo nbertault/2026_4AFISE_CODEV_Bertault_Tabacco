@@ -1,14 +1,18 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { GameClock } from './components/GameClock'
+import { GameOverDialog } from './components/GameOverDialog'
 import { StatsBar } from './components/StatsBar'
 import { Legend } from './components/Legend'
 import { ParisMap } from './components/ParisMap'
+import { ScoreMeter } from './components/ScoreMeter'
 import { SettingsPanel } from './components/SettingsPanel'
 import { ZoneList } from './components/ZoneList'
 import { ZonePanel } from './components/ZonePanel'
 import { isHotTension, loadMapData, type TensionLevel, type Zone } from './data/zones'
+import { DEFAULT_SEED } from './game/balance'
 import { createInitialState } from './game/state'
 import { useGameClock } from './game/useGameClock'
+import { useGameScore } from './game/useGameScore'
 import { useGameTension } from './game/useGameTension'
 import { useSettings } from './game/useSettings'
 import { StreetView } from './scene/StreetView'
@@ -17,6 +21,10 @@ export default function App() {
   const data = useMemo(() => loadMapData(), [])
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [streetZoneId, setStreetZoneId] = useState<number | null>(null)
+  // Chaque rejouer incrémente la graine : même règle, autre tirage. La graine
+  // n'est pas persistée, un rechargement de page repart de `DEFAULT_SEED`.
+  const [round, setRound] = useState(0)
+  const seed = DEFAULT_SEED + round
   const game = useMemo(() => createInitialState(), [])
   const settings = useSettings()
   const gameClock = useGameClock(
@@ -25,7 +33,34 @@ export default function App() {
   )
   const settingsButtonRef = useRef<HTMLButtonElement>(null)
   const zoneIds = useMemo(() => data.zones.map((zone) => zone.id), [data])
-  const gameTension = useGameTension(gameClock.clock, game.stats, zoneIds)
+  const gameTension = useGameTension(gameClock.clock, game.stats, zoneIds, seed)
+  const score = useGameScore(gameClock.clock, game.stats, zoneIds, seed)
+  const outcome = score.outcome
+  const over = outcome !== 'en-cours'
+  const stopClock = gameClock.stop
+  const closeSettings = settings.closePanel
+  const clockRunning = gameClock.running
+
+  // La partie est finie : l'horloge s'arrête, la tension et la note se figent, et
+  // le tiroir des paramètres se referme — deux dialogues modaux ouverts en même
+  // temps se disputeraient le focus. `clockRunning` est une dépendance : si le
+  // joueur relance malgré tout l'horloge, l'effet la rarrête.
+  useEffect(() => {
+    if (!over) {
+      return
+    }
+    if (clockRunning) {
+      stopClock()
+    }
+    closeSettings()
+  }, [over, clockRunning, stopClock, closeSettings])
+
+  const replay = () => {
+    setRound((value) => value + 1)
+    setSelectedId(null)
+    setStreetZoneId(null)
+    gameClock.reset()
+  }
 
   // La tension ne vient plus des données : elle est dérivée du temps écoulé et
   // de la confiance. On l'injecte ici pour que le reste de l'interface ne
@@ -94,6 +129,7 @@ export default function App() {
             onToggle={gameClock.toggle}
             onAdvance={gameClock.advance}
           />
+          <ScoreMeter breakdown={score} />
           <button
             type="button"
             className="topbar__settings"
@@ -154,6 +190,10 @@ export default function App() {
           returnFocusTo={settingsButtonRef}
         />
       ) : null}
+
+      {outcome === 'en-cours' ? null : (
+        <GameOverDialog breakdown={score} outcome={outcome} onReplay={replay} />
+      )}
 
       <footer className="attrib">
         <span>

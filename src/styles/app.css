@@ -18,6 +18,9 @@
   --t3-text: #d45d5d;
   --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Voile des modales et couleur de texte posée sur l'accent. */
+  --scrim: rgba(4, 7, 10, 0.84);
+  --on-accent: #0a0f14;
 
   color-scheme: dark;
 }
@@ -155,6 +158,116 @@ h2 {
 .game-clock__controls button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ---------- Note de la partie ---------- */
+
+.score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 8.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.score__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.score__label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.score__value {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.score__max {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--text-dim);
+}
+
+.score__level {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.score__gauge {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+}
+
+.score__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--line-strong);
+}
+
+.score__detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.score__critical {
+  color: var(--t3-text);
+}
+
+.score__value[data-level='faible'] {
+  color: var(--t3-text);
+}
+
+.score__value[data-level='moyen'] {
+  color: var(--t2-text);
+}
+
+.score__value[data-level='solide'] {
+  color: var(--accent);
+}
+
+.score__value[data-level='excellent'] {
+  color: var(--t1-text);
+}
+
+.score[data-level='faible'] .score__fill {
+  background: var(--t3);
+}
+
+.score[data-level='moyen'] .score__fill {
+  background: var(--t2);
+}
+
+.score[data-level='solide'] .score__fill {
+  background: var(--accent);
+}
+
+.score[data-level='excellent'] .score__fill {
+  background: var(--t1);
 }
 
 /* ---------- Statistiques du joueur ---------- */
@@ -1137,6 +1250,186 @@ h2 {
   outline-offset: 2px;
 }
 
+/* ---------- Fin de partie ---------- */
+
+.game-over {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--scrim);
+  overflow: auto;
+}
+
+.game-over__panel {
+  display: grid;
+  gap: 1rem;
+  width: min(34rem, 100%);
+  max-height: 100%;
+  padding: 1.6rem;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55);
+  overflow: auto;
+  animation: game-over-enter 260ms ease-out;
+}
+
+@keyframes game-over-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Le panneau reçoit le focus à l'ouverture pour que le titre soit lu ; il n'est
+   pas actionnable, donc pas d'anneau autour de lui. */
+.game-over__panel:focus {
+  outline: none;
+}
+
+.game-over__eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.game-over__title {
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+}
+
+.game-over__reason {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.game-over__reason strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.game-over__score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.game-over__value {
+  font-family: var(--mono);
+  font-size: 2.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.game-over__value[data-level='faible'] {
+  color: var(--t3-text);
+}
+
+.game-over__value[data-level='moyen'] {
+  color: var(--t2-text);
+}
+
+.game-over__value[data-level='solide'] {
+  color: var(--accent);
+}
+
+.game-over__value[data-level='excellent'] {
+  color: var(--t1-text);
+}
+
+.game-over__max {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.game-over__level {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.game-over__detail {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.game-over__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+}
+
+.game-over__row dt {
+  color: var(--text-dim);
+}
+
+.game-over__row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text);
+}
+
+.game-over__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.game-over__replay {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.game-over__replay:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.game-over__replay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.game-over__hint {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
@@ -1277,6 +1570,8 @@ h2 {
   --t1-text: #1f7346;
   --t2-text: #8a5a00;
   --t3-text: #b3261e;
+  --scrim: rgba(245, 247, 249, 0.88);
+  --on-accent: #ffffff;
   background: var(--bg);
 }
 
@@ -1352,6 +1647,8 @@ h2 {
     --t1-text: #1f7346;
     --t2-text: #8a5a00;
     --t3-text: #b3261e;
+    --scrim: rgba(245, 247, 249, 0.88);
+    --on-accent: #ffffff;
     background: var(--bg);
   }
 

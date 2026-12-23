@@ -5,6 +5,7 @@ import {
   MINUTES_PER_TICK,
   START_CLOCK,
   advanceClock,
+  advanceTicks,
   clockFromTotal,
   elapsedTicks,
   formatClock,
@@ -70,6 +71,21 @@ describe('horloge de jeu', () => {
     const start = clock(2, 10)
     const later = advanceClock(start, 5 * 60)
     expect(totalMinutes(later)).toBe(totalMinutes(start) + 300)
+  })
+})
+
+describe('date d’un pas de simulation', () => {
+  it('date le pas zéro sur le départ', () => {
+    expect(advanceTicks(START_CLOCK, 0)).toEqual(START_CLOCK)
+  })
+
+  it('ajoute une demi-heure par pas et franchit minuit', () => {
+    expect(advanceTicks(clock(1, 23, 45), 1)).toEqual(clock(2, 0, 15))
+    expect(advanceTicks(START_CLOCK, 35)).toEqual(clock(2, 1, 30))
+  })
+
+  it('ignore un nombre de pas négatif', () => {
+    expect(advanceTicks(START_CLOCK, -5)).toEqual(START_CLOCK)
   })
 })
 

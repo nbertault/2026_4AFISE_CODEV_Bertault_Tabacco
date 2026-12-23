@@ -22,9 +22,13 @@ Lis dans cet ordre :
 - Tout milestone porte le titre `<version> - <sujet>` : `v1.1.0 - Gestion de la
   tension et du temps`, `v1.2.0 - design`, `v1.3.0 - Paramètres joueur`. Un
   milestone sans préfixe de version est refusé, même temporaire.
-- La version est le prochain mineur libre : le majeur reste à `1`, le correctif
-  à `0`. L'agent qui crée le milestone choisit ce numéro, l'annonce, et ne laisse
-  jamais la version « à définir ».
+- Le majeur reste à `1`. Un milestone principal prend le prochain mineur libre
+  (`v1.5.0`, `v1.6.0`…) ; une sous-version (`v1.5.1`) découpe une sous-partie
+  d'un milestone principal existant. GitHub ne gère pas les milestones imbriqués :
+  le lien est déclaratif, et la description de la sous-version nomme son parent
+  (`Sous-milestone de v1.5.0 - Interventions sur les manifestations`). L'agent qui
+  crée le milestone choisit ce numéro, l'annonce, et ne laisse jamais la version
+  « à définir ».
 - Toute issue rattachée à un milestone reprend le même préfixe : `v1.2.0 - Ajouter
   les sprites de foule`. Une issue sans version reste hors milestone, et ne se
   rattache jamais à un milestone sans être renommée.

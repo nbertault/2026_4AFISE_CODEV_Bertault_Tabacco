@@ -45,8 +45,9 @@ dossier cité qui n'existe pas, ou un dossier né depuis (comme `src/scene/` pou
 la vue de rue) est un agent qui travaille à l'aveugle.
 
 Le nom du milestone est lui aussi une règle, pas un usage : `<version> - <sujet>`,
-`v1.2.0 - design`, version choisie dans le prochain mineur libre et annoncée
-avant création. `committer` et `planner` la rappellent ; `AGENTS.md` la fixe.
+`v1.2.0 - design`, version choisie dans le prochain mineur libre — ou le prochain
+correctif pour une sous-version d'un milestone principal — et annoncée avant
+création. `committer` et `planner` la rappellent ; `AGENTS.md` la fixe.
 
 ## Utilisation
 

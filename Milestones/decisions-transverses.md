@@ -78,6 +78,16 @@ jamais sans être renommée d'abord.
 
 *Trace* : PR [#41](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/41).
 
+**Sous-versions (23/12)** — le correctif n'est plus figé à `0`. À côté des
+milestones principaux, qui prennent le prochain mineur libre (`v1.5.0`), une
+sous-version (`v1.5.1`) peut découper une sous-partie d'un milestone principal
+existant — par exemple le budget à l'intérieur des interventions. GitHub ne gère
+pas les milestones imbriqués : le lien est déclaratif, et la description de la
+sous-version nomme son parent (`Sous-milestone de v1.5.0 - Interventions sur les
+manifestations`). Le découpage reste une décision d'équipe.
+
+*Trace* : branche `docs/regle-sous-versions`.
+
 **Limite assumée** — les agents de Harber vivent sur son poste, hors dépôt : la
 règle ne les contraint que s'ils lisent `AGENTS.md` et `docs/agents/harber.md`.
 

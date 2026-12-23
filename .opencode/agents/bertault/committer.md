@@ -101,9 +101,13 @@ fermes à la demande de l'équipe, jamais de ta propre initiative, et jamais ave
 ## Nommage
 
 Tout milestone porte `<version> - <sujet>` : `v1.2.0 - design`,
-`v1.3.0 - Paramètres joueur`. La version est le prochain mineur libre — le
-majeur reste à `1`, le correctif à `0` — tu la choisis et tu l'annonces avant de
-créer le milestone. Aucun titre sans préfixe de version, même temporaire.
+`v1.3.0 - Paramètres joueur`. Le majeur reste à `1`. Un milestone principal prend
+le prochain mineur libre (`v1.5.0`) ; une sous-version prend le prochain correctif
+libre d'un milestone principal existant (`v1.5.1`) et nomme son parent dans sa
+description (`Sous-milestone de v1.5.0 - Interventions sur les manifestations`),
+GitHub ne gérant pas les milestones imbriqués : le lien est déclaratif. Tu
+choisis le numéro et tu l'annonces avant de créer le milestone. Aucun titre sans
+préfixe de version, même temporaire.
 
 Toute issue rattachée à un milestone reprend le même préfixe. Une issue sans
 version reste hors milestone : tu ne la rattaches jamais sans la renommer.

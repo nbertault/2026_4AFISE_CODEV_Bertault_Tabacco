@@ -86,7 +86,7 @@ pas les milestones imbriqués : le lien est déclaratif, et la description de la
 sous-version nomme son parent (`Sous-milestone de v1.5.0 - Interventions sur les
 manifestations`). Le découpage reste une décision d'équipe.
 
-*Trace* : branche `docs/regle-sous-versions`.
+*Trace* : PR [#50](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/50).
 
 **Limite assumée** — les agents de Harber vivent sur son poste, hors dépôt : la
 règle ne les contraint que s'ils lisent `AGENTS.md` et `docs/agents/harber.md`.
@@ -278,4 +278,5 @@ PR [#6](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/6),
 [#41](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/41),
 [#42](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/42),
 [#43](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/43),
-[#44](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/44)
+[#44](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/44),
+[#50](https://github.com/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/pull/50)

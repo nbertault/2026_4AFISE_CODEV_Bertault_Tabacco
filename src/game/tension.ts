@@ -14,6 +14,24 @@ import { clampStat } from './stats'
 export { DEFAULT_SEED, LEAD_MAX, TENSION_MAX }
 
 /**
+ * Effet daté sur la simulation.
+ *
+ * Une intervention terminée écrit son résultat dans le temps de jeu : à partir
+ * de son pas, la confiance prend une nouvelle valeur, et chaque zone visée
+ * gagne ou perd des crans de tension. Le repli de la simulation tient ainsi
+ * compte des actions du joueur sans jamais accumuler d'état : la tension reste
+ * une fonction du temps, de la graine et de ces effets seuls.
+ */
+export interface TensionShift {
+  /** Pas de jeu écoulé au moment où l'effet s'applique. */
+  readonly tick: number
+  /** Confiance en vigueur à partir de ce pas (valeur absolue, jamais un delta). */
+  readonly confiance: number
+  /** Variation de cran par zone, appliquée au même pas. */
+  readonly deltas: Readonly<Record<number, number>>
+}
+
+/**
  * Tension des arrondissements.
  *
  * Deux mécaniques, une statistique chacune :
@@ -99,27 +117,114 @@ export function tickTension(
   return next
 }
 
+/** Ramène un cran de tension dans les bornes, en arrondissant. */
+export function clampTensionLevel(value: number): TensionLevel {
+  if (!Number.isFinite(value)) {
+    return 0
+  }
+  return Math.min(TENSION_MAX, Math.max(0, Math.round(value))) as TensionLevel
+}
+
+/** Effets triés par pas : la simulation les applique dans l'ordre du temps. */
+function normalizeShifts(shifts: readonly TensionShift[]): readonly TensionShift[] {
+  return shifts
+    .filter((shift) => Number.isFinite(shift.tick))
+    .map((shift) => ({
+      ...shift,
+      tick: Math.max(0, Math.floor(shift.tick)),
+    }))
+    .sort((a, b) => a.tick - b.tick)
+}
+
+/** Applique les variations d'un effet aux zones concernées, bornées 0-3. */
+function applyDeltas(
+  tension: TensionMap,
+  deltas: Readonly<Record<number, number>> | undefined,
+  zoneIds: readonly number[],
+): TensionMap {
+  if (!deltas) {
+    return tension
+  }
+  let changed = false
+  const next: Record<number, TensionLevel> = {}
+
+  for (const id of zoneIds) {
+    const current = tension[id] ?? 0
+    const delta = deltas[id]
+    const value =
+      delta !== undefined && Number.isFinite(delta) ? clampTensionLevel(current + delta) : current
+    if (value !== current) {
+      changed = true
+    }
+    next[id] = value
+  }
+
+  return changed ? next : tension
+}
+
+/**
+ * Repli de la simulation, effets compris.
+ *
+ * `onStep`, le cas échéant, reçoit la tension de chaque pas écoulé, effets
+ * appliqués, dans l'ordre du temps. C'est le seul repli du projet : le score
+ * s'y appuie pour que la tension affichée et la note mesurée décrivent toujours
+ * le même parcours.
+ *
+ * La confiance vaut `initialConfiance` tant qu'aucun effet n'est publié ; un
+ * effet publié au pas `T` prend le relais à partir du pas `T`, et ses deltas
+ * modifient la tension à l'instant `T`, avant le pas suivant.
+ */
+export function replayTension(
+  ticks: number,
+  zoneIds: readonly number[],
+  initialConfiance: number,
+  seed: number = DEFAULT_SEED,
+  shifts: readonly TensionShift[] = [],
+  onStep?: (tension: TensionMap, elapsed: number) => void,
+): TensionMap {
+  const steps = Math.max(0, Math.floor(ticks))
+  const ordered = normalizeShifts(shifts)
+  let current = createInitialTension(zoneIds)
+  let confiance = initialConfiance
+  let index = 0
+
+  const applyUpTo = (elapsed: number) => {
+    while (index < ordered.length && ordered[index].tick <= elapsed) {
+      const shift = ordered[index]
+      confiance = shift.confiance
+      current = applyDeltas(current, shift.deltas, zoneIds)
+      index += 1
+    }
+  }
+
+  applyUpTo(0)
+
+  for (let step = 0; step < steps; step += 1) {
+    current = tickTension(current, confiance, zoneIds, step, seed)
+    applyUpTo(step + 1)
+    onStep?.(current, step + 1)
+  }
+
+  return current
+}
+
 /**
  * Tension après `ticks` pas, depuis le calme initial.
  *
  * On replie depuis zéro à chaque appel plutôt que d'accumuler un état : le
- * résultat ne dépend que du nombre de pas, ce qui rend un saut d'une heure ou
- * un rendu supplémentaire strictement sans effet.
+ * résultat ne dépend que du nombre de pas, des effets publiés et de la graine,
+ * ce qui rend un saut d'une heure ou un rendu supplémentaire strictement sans
+ * effet. `confiance` est la confiance de départ : les effets publiés en
+ * `shifts` prennent le relais à leur pas.
  */
 export function tensionAt(
   ticks: number,
   zoneIds: readonly number[],
   confiance: number,
   seed: number = DEFAULT_SEED,
+  shifts: readonly TensionShift[] = [],
 ): TensionMap {
-  const steps = Math.max(0, Math.floor(ticks))
-  let current = createInitialTension(zoneIds)
-
-  for (let tick = 0; tick < steps; tick += 1) {
-    current = tickTension(current, confiance, zoneIds, tick, seed)
-  }
-
-  return current
+  return replayTension(ticks, zoneIds, confiance, seed, shifts)
 }
 
 /**
@@ -189,4 +294,78 @@ export function warnedZones(
     }
   }
   return warned
+}
+
+/**
+ * Nombre d'annonces reçues sur la période, une par entrée d'une zone dans
+ * l'état « annoncée ».
+ *
+ * Une zone qui commence à clignoter compte pour une annonce ; tant qu'elle
+ * reste annoncée, elle n'en compte plus qu'une. C'est le dénominateur de la
+ * réactivité du score : le joueur est attendu à chaque annonce, et la note
+ * mesure la part d'annonces auxquelles il a répondu.
+ *
+ * Le repli suit exactement la simulation affichée : mêmes pas, mêmes effets
+ * (`shifts`), même graine, même confiance de départ. Une annonce vécue pendant
+ * la partie est donc comptée une fois, et les effets d'une intervention
+ * calment bien les annonces suivantes.
+ *
+ * **Invariant** : cette boucle rejoue la même trajectoire que `replayTension`
+ * (celle que lisent le score et la carte). Les deux marchent côté à côté —
+ * `tickTension` est pur, donc les numéros concordent — mais la logique de
+ * repli est dupliquée ici : toute modification de `replayTension` (ordre des
+ * effets, bornes, pas) doit être répercutée, sinon le dénominateur de
+ * réactivité divergence de la tension affichée.
+ *
+ * À renseignement nul, rien n'est annoncé : le compte vaut zéro.
+ */
+export function countAnnouncements(
+  zoneIds: readonly number[],
+  ticks: number,
+  initialConfiance: number,
+  seed: number = DEFAULT_SEED,
+  shifts: readonly TensionShift[] = [],
+  renseignement: number,
+): number {
+  if (leadTicks(renseignement) <= 0) {
+    return 0
+  }
+
+  const steps = Math.max(0, Math.floor(ticks))
+  const ordered = normalizeShifts(shifts)
+  let current = createInitialTension(zoneIds)
+  let confiance = initialConfiance
+  let index = 0
+
+  const applyUpTo = (elapsed: number) => {
+    while (index < ordered.length && ordered[index].tick <= elapsed) {
+      const shift = ordered[index]
+      confiance = shift.confiance
+      current = applyDeltas(current, shift.deltas, zoneIds)
+      index += 1
+    }
+  }
+
+  const warnedAt = (elapsed: number): ReadonlySet<number> =>
+    warnedZones(nextChanges(current, confiance, zoneIds, elapsed, LEAD_MAX, seed), renseignement)
+
+  applyUpTo(0)
+  // L'état annoncé au pas zéro sert de référence : il n'est pas compté, sinon
+  // chaque partie débuterait avec autant d'annonces que de zones déjà en vue.
+  let warned: ReadonlySet<number> = warnedAt(0)
+  let announcements = 0
+
+  for (let elapsed = 1; elapsed <= steps; elapsed += 1) {
+    current = tickTension(current, confiance, zoneIds, elapsed - 1, seed)
+    applyUpTo(elapsed)
+    const next = warnedAt(elapsed)
+    for (const id of next) {
+      if (!warned.has(id)) {
+        announcements += 1
+      }
+    }
+    warned = next
+  }
+
+  return announcements
 }

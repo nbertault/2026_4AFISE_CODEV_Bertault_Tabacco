@@ -4,11 +4,11 @@
  * Deux composantes, une note :
  *
  * - le **calme** se mesure pas après pas, sur la tension des zones ;
- * - la **réactivité** mesure la réponse aux annonces. Elle est écrite et testée
- *   ici, mais aucune interface ne produit encore d'intervention : les actions du
- *   joueur restent hors périmètre. Tant qu'aucune intervention n'est
- *   enregistrée, la note est celle du calme et la composante vaut `null`, jamais
- *   zéro — un zéro laisserait croire à une contre-performance.
+ * - la **réactivité** mesure la réponse aux annonces : elle se calcule sur le
+ *   journal des interventions terminées (`InterventionRecord`, voir `effects.ts`)
+ *   et le nombre d'annonces reçues. Tant qu'aucune intervention n'est achevée, la
+ *   note est celle du calme et la composante vaut `null`, jamais zéro — un zéro
+ *   laisserait croire à une contre-performance.
  *
  * Rien n'est accumulé en dehors des fonctions : le score se recalcule depuis le
  * début de la partie, comme la tension. Une même graine redonne donc exactement
@@ -28,7 +28,7 @@ import {
   SCORE_REACTIVITY_WEIGHT,
 } from './balance'
 import { clampStat, statLevel, type StatLevel } from './stats'
-import { createInitialTension, tickTension, type TensionMap } from './tension'
+import { replayTension, type TensionMap, type TensionShift } from './tension'
 
 /** Cran de tension qui compte comme critique. */
 export const CRITICAL_LEVEL: TensionLevel = 3
@@ -37,8 +37,9 @@ export const CRITICAL_LEVEL: TensionLevel = 3
  * Une intervention du joueur sur une zone.
  *
  * `announced` dit si la zone clignotait au moment de l'action : c'est ce qui
- * distingue une réponse à une annonce d'un geste à l'aveugle. Le type existe
- * avant les actions ; les tests en fabriquent, l'interface n'en produit pas.
+ * distingue une réponse à une annonce d'un geste à l'aveugle. C'est la vue
+ * légère d'un `InterventionRecord` : le journal de partie n'en produit que des
+ * enregistrés complets, que `reactivityNote` lit structurellement.
  */
 export interface Intervention {
   readonly tick: number
@@ -94,6 +95,8 @@ export interface ScoreOptions {
   readonly announcements?: number
   readonly seed?: number
   readonly defeatThreshold?: number
+  /** Effets des interventions terminées, à replayer avec la simulation. */
+  readonly shifts?: readonly TensionShift[]
 }
 
 /** Points d'une zone pour un cran de tension donné. */
@@ -122,12 +125,16 @@ export function criticalCount(tension: TensionMap, zoneIds: readonly number[]): 
 }
 
 /**
- * Repli de la simulation jusqu'au pas demandé.
+ * Repli de la simulation jusqu'au pas demandé, effets des interventions compris.
  *
  * Un seul parcours rend le score, la tension courante et le premier
  * débordement : trois lectures d'une même trajectoire, donc jamais de
  * divergence entre ce qui est affiché et ce qui est noté. Au pas zéro, aucune
  * zone n'a encore bougé : le score vaut zéro et la ville est au calme.
+ *
+ * Le repli passe par `replayTension`, l'unique moteur de simulation du projet :
+ * la tension affichée et la note mesurée décrivent toujours le même parcours,
+ * variations de tension et de confiance des interventions incluses.
  */
 export function timeline(
   ticks: number,
@@ -135,17 +142,15 @@ export function timeline(
   confiance: number,
   seed: number = DEFAULT_SEED,
   defeatThreshold: number = DEFEAT_CRITICAL_ZONES,
+  shifts: readonly TensionShift[] = [],
 ): Timeline {
-  const steps = Math.max(0, Math.floor(ticks))
   const threshold = Math.max(1, Math.floor(defeatThreshold))
-  let current = createInitialTension(zoneIds)
   let score = 0
   let critical = 0
   let peakCritical = 0
   let defeatTick: number | null = null
 
-  for (let tick = 0; tick < steps; tick += 1) {
-    current = tickTension(current, confiance, zoneIds, tick, seed)
+  const tension = replayTension(ticks, zoneIds, confiance, seed, shifts, (current, elapsed) => {
     score += tickPoints(current, zoneIds)
 
     critical = criticalCount(current, zoneIds)
@@ -153,11 +158,11 @@ export function timeline(
       peakCritical = critical
     }
     if (defeatTick === null && critical >= threshold) {
-      defeatTick = tick + 1
+      defeatTick = elapsed
     }
-  }
+  })
 
-  return { tension: current, score, critical, peakCritical, defeatTick }
+  return { tension, score, critical, peakCritical, defeatTick }
 }
 
 /** Score cumulé sur les premiers pas de la partie. */
@@ -258,15 +263,16 @@ export function scoreBreakdown(
   const seed = options.seed ?? DEFAULT_SEED
   const horizon = Math.max(0, Math.floor(options.horizon))
   const rawSteps = Math.max(0, Math.floor(ticks))
+  const shifts = options.shifts ?? []
   // La partie s'arrête à l'horizon : au-delà, le score ne bouge plus, même si
   // l'horloge a glissé d'un pas avant d'être mise en pause.
   const requested = horizon > 0 ? Math.min(rawSteps, horizon) : rawSteps
   // Les pas qui suivent un débordement n'ont pas été joués : une partie perdue
   // au pas 35 ne continue pas de se dégrader jusqu'à l'horizon.
-  const first = timeline(requested, zoneIds, confiance, seed, options.defeatThreshold)
+  const first = timeline(requested, zoneIds, confiance, seed, options.defeatThreshold, shifts)
   const run =
     first.defeatTick !== null && first.defeatTick < requested
-      ? timeline(first.defeatTick, zoneIds, confiance, seed, options.defeatThreshold)
+      ? timeline(first.defeatTick, zoneIds, confiance, seed, options.defeatThreshold, shifts)
       : first
   const steps = run.defeatTick ?? requested
   const outcome = gameOutcome(steps, horizon, run.defeatTick)

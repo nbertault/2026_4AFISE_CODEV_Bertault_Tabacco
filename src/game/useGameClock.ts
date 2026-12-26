@@ -16,6 +16,8 @@ export interface GameClockHandle {
   advance: (minutes: number) => void
   /** Arrête l'horloge : appelé quand la partie est terminée. */
   stop: () => void
+  /** Relance l'horloge : reprise après le gel d'une intervention. */
+  start: () => void
   /** Repart de l'heure de départ, pour une nouvelle partie. */
   reset: () => void
 }
@@ -56,10 +58,12 @@ export function useGameClock(rhythm: ClockRhythm = 'normal', startPaused = false
 
   const stop = useCallback(() => setRunning(false), [])
 
+  const start = useCallback(() => setRunning(true), [])
+
   const reset = useCallback(() => {
     setClock(START_CLOCK)
     setRunning(!startPaused)
   }, [startPaused])
 
-  return { clock, running, toggle, advance, stop, reset }
+  return { clock, running, toggle, advance, stop, start, reset }
 }

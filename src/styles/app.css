@@ -270,6 +270,127 @@ h2 {
   background: var(--t1);
 }
 
+/* ---------- Budget des interventions ---------- */
+
+.budget {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 7.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.budget__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.budget__label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.budget__value {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.budget__gauge {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+}
+
+.budget__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+}
+
+.budget[data-empty='true'] .budget__value {
+  color: var(--t3-text);
+}
+
+.budget[data-empty='true'] .budget__fill {
+  background: var(--t3);
+}
+
+/* ---------- Choix de la part du budget ---------- */
+
+.budget-share {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.budget-share__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.budget-share__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.budget-share__option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: var(--mono);
+  text-align: left;
+  cursor: pointer;
+}
+
+.budget-share__option:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.budget-share__option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.budget-share__option:disabled {
+  cursor: not-allowed;
+  color: var(--text-dim);
+  opacity: 0.75;
+}
+
+.budget-share__percent {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.budget-share__amount {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Statistiques du joueur ---------- */
 
 .stats {
@@ -993,6 +1114,529 @@ h2 {
   margin: 0.4rem 0 0;
   font-size: 0.66rem;
   color: var(--text-dim);
+}
+
+/* ---------- Intervention depuis le panneau ---------- */
+
+.zone-panel__intervention {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.zone-panel__intervene {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--t2);
+  background: rgba(201, 138, 43, 0.1);
+  color: var(--t2-text);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.zone-panel__intervene:hover {
+  background: rgba(201, 138, 43, 0.2);
+}
+
+.zone-panel__intervene:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Vue d'intervention ---------- */
+
+/* Prend la place du plateau, comme la vue de rue. Les surfaces passent par les
+   variables : le thème clair les reprise sans règle dupliquée. */
+.intervention-view {
+  position: absolute;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bg);
+  animation: street-enter 320ms ease-out;
+}
+
+.intervention-view:focus {
+  outline: none;
+}
+
+.intervention-view__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.intervention-view__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.intervention-view__tension {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.intervention-view__tension[data-level='2'] {
+  border-color: var(--t2);
+  color: var(--t2-text);
+}
+
+.intervention-view__tension[data-level='3'] {
+  border-color: var(--t3);
+  color: var(--t3-text);
+}
+
+.intervention-view__title {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+}
+
+.intervention-view__phase {
+  margin: 0.2rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.intervention-view__back,
+.intervention-view__abandon {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.intervention-view__back span {
+  color: var(--text-dim);
+}
+
+.intervention-view__back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.intervention-view__abandon {
+  border-color: var(--t3);
+  color: var(--t3-text);
+}
+
+.intervention-view__abandon:hover {
+  background: rgba(179, 71, 71, 0.16);
+}
+
+.intervention-view__back:focus-visible,
+.intervention-view__abandon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.intervention-view__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
+  gap: 1.2rem;
+  min-height: 0;
+  padding: 1.2rem;
+  overflow: auto;
+}
+
+.intervention-view__grid-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.intervention-grid {
+  display: grid;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+.intervention-grid__rowlabel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding-right: 0.6rem;
+  font-family: var(--mono);
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.intervention-grid__rowname {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intervention-grid__progress {
+  font-size: 0.6rem;
+  color: var(--t2-text);
+}
+
+.intervention-grid__progress[data-controlled='true'] {
+  color: var(--t1-text);
+}
+
+.intervention-cell {
+  position: relative;
+  min-height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.intervention-cell[data-zone='approche'] {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--panel),
+    var(--panel) 6px,
+    var(--panel-2) 6px,
+    var(--panel-2) 12px
+  );
+}
+
+.intervention-cell[data-zone='placement'] {
+  border-color: var(--line-strong);
+}
+
+.intervention-cell[data-zone='defense'] {
+  border-color: var(--t3);
+  background: rgba(179, 71, 71, 0.12);
+}
+
+button.intervention-cell {
+  cursor: pointer;
+}
+
+button.intervention-cell:hover:not([aria-disabled='true']) {
+  border-color: var(--accent);
+  background: rgba(240, 180, 41, 0.12);
+}
+
+/* `aria-disabled` (et non `disabled`) : la case demeure focusable et son aide
+   est lue, mais elle s'affiche indisponible. */
+button.intervention-cell[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button.intervention-cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.intervention-crowd {
+  width: 70%;
+  height: 0.9rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(90deg, var(--t3), var(--t2));
+}
+
+.intervention-unit {
+  position: absolute;
+  inset: 0.4rem;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.2rem;
+  background: var(--panel-2);
+}
+
+.intervention-unit[data-dead='true'] {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.intervention-unit__hp {
+  display: block;
+  height: 100%;
+  background: var(--t1-text);
+}
+
+.intervention-legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.intervention-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.intervention-legend span::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--line);
+}
+
+.intervention-legend span[data-zone='approche']::before {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--panel),
+    var(--panel) 3px,
+    var(--panel-2) 3px,
+    var(--panel-2) 6px
+  );
+}
+
+.intervention-legend span[data-zone='placement']::before {
+  border-color: var(--line-strong);
+  background: var(--panel);
+}
+
+.intervention-legend span[data-zone='defense']::before {
+  border-color: var(--t3);
+  background: rgba(179, 71, 71, 0.2);
+}
+
+.intervention-notice {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--t2);
+  background: rgba(201, 138, 43, 0.12);
+  color: var(--t2-text);
+  font-size: 0.72rem;
+}
+
+.intervention-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-self: start;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.intervention-side__credits {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.intervention-side__credits strong {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+.intervention-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intervention-unit-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.intervention-unit-option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.intervention-unit-option[data-selected='true'] {
+  border-color: var(--accent);
+  background: rgba(240, 180, 41, 0.12);
+}
+
+.intervention-unit-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.intervention-unit-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.intervention-unit-option__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.intervention-unit-option__role {
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+.intervention-unit-option__cost {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+}
+
+.intervention-unit-option__refusal {
+  font-size: 0.62rem;
+  color: var(--t3-text);
+}
+
+.intervention-side__hint {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.intervention-side__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.intervention-start {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.intervention-start:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.intervention-start:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.intervention-side__running {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.intervention-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.intervention-result__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.intervention-result[data-outcome='controle'] .intervention-result__title {
+  color: var(--t1-text);
+}
+
+.intervention-result[data-outcome='position'] .intervention-result__title,
+.intervention-result[data-outcome='bavures'] .intervention-result__title {
+  color: var(--t3-text);
+}
+
+.intervention-result[data-outcome='abandon'] .intervention-result__title {
+  color: var(--t2-text);
+}
+
+.intervention-result__note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.intervention-result__success,
+.intervention-result__trust {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.intervention-result__success strong,
+.intervention-result__trust strong {
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.intervention-view__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 1.1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+}
+
+.intervention-view__hint {
+  color: var(--line-strong);
+}
+
+/* ---------- Horloge gelée ---------- */
+
+.game-clock__frozen {
+  margin: 0.25rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t2-text);
+}
+
+.game-clock[data-locked='true'] .game-clock__controls button {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 /* ---------- Pied de page ---------- */

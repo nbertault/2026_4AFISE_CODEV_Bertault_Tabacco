@@ -1,4 +1,5 @@
 import rawGeoJson from './arrondissements.geojson?raw'
+import { computeZoneNeighbors, type ZoneNeighbors } from './neighbors'
 
 export type TensionLevel = 0 | 1 | 2 | 3
 
@@ -35,6 +36,8 @@ export interface ArrondissementCollection {
 export interface MapData {
   zones: Zone[]
   collection: ArrondissementCollection
+  /** Arrondissements limitrophes, déduits des frontières du GeoJSON. */
+  neighbors: ZoneNeighbors
 }
 
 export const EXPECTED_ZONE_COUNT = 20
@@ -123,5 +126,5 @@ export function loadMapData(source: string = rawGeoJson): MapData {
     }
   })
 
-  return { zones, collection }
+  return { zones, collection, neighbors: computeZoneNeighbors(collection) }
 }

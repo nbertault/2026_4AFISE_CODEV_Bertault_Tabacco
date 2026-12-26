@@ -23,7 +23,7 @@ import {
   timeline,
   type Intervention,
 } from './score'
-import { tickTension, tensionAt, type TensionMap } from './tension'
+import { tickTension, tensionAt, type TensionMap, type TensionShift } from './tension'
 
 const ZONES = [1, 2, 3, 4] as const
 const PARIS = Array.from({ length: 20 }, (_, index) => index + 1)
@@ -303,5 +303,51 @@ describe('calibrage sur la graine de départ', () => {
 
   it('retrouve la tension courante du module de tension', () => {
     expect(timeline(37, ZONES, 50, SEED).tension).toEqual(tensionAt(37, ZONES, 50, SEED))
+  })
+})
+
+describe('effets des interventions dans le score', () => {
+  it('retrouve la tension du module de tension, effets compris', () => {
+    // La note et la tension affichée descendent du même repli : même graine,
+    // mêmes effets, même trajectoire.
+    const shifts: readonly TensionShift[] = [
+      { tick: 10, confiance: 80, deltas: { 1: -1, 2: -2 } },
+      { tick: 20, confiance: 90, deltas: { 3: 1 } },
+    ]
+    expect(timeline(30, ZONES, 50, SEED, 99, shifts).tension).toEqual(
+      tensionAt(30, ZONES, 50, SEED, shifts),
+    )
+  })
+
+  it('un effet calmant fort repousse le débordement de la ville', () => {
+    // Sur la graine de calibration, la ville déborde sans action (confiance 50).
+    // Une confiance publiée au maximum dès le pas 0 contient la dérive.
+    const base = timeline(GAME_HORIZON_TICKS, PARIS, 50, DEFAULT_SEED)
+    const calm: readonly TensionShift[] = [{ tick: 0, confiance: 100, deltas: {} }]
+    const settled = timeline(GAME_HORIZON_TICKS, PARIS, 50, DEFAULT_SEED, DEFEAT_CRITICAL_ZONES, calm)
+
+    expect(base.defeatTick).not.toBeNull()
+    expect(settled.peakCritical).toBeLessThan(base.peakCritical)
+  })
+
+  it('une confiance publiée plus haute élève la note de calme', () => {
+    // La confiance publiée au pas 0 remplace la confiance de base sur toute la
+    // période : la ville chauffe moins, le calme mesuré est meilleur.
+    const shifts: readonly TensionShift[] = [{ tick: 0, confiance: 100, deltas: {} }]
+    const without = scoreBreakdown(40, ZONES, 50, { horizon: HORIZON, seed: SEED })
+    const withShift = scoreBreakdown(40, ZONES, 50, { horizon: HORIZON, seed: SEED, shifts })
+    expect(withShift.calme).toBeGreaterThan(without.calme)
+  })
+
+  it('mélange calme et réactivité dès qu’une intervention est au journal', () => {
+    const interventions = [{ tick: 3, zoneId: 1, announced: true }]
+    const breakdown = scoreBreakdown(20, ZONES, 50, {
+      horizon: HORIZON,
+      seed: SEED,
+      interventions,
+      announcements: 2,
+    })
+    expect(breakdown.reactivite).toBe(50)
+    expect(breakdown.note).toBe(finalNote(breakdown.calme, 50))
   })
 })

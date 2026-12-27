@@ -18,11 +18,15 @@ seuls fichiers hors de ce dossier sont les définitions d'agents
 | `docs/armes-manifestants.md` | 5 familles d'armes des manifestants (proposition, 3 tiers chacune) |
 | `docs/regles/` | **règles et déroulement d'une partie** : combat, vagues, escalade, exemple chiffré (`README.md`, `01-combat.md`, `02-vagues-escalade-victoire.md`, `03-deroulement-partie.md`, `04-exemple-partie.md`) |
 | `docs/stats.md` | tableaux **générés**, ne pas éditer à la main |
-| `art/Render-Sprites.ps1` | génère les sprites pixel art des 3 unités (PNG + SVG) |
+| `docs/animation-comportements.md` | états, transitions, comportements par situation et `deplacement` pixel 2D `[proposé]` |
+| `art/Render-Sprites.ps1` | génère les sprites pixel art des 3 unités (PNG + SVG) ; `-Animate` lance les animations `[proposé]` |
+| `art/Animate-Deplacement.ps1` | génère `deplacement_01..08.svg`, `deplacement.svg`, `deplacement_sheet.*` par personnage `[proposé]` |
+| `art/apercu-deplacement.html` | aperçu local hors ligne des 6 déplacements pixel art animés `[proposé]` |
+| `art/deplacement-preview.png` | planche de contrôle 6 personnages × 8 temps (pixel art `[proposé]`) |
 | `art/police-pixel-roster.png` | planche des 3 unités |
 | `art/police-pixel-roster.svg` | même planche en vectoriel |
 | `art/police/<id>.png` | un sprite par unité (`flashball`, `fumigene`, `fusil`) |
-| `art/police/<id>/<etat>_<frame>.svg` | SVG de production (`idle_01.svg` produit pour chacune des 3) |
+| `art/police/<id>/<etat>_<frame>.svg` | SVG de production (`idle_01.svg` et `deplacement_01..08.svg` `[proposé]` pour chacune des 3) |
 | `tools/Validate-Data.ps1` | contrôle d'intégrité des données |
 | `tools/Show-Stats.ps1` | régénère `docs/stats.md` |
 
@@ -41,6 +45,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File agent/HARBER/tools/Show-Stat
 
 # Régénère les sprites pixel art
 powershell -NoProfile -ExecutionPolicy Bypass -File agent/HARBER/art/Render-Sprites.ps1
+
+# Régénère les animations de déplacement pixel art [proposé] (sans toucher aux sprites statiques)
+powershell -NoProfile -ExecutionPolicy Bypass -File agent/HARBER/art/Render-Sprites.ps1 -Animate
 ```
 
 `Validate-Data.ps1` et `Show-Stats.ps1` sont écrits en **ASCII pur** : Windows
@@ -59,6 +66,13 @@ ajoutes du texte dans ces scripts, reste en ASCII ou enregistre en UTF-8 avec BO
   proposés dans `docs/personnages.md` et `docs/armes-manifestants.md` ; assets
   produits (1 `idle_01.svg` par personnage, 15 props d'armes, variantes pixel art
   régénérées par `Render-Sprites.ps1`).
+- **Animation `deplacement` pixel art 2D `[proposé]`** : 6 personnages × 8
+  frames (`art/<police|manifestants>/<id>/deplacement_01..08.svg`, grille 48 × 56
+  ×4 sans lissage, calques `corps`/`tete`/`prop`/`fx`), aperçus animés
+  `deplacement.svg`, planches `deplacement_sheet.svg/.png`, aperçu local
+  `art/apercu-deplacement.html` et planche de contrôle `art/deplacement-preview.png`.
+  Spécification et tables par situation dans `docs/animation-comportements.md` ;
+  `deplacement` reste `[proposé]` (non défini dans `art-direction.md` §5).
 - **Règles et déroulement** : dossier `docs/regles/` — combat, vagues, escalade,
   conditions de fin, déroulé pas à pas et partie exemple chiffrée. Spécification de
   game design (propositions marquées `[proposé]`), **aucun code** : l'implémentation

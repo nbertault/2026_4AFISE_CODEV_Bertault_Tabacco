@@ -1,27 +1,25 @@
-import { useState } from 'react'
-import type { BudgetSharePercent } from '../game/budget'
-import type { Budget } from '../game/budget'
 import {
   isHotTension,
   tensionLabel,
   tensionNote,
   type Zone,
 } from '../data/zones'
-import { BudgetShareChoice } from './BudgetShareChoice'
 
 interface ZonePanelProps {
   zone: Zone | null
-  budget: Budget
+  /** Ouvre la vue de rue : seul point d'entrée des interventions. */
   onOpenStreet: (id: number) => void
-  /** Ouvre l'intervention sur la zone, avec la part du budget choisie. */
-  onIntervene: (id: number, percent: BudgetSharePercent) => void
 }
 
-export function ZonePanel({ zone, budget, onOpenStreet, onIntervene }: ZonePanelProps) {
-  // Le choix des paliers se replie quand on change de zone : le panneau est
-  // monté avec `key` sur l'identifiant côté App, d'où cet état simple.
-  const [choosing, setChoosing] = useState(false)
-
+/**
+ * Panneau de la zone sélectionnée.
+ *
+ * Une zone chaude n'expose qu'une action — « Descendre dans la rue » : la vue
+ * de rue est le seul foyer des interventions, du choix de la part du budget au
+ * bilan. Le double-clic sur la carte ouvre la même vue ; le geste souris n'est
+ * jamais le seul chemin.
+ */
+export function ZonePanel({ zone, onOpenStreet }: ZonePanelProps) {
   if (!zone) {
     return (
       <section className="zone-panel zone-panel--empty" aria-live="polite">
@@ -78,25 +76,6 @@ export function ZonePanel({ zone, budget, onOpenStreet, onIntervene }: ZonePanel
             ou double-cliquez directement sur la zone.
           </p>
         </>
-      ) : null}
-
-      {hot ? (
-        <div className="zone-panel__intervention">
-          <button
-            type="button"
-            className="zone-panel__intervene"
-            aria-expanded={choosing}
-            onClick={() => setChoosing((value) => !value)}
-          >
-            {choosing ? 'Masquer les paliers' : 'Intervenir sur la manifestation'}
-          </button>
-          {choosing ? (
-            <BudgetShareChoice
-              budget={budget}
-              onSelect={(percent) => onIntervene(zone.id, percent)}
-            />
-          ) : null}
-        </div>
       ) : null}
     </section>
   )

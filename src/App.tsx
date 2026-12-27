@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { BudgetMeter } from './components/BudgetMeter'
 import { GameClock } from './components/GameClock'
 import { GameOverDialog } from './components/GameOverDialog'
-import { InterventionView } from './components/InterventionView'
 import { StatsBar } from './components/StatsBar'
 import { Legend } from './components/Legend'
 import { ParisMap } from './components/ParisMap'
@@ -18,6 +17,7 @@ import { resolveIntervention, tensionShifts, type InterventionRecord } from './g
 import {
   abandonIntervention,
   openIntervention,
+  openRefusalLabel,
   placeRefusalLabel,
   placeUnit,
   startIntervention,
@@ -156,28 +156,24 @@ export default function App() {
     }
   }
 
-  // Zone ciblée par l'intervention en cours, avec sa tension actuelle.
-  const activeZone = useMemo(() => {
-    if (activeIntervention === null) {
-      return null
-    }
-    return zones.find((zone) => zone.id === activeIntervention.intervention.zoneId) ?? null
-  }, [zones, activeIntervention])
-
-  /** Ouvre l'intervention depuis le panneau de zone : débit de la part, gel. */
-  const openFromPanel = (zoneId: number, percent: BudgetSharePercent) => {
+  /**
+   * Ouvre l'intervention depuis la vue de rue : débit de la part, gel de
+   * l'horloge carte. Un refus (zone retombée, solde insuffisant) se relit dans
+   * le panneau latéral de la rue, sans rien débiter.
+   */
+  const openFromStreet = (zoneId: number, percent: BudgetSharePercent) => {
     const zone = zones.find((candidate) => candidate.id === zoneId)
     if (zone === undefined) {
       return
     }
     const opened = openIntervention(effectiveGame, zoneId, zone.tension, percent)
     if (!opened.ok) {
+      setInterventionNotice(openRefusalLabel(opened.reason))
       return
     }
     wasRunningRef.current = gameClock.running
     resolvedRef.current = false
     setSelectedId(zoneId)
-    setStreetZoneId(null)
     setGame(opened.state)
     setInterventionNotice(null)
     setActiveIntervention({
@@ -270,12 +266,27 @@ export default function App() {
     finishIntervention(abandonIntervention(activeIntervention.intervention))
   }
 
-  /** Retour à la carte : l'horloge reprend si elle tournait avant. */
-  const closeIntervention = () => {
-    setActiveIntervention(null)
+  /**
+   * Retour à la carte depuis la vue de rue.
+   *
+   * Une intervention non terminée est abandonnée pour de bon : la part est
+   * perdue, la confiance en prend une, la tension ne bouge pas. L'horloge
+   * carte ne reprend que si elle tournait avant l'ouverture.
+   */
+  const closeStreet = () => {
+    const wasRunning = wasRunningRef.current
+    if (
+      activeIntervention !== null &&
+      activeIntervention.intervention.status !== 'termine'
+    ) {
+      finishIntervention(abandonIntervention(activeIntervention.intervention))
+    }
+    setStreetZoneId(null)
     setInterventionNotice(null)
+    setActiveIntervention(null)
     resolvedRef.current = false
-    if (wasRunningRef.current && !over) {
+    wasRunningRef.current = false
+    if (wasRunning && !over) {
       gameClock.start()
     }
   }
@@ -343,9 +354,7 @@ export default function App() {
           <ZonePanel
             key={selected?.id ?? 'aucune'}
             zone={selected}
-            budget={game.budget}
             onOpenStreet={openStreet}
-            onIntervene={openFromPanel}
           />
           <section className="sidebar__list" aria-labelledby="zone-list-title">
             <h2 id="zone-list-title">Zones</h2>
@@ -358,26 +367,29 @@ export default function App() {
           </section>
         </aside>
 
-        {streetZone ? (
+        {!over && streetZone ? (
           <StreetView
             key={streetZone.id}
             zone={streetZone}
-            onClose={() => setStreetZoneId(null)}
-          />
-        ) : null}
-
-        {activeIntervention !== null && activeZone !== null && !over ? (
-          <InterventionView
-            zone={activeZone}
-            intervention={activeIntervention.intervention}
+            budget={game.budget}
+            intervention={
+              activeIntervention?.intervention.zoneId === streetZone.id
+                ? activeIntervention.intervention
+                : null
+            }
             state={effectiveGame}
-            record={activeIntervention.record}
+            record={
+              activeIntervention?.intervention.zoneId === streetZone.id
+                ? activeIntervention.record
+                : null
+            }
             notice={interventionNotice}
+            onIntervene={(percent) => openFromStreet(streetZone.id, percent)}
             onPlace={place}
             onStart={start}
             onTick={tick}
             onAbandon={abandon}
-            onClose={closeIntervention}
+            onClose={closeStreet}
           />
         ) : null}
       </main>

@@ -1085,6 +1085,171 @@ h2 {
   color: var(--line-strong);
 }
 
+/* ---------- Intervention depuis la vue de rue ---------- */
+
+/* La scène et le panneau se partagent la hauteur restante : la rue reste le
+   sujet, le panneau d'intervention l'accompagne sans la masquer. */
+.street-view__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  min-height: 0;
+}
+
+.street-view__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-self: start;
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding: 0.9rem;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.street-view__invite {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.street-view__phase {
+  margin: 0.2rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.street-view__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+
+.street-view__abandon {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--t3);
+  background: var(--panel-2);
+  color: var(--t3-text);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.street-view__abandon:hover {
+  background: rgba(179, 71, 71, 0.16);
+}
+
+.street-view__abandon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.street-view__lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--text-dim);
+}
+
+.street-view__lanes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.street-view__lanes li[data-controlled='true'] {
+  color: var(--t1-text);
+}
+
+@media (max-width: 60rem) {
+  .street-view__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .street-view__side {
+    max-height: 45%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- Quadrillage et jetons dans le diorama ---------- */
+
+.street-scene__cell {
+  fill: transparent;
+  stroke: var(--line-strong);
+  stroke-width: 0.12;
+  stroke-opacity: 0.8;
+}
+
+.street-scene__cell[data-zone='approche'] {
+  stroke-dasharray: 0.5 0.4;
+  stroke-opacity: 0.5;
+}
+
+.street-scene__cell[data-zone='placement'] {
+  fill: rgba(240, 180, 41, 0.05);
+}
+
+.street-scene__cell[data-zone='defense'] {
+  fill: rgba(179, 71, 71, 0.1);
+  stroke: #b34747;
+  stroke-opacity: 0.9;
+}
+
+.street-scene__cell[data-crowd='true'] {
+  fill: rgba(179, 71, 71, 0.14);
+}
+
+/* Cases de placement :cliquables à la souris, atteignables au clavier même
+   indisponibles (`aria-disabled`), avec l'aide lue par le lecteur d'écran. */
+.street-scene__cell[data-placeable='true'] {
+  cursor: pointer;
+}
+
+.street-scene__cell[data-placeable='true']:hover {
+  stroke: var(--accent);
+  stroke-width: 0.2;
+}
+
+.street-scene__cell[data-placeable='true'][aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.street-scene__cell[data-placeable='true']:focus {
+  outline: none;
+}
+
+.street-scene__cell[data-placeable='true']:focus-visible {
+  outline: none;
+  stroke: var(--accent);
+  stroke-width: 0.24;
+  stroke-opacity: 1;
+}
+
+.street-scene__hp-bg {
+  fill: #0b131a;
+  opacity: 0.75;
+}
+
+.street-scene__hp-fill {
+  fill: #8fbf6f;
+}
+
 /* ---------- Accès à la rue depuis le panneau ---------- */
 
 .zone-panel__street {
@@ -1116,271 +1281,10 @@ h2 {
   color: var(--text-dim);
 }
 
-/* ---------- Intervention depuis le panneau ---------- */
+/* ---------- Panneau latéral d'intervention ---------- */
 
-.zone-panel__intervention {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--line);
-}
-
-.zone-panel__intervene {
-  width: 100%;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--t2);
-  background: rgba(201, 138, 43, 0.1);
-  color: var(--t2-text);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.zone-panel__intervene:hover {
-  background: rgba(201, 138, 43, 0.2);
-}
-
-.zone-panel__intervene:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ---------- Vue d'intervention ---------- */
-
-/* Prend la place du plateau, comme la vue de rue. Les surfaces passent par les
-   variables : le thème clair les reprise sans règle dupliquée. */
-.intervention-view {
-  position: absolute;
-  inset: 0;
-  z-index: 1300;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  background: var(--bg);
-  animation: street-enter 320ms ease-out;
-}
-
-.intervention-view:focus {
-  outline: none;
-}
-
-.intervention-view__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 1.1rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.intervention-view__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.15rem;
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.intervention-view__tension {
-  padding: 0.1rem 0.4rem;
-  border: 1px solid var(--line-strong);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-  color: var(--text);
-}
-
-.intervention-view__tension[data-level='2'] {
-  border-color: var(--t2);
-  color: var(--t2-text);
-}
-
-.intervention-view__tension[data-level='3'] {
-  border-color: var(--t3);
-  color: var(--t3-text);
-}
-
-.intervention-view__title {
-  margin: 0;
-  font-size: 1.1rem;
-  letter-spacing: 0.03em;
-}
-
-.intervention-view__phase {
-  margin: 0.2rem 0 0;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.intervention-view__back,
-.intervention-view__abandon {
-  flex: 0 0 auto;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  background: var(--panel-2);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-
-.intervention-view__back span {
-  color: var(--text-dim);
-}
-
-.intervention-view__back:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.intervention-view__abandon {
-  border-color: var(--t3);
-  color: var(--t3-text);
-}
-
-.intervention-view__abandon:hover {
-  background: rgba(179, 71, 71, 0.16);
-}
-
-.intervention-view__back:focus-visible,
-.intervention-view__abandon:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.intervention-view__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
-  gap: 1.2rem;
-  min-height: 0;
-  padding: 1.2rem;
-  overflow: auto;
-}
-
-.intervention-view__grid-zone {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  min-width: 0;
-}
-
-.intervention-grid {
-  display: grid;
-  gap: 0.4rem;
-  align-items: stretch;
-}
-
-.intervention-grid__rowlabel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.2rem;
-  padding-right: 0.6rem;
-  font-family: var(--mono);
-  white-space: nowrap;
-  color: var(--text-dim);
-}
-
-.intervention-grid__rowname {
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.intervention-grid__progress {
-  font-size: 0.6rem;
-  color: var(--t2-text);
-}
-
-.intervention-grid__progress[data-controlled='true'] {
-  color: var(--t1-text);
-}
-
-.intervention-cell {
-  position: relative;
-  min-height: 3.4rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.intervention-cell[data-zone='approche'] {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--panel),
-    var(--panel) 6px,
-    var(--panel-2) 6px,
-    var(--panel-2) 12px
-  );
-}
-
-.intervention-cell[data-zone='placement'] {
-  border-color: var(--line-strong);
-}
-
-.intervention-cell[data-zone='defense'] {
-  border-color: var(--t3);
-  background: rgba(179, 71, 71, 0.12);
-}
-
-button.intervention-cell {
-  cursor: pointer;
-}
-
-button.intervention-cell:hover:not([aria-disabled='true']) {
-  border-color: var(--accent);
-  background: rgba(240, 180, 41, 0.12);
-}
-
-/* `aria-disabled` (et non `disabled`) : la case demeure focusable et son aide
-   est lue, mais elle s'affiche indisponible. */
-button.intervention-cell[aria-disabled='true'] {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-button.intervention-cell:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.intervention-crowd {
-  width: 70%;
-  height: 0.9rem;
-  border-radius: 0.2rem;
-  background: linear-gradient(90deg, var(--t3), var(--t2));
-}
-
-.intervention-unit {
-  position: absolute;
-  inset: 0.4rem;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: 0.2rem;
-  background: var(--panel-2);
-}
-
-.intervention-unit[data-dead='true'] {
-  opacity: 0.35;
-  filter: grayscale(1);
-}
-
-.intervention-unit__hp {
-  display: block;
-  height: 100%;
-  background: var(--t1-text);
-}
+/* Les règles du panneau (palette, résultats, notice) sont conservées : c'est
+   le panneau latéral de la vue de rue qui les porte, plus aucune vue dédiée. */
 
 .intervention-legend {
   display: flex;
@@ -1433,17 +1337,6 @@ button.intervention-cell:focus-visible {
   background: rgba(201, 138, 43, 0.12);
   color: var(--t2-text);
   font-size: 0.72rem;
-}
-
-.intervention-side {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  align-self: start;
-  min-width: 0;
-  padding: 0.9rem;
-  border: 1px solid var(--line);
-  background: var(--panel);
 }
 
 .intervention-side__credits {
@@ -1604,23 +1497,6 @@ button.intervention-cell:focus-visible {
 .intervention-result__trust strong {
   font-family: var(--mono);
   color: var(--text);
-}
-
-.intervention-view__foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.4rem 1.1rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-  flex-wrap: wrap;
-}
-
-.intervention-view__hint {
-  color: var(--line-strong);
 }
 
 /* ---------- Horloge gelée ---------- */

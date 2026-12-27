@@ -478,6 +478,18 @@ export function outcomeNote(outcome: InterventionOutcome): string {
   }
 }
 
+/** Refus d'ouverture d'une intervention, tous les motifs confondus. */
+export function openRefusalLabel(reason: OpenRefusal): string {
+  switch (reason) {
+    case 'zone-calme':
+      return 'Zone retombée : la manifestation est finie, rien à contenir.'
+    case 'palier-inconnu':
+      return 'Palier inconnu : choisissez une part proposée.'
+    case 'solde-insuffisant':
+      return 'Solde insuffisant : cette part ne tient plus dans le budget restant.'
+  }
+}
+
 /** Refus de placement, tous les motifs confondus, prêt à afficher. */
 export function placeRefusalLabel(reason: PlaceRefusal): string {
   switch (reason) {

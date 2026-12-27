@@ -13,6 +13,7 @@ import {
   crowdResolve,
   isPlacementCell,
   openIntervention,
+  openRefusalLabel,
   placeUnit,
   remainingAvailable,
   startIntervention,
@@ -113,6 +114,34 @@ describe('ouverture d’une intervention', () => {
     expect(placed.ok).toBe(false)
     if (!placed.ok) {
       expect(placed.reason).toBe('budget-insuffisant')
+    }
+  })
+})
+
+describe('refus d’ouverture, lisibles', () => {
+  it('explique chaque motif sans jargon', () => {
+    expect(openRefusalLabel('zone-calme')).toContain('retombée')
+    expect(openRefusalLabel('palier-inconnu')).toContain('Palier inconnu')
+    expect(openRefusalLabel('solde-insuffisant')).toContain('Solde insuffisant')
+  })
+
+  it('couvre tous les motifs renvoyés par openIntervention', () => {
+    const calm = openIntervention(createInitialState(), 5, 0, 25)
+    const unknown = openIntervention(createInitialState(), 5, 2, 10)
+    const poor = openIntervention(
+      { ...createInitialState(), budget: { total: 100, remaining: 1 } },
+      5,
+      2,
+      25,
+    )
+    expect(calm.ok).toBe(false)
+    expect(unknown.ok).toBe(false)
+    expect(poor.ok).toBe(false)
+    if (calm.ok || unknown.ok || poor.ok) {
+      return
+    }
+    for (const reason of [calm.reason, unknown.reason, poor.reason]) {
+      expect(openRefusalLabel(reason).length).toBeGreaterThan(10)
     }
   })
 })

@@ -369,6 +369,31 @@ manifestants (`isole`, `casseur`, `echauffeur`) ; puis
 sorties avant de régénérer. Le script est la source : les PNG se régénèrent, ils ne
 s'éditent pas à la main.
 
+### Animation de déplacement pixel art `[proposé]`
+
+L'état `deplacement` n'est **pas défini** dans §5 : tout ce qui suit est une
+proposition `[proposé]`, pas une règle actée.
+
+`art/Animate-Deplacement.ps1`, appelé par `Render-Sprites.ps1 -Animate` (sans
+régénérer les sprites statiques), conserve exactement la grille 48 × 56, les
+calques, la palette et les contours `#14161B` des PNG pixel art. Chaque frame est
+agrandie ×4 sans lissage (`shape-rendering="crispEdges"`) sur le canvas 256 × 256,
+pieds en `(128,256)`, regard vers la gauche. Le cycle fait 8 temps de 0,1 s
+(0,8 s, boucle) : alternance des jambes, levée max 2 px, oscillation du buste et
+de la tête de 1 px, arme/pavois solidaire du buste.
+
+```powershell
+powershell -File agent/HARBER/art/Render-Sprites.ps1 -Animate
+```
+
+Sorties par personnage : `deplacement_01.svg` … `deplacement_08.svg` (calques
+`corps`, `tete`, `prop`, `fx`), `deplacement.svg` (aperçu autonome animé en 8 pas),
+`deplacement_sheet.svg` et `deplacement_sheet.png` (planche des 8 temps). Aperçu
+global local : `art/apercu-deplacement.html` et `art/deplacement-preview.png`.
+Si `prefers-reduced-motion: reduce` est actif, l'animation s'arrête et des chevrons
+noirs (calque `fx`) indiquent la direction vers la gauche. Détail des transitions
+et repli : `docs/animation-comportements.md`.
+
 ## 8. Ce qui existe et ce qui reste à faire
 
 **Fait**
@@ -405,9 +430,19 @@ s'éditent pas à la main.
   `art/manifestants/{isole,casseur,echauffeur}.png`,
   `art/manifestants-armes-pixel-roster.png/.svg`,
   `art/manifestants/armes/<arme>.png` (48 × 56, grille de validation).
+- **Animation de déplacement pixel art `[proposé]`** pour les 6 personnages
+  (`art/Animate-Deplacement.ps1`, via `Render-Sprites.ps1 -Animate`) :
+  `deplacement_01..08.svg` par personnage (48 SVG, 256 × 256, grille 48 × 56 ×4
+  sans lissage, calques `corps` / `tete` / `prop` / `fx`), `deplacement.svg`
+  (aperçu animé 8 temps / 0,8 s), `deplacement_sheet.svg` / `.png` et planches de
+  contrôle `art/deplacement-preview.png`, `art/apercu-deplacement.html`.
+  Spécification : `docs/animation-comportements.md`.
 
 **Reste à faire**
 
+- **Valider `[proposé]`** : le cycle `deplacement` (8 temps, 0,8 s, levée 2 px,
+  oscillation 1 px) et son rendu pixel 2D doivent être relus par un humain et
+  intégrés côté application ; `deplacement` n'est pas encore une règle de §5.
 - **Frames manquantes (3 unités de police)** : `idle_02..08`, `spawn_01..06`,
   `attaque_01..06`, `touche_01..02`, `mort_01..08` — soit 29 frames par unité, 87 SVG.
 - **Frames manquantes (3 manifestants)** : mêmes 29 frames par personnage, 87 SVG
@@ -426,5 +461,7 @@ s'éditent pas à la main.
   batte en diagonale, capuche ronde + bras levé) ; outils de rendu navigateur non
   disponibles pour cet agent. Les grilles de validation 48 × 56 ont été inspectées
   visuellement après génération.
-- Le pixel art du §7 reste une variante de validation générée par script, pas l'asset
-  final.
+- Le pixel art du §7 reste une variante de validation pour les sprites statiques
+  (`idle_01.svg` et les autres états restent vectoriels 256 × 256). Les animations
+  de déplacement `[proposé]` reprennent le rendu pixel 2D des PNG ; leur adoption
+  comme rendu cible des animations reste à trancher.

@@ -29,7 +29,8 @@
 [CmdletBinding()]
 param(
     [int]$Scale = 10,
-    [string]$OutDir
+    [string]$OutDir,
+    [switch]$Animate
 )
 
 Set-StrictMode -Version Latest
@@ -46,6 +47,15 @@ if ([string]::IsNullOrEmpty($OutDir)) {
 }
 
 $OutDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir)
+
+# Mode animation propose : delegue a Animate-Deplacement.ps1 sans regenerer
+# ni nettoyer les sprites statiques (comportement par defaut inchange).
+if ($Animate) {
+    $animScript = Join-Path $OutDir 'Animate-Deplacement.ps1'
+    & $animScript -OutDir $OutDir
+    return
+}
+
 $unitsDir = Join-Path $OutDir 'police'
 if (-not (Test-Path -LiteralPath $unitsDir)) {
     New-Item -ItemType Directory -Path $unitsDir -Force | Out-Null

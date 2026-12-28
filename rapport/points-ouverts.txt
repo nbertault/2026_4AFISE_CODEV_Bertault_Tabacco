@@ -1,7 +1,7 @@
 =====================================================================
 POINTS OUVERTS — rapport de projet CoDevIA
 Groupe : Bertault Nolhan & Hugo Tabacco — ENSIM 4A Informatique, S7
-Mis à jour : 13/12/2026
+Mis à jour : 27/12/2026
 Livraison : 28/12/2026 à 23 h 59 (heure française)
 =====================================================================
 
@@ -20,20 +20,6 @@ BLOQUANT — le rapport ne peut pas être finalisé sans ces réponses
    sommaire pour revenir à 3 pages au total.
    Impact : premier critère de conformité visible par l'enseignant.
 
-2. SYSTÈME DE SCORE
-   Constat : aucune occurrence de « score » dans src/. La section 4 décrit
-   un barème proposé, signalé « à valider » dans le document.
-   Décision attendue : valider ou remplacer le barème, puis l'implémenter
-   (ou assumer la description d'une cible).
-   Impact : section imposée par la consigne.
-
-3. URI DE LA VIDÉO DE DÉMONSTRATION
-   Constat : non fournie. Le document affiche « https://… (à compléter) »
-   sur la couverture et dans l'encadré de la page 3.
-   Contrainte : 90 à 120 s, commentaire audio des deux membres, accessible
-   en ligne et non transmise en pièce jointe.
-   Impact : la consigne exige l'URI en tête du rapport.
-
 ---------------------------------------------------------------------
 NON BLOQUANT — à trancher avant la relecture finale
 ---------------------------------------------------------------------
@@ -45,14 +31,16 @@ NON BLOQUANT — à trancher avant la relecture finale
 
 5. CONTRÔLES DÉCRITS D'APRÈS LE CODE
    Les interactions de la section 2 proviennent de src/App.tsx,
-   src/components/ et src/scene/StreetView.tsx. Une vérification visuelle
-   dans le navigateur reste à faire : double-clic, bouton « Descendre dans
-   la rue », Échap, tiroir Paramètres, molette.
+   src/components/ et src/scene/StreetView.tsx. Contrôle navigateur fait le
+   26/12 sur le parcours budget → intervention → bilan (console propre,
+   55 requêtes toutes locales) ; à rejouer sur la refonte « rue seul foyer »
+   avant fusion.
 
-6. EFFECTIFS NON BRANCHÉS
-   La jauge « effectifs » existe (100 au départ) mais aucune action ne la
-   consomme encore. Le rapport le dit explicitement ; à confirmer comme
-   choix assumé pour cette version.
+6. CALIBRAGE DE LA RÉACTIVITÉ
+   Le score mesure la réactivité (part des annonces ayant reçu une
+   intervention), mais son dénominateur — épisodes d'annonce contre
+   interventions budgétaires — n'est pas calibré. Décision d'équipe, pas un
+   réglage unilatéral ; suivie en section 7 du rapport.
 
 7. TITRE DU RAPPORT
    « Maintien de l'ordre à Paris », sous-titre « Serious game de gestion de
@@ -63,6 +51,18 @@ NON BLOQUANT — à trancher avant la relecture finale
 RÉSOLU
 ---------------------------------------------------------------------
 
+- SYSTÈME DE SCORE (ex-point 2, bloquant) : implémenté en v1.4.0 (PR #49) —
+  deux composantes calme/réactivité pondérées 0,7/0,3, fin de partie par
+  horizon ou par débordement, écran de fin et Rejouer. La section 4 du
+  rapport décrit désormais le barème réel, plus la proposition « à valider ».
+- URI DE LA VIDÉO DE DÉMONSTRATION (ex-point 3, bloquant) : fournie comme
+  lien du dépôt GitHub, branche dev, fichier EnregistrementDemo.mp4 à la
+  racine, stocké en Git LFS (~225 Mo) ; l'URI media.githubusercontent.com
+  est renseignée dans le champ video et l'encadré de l'avant-propos, puis
+  le rapport a été régénéré.
+- EFFECTIFS (ex-point 6, non bloquant) : consommés à l'engagement de chaque
+  unité depuis v1.5.0, et toujours hors du calcul de tension ; le rapport
+  décrit ce fonctionnement.
 - Composition de l'équipe : Bertault Nolhan et Hugo Tabacco. Le pseudo
   GitHub de Hugo n'apparaît pas dans le document ; il n'est jamais cité.
 - Niveau : 4A Informatique, et non 3A. Bandeau et couverture corrigés.

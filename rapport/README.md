@@ -42,7 +42,8 @@ headless sur cette machine.
 
 Le script construit le DOCX une première fois, en déduit les pages réelles des
 titres, reconstruit le DOCX avec les bons numéros, reconvertit, puis vérifie.
-Il échoue si le sommaire décale la pagination ou si une section manque.
+Il échoue si le sommaire décale la pagination ou si une section manque. Le nombre
+de pages attendu vaut 7 par défaut (`--attendu` pour le surcharger).
 
 ## Charte
 

@@ -11,7 +11,7 @@ script échoue au lieu de livrer un sommaire faux.
 
 Options utiles :
 
-    --attendu 5      nombre de pages attendu (défaut : 5)
+    --attendu 7      nombre de pages attendu (défaut : 7)
     --sans-pdf       ne produit que le DOCX
 """
 
@@ -77,7 +77,7 @@ def main() -> int:
     parseur.add_argument("--contenu", type=Path, default=CONTENU)
     parseur.add_argument("--docx", type=Path, default=DOCX)
     parseur.add_argument("--pdf", type=Path, default=PDF)
-    parseur.add_argument("--attendu", type=int, default=5)
+    parseur.add_argument("--attendu", type=int, default=7)
     parseur.add_argument("--sans-pdf", action="store_true")
     args = parseur.parse_args()
 

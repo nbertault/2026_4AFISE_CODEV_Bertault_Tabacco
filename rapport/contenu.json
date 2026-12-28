@@ -6,11 +6,11 @@
   "auteurs_pied": "BERTAULT Nolhan & TABACCO Hugo",
   "titre_pied": "Rapport de projet",
   "mention_droite": "4A Informatique | S7",
-  "video": "https://… (à compléter)",
+  "video": "https://media.githubusercontent.com/media/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/dev/EnregistrementDemo.mp4",
   "avant_propos": [
     {
       "type": "encadre",
-      "texte": "Vidéo de démonstration : https://… (à compléter) — 90 à 120 secondes, commentaire audio des deux membres de l'équipe."
+      "texte": "Vidéo de démonstration : https://media.githubusercontent.com/media/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/dev/EnregistrementDemo.mp4 — 90 à 120 secondes, commentaire audio des deux membres de l'équipe."
     }
   ],
   "sections": [
@@ -27,15 +27,15 @@
         },
         {
           "type": "p",
-          "texte": "Trois jauges, bornées de 0 à 100, décrivent l'état du joueur. Les effectifs (100 au départ) sont la réserve à engager ; la confiance (50) représente le regard de la population et pilote les probabilités de changement d'état ; le renseignement (25) règle l'avance avec laquelle une zone annonce son prochain changement."
+          "texte": "Quatre ressources décrivent l'état du joueur. Les effectifs (100 au départ) sont consommés à l'engagement de chaque unité ; la confiance (50) représente le regard de la population et pilote les probabilités de changement d'état ; le renseignement (25) règle l'avance avec laquelle une zone annonce son prochain changement. Le budget (100 au départ) finance les interventions décrites en section 6 : il se dépense et ne se reconstitue pas."
         },
         {
           "type": "p",
-          "texte": "La partie n'a pas de condition de fin propre : l'horloge avance tant que le joueur ne la suspend pas. L'objectif — garder le plus de zones possible sous le cran « tension » — est mesuré par le score décrit en section 4."
+          "texte": "La partie se termine de deux façons : l'horizon d'un mois de jeu — 1 440 pas, environ deux heures réelles à vitesse normale — ou le débordement, lorsque huit zones sont simultanément au cran critique. L'écran de fin, seule fenêtre modale du jeu, affiche la note finale décrite en section 4 et un bouton Rejouer, qui relance une manche sur la graine suivante : chaque partie reste reproductible et la suivante diffère."
         },
         {
           "type": "p",
-          "texte": "Une partie est reproductible : la tension est recalculée depuis le calme à chaque rendu, à partir d'une graine fixe et du nombre de pas écoulés. Aucun état n'est accumulé, si bien que rejouer la même partie redonne exactement la même carte et qu'une pause fige la simulation."
+          "texte": "La simulation reste reproductible : la tension est recalculée depuis le calme à chaque rendu, à partir d'une graine fixe, du nombre de pas écoulés et du journal daté des effets des interventions. Rejouer la même suite d'actions redonne exactement la même partie, et une pause fige la simulation."
         }
       ]
     },
@@ -48,16 +48,20 @@
         },
         {
           "type": "p",
-          "texte": "Une zone dont la tension atteint le cran « tension » ouvre la vue de rue. Deux gestes y mènent : le double-clic sur la zone, ou le bouton « Descendre dans la rue » du panneau latéral. Le double-clic ne sert qu'à cela : le zoom de la carte est désactivé pour ne pas entrer en conflit avec l'ouverture."
+          "texte": "Une zone dont la tension atteint le cran « tension » ouvre la vue de rue, devenue l'unique foyer des interventions. Deux gestes y mènent : le double-clic sur la zone, ou le bouton « Descendre dans la rue » du panneau latéral. Le double-clic ne sert qu'à cela : le zoom de la carte est désactivé pour ne pas entrer en conflit avec l'ouverture."
         },
         {
           "type": "ul",
           "items": [
-            "Vue de rue : glisser horizontalement fait tourner la caméra ; Échap ou « Remonter » revient à la carte.",
-            "Horloge : Pause / Reprendre, et « +1 h » pour avancer de deux pas d'un coup.",
+            "Vue de rue : glisser horizontalement fait tourner la caméra ; Échap ou « Remonter » revient à la carte — et abandonne l'intervention en cours (section 6).",
+            "Horloge : Pause / Reprendre, et « +1 h » pour avancer de deux pas d'un coup ; pendant une intervention, elle affiche « Temps gelé » et ses boutons se désactivent.",
             "Paramètres : un tiroir latéral, fermé par Échap, par le bouton « Fermer » ou par un clic extérieur ; le focus revient au bouton d'ouverture.",
             "Réduction des animations : si le système la demande, la transition vers la rue et le clignotement des alertes cèdent la place à des signaux statiques."
           ]
+        },
+        {
+          "type": "p",
+          "texte": "L'intervention se conduit entièrement au clavier comme à la souris : les cinq paliers de part du budget et la palette d'unités sont des boutons natifs, et les cases du quadrillage sont des éléments focusables, décrits par une aide de lecture d'écran, qui restent dans l'ordre de tabulation même quand aucun placement n'est possible — le lecteur d'écran lit alors la raison du refus. Les refus (budget insuffisant, effectifs manquants, zone retombée) se relisent en clair dans le panneau."
         },
         {
           "type": "p",
@@ -71,7 +75,9 @@
             ["Sélectionner une zone", "Clic sur la carte ou dans la liste", "Tabulation puis Entrée"],
             ["Ouvrir la vue de rue", "Double-clic sur une zone en tension", "Bouton « Descendre dans la rue »"],
             ["Tourner la caméra", "Glisser horizontalement", "Non disponible"],
-            ["Revenir à la carte", "Bouton « Remonter »", "Échap"],
+            ["Engager une part du budget", "Boutons de palier de la rue", "Tabulation puis Entrée"],
+            ["Choisir puis poser une unité", "Palette, puis clic sur une case", "Palette, puis Entrée sur une case"],
+            ["Revenir à la carte", "Bouton « Remonter »", "Échap — abandonne l'intervention en cours"],
             ["Suspendre le temps", "Bouton « Pause / Reprendre »", "Tabulation puis Entrée"],
             ["Avancer d'une heure", "Bouton « +1 h »", "Tabulation puis Entrée"],
             ["Ouvrir les paramètres", "Bouton « Paramètres »", "Tabulation puis Entrée"]
@@ -84,7 +90,7 @@
       "blocs": [
         {
           "type": "p",
-          "texte": "Le domaine est décrit par cinq objets, tous séparés de l'interface et testés sans navigateur."
+          "texte": "Le domaine est décrit par des objets purs, tous séparés de l'interface et testés sans navigateur."
         },
         {
           "type": "table",
@@ -94,8 +100,13 @@
             ["Zone", "id (c_ar), nom, centroïde, surface, tension", "Unité spatiale ; l'identifiant de la source sert de clé partout."],
             ["Tension", "cran de 0 à 3", "État dérivé du temps, jamais stocké."],
             ["Statistiques", "effectifs, confiance, renseignement (0 à 100)", "Ressources et paramètres du joueur."],
+            ["Budget", "total, part engagée, restant", "Réserve qui finance les interventions ; débit immédiat, non remboursable."],
+            ["Dispositif", "unités par type, points de vie", "Unités réutilisables d'une intervention à l'autre, rétablies au repos."],
+            ["Intervention", "zone, part, statut, files, unités, issue", "Machine à états d'une action de terrain."],
+            ["Journal", "interventions terminées, effets datés", "Trace des actions ; rejoué par la tension et le score."],
             ["Horloge", "jour, minutes", "Temps de jeu, avance par pas de 30 min."],
-            ["Annonce", "premier changement, avance en pas", "Signalement anticipé d'une zone."]
+            ["Annonce", "premier changement, avance en pas", "Signalement anticipé d'une zone."],
+            ["Voisinage", "zones adjacentes partageant une arête", "Propage le calme d'une intervention aux zones limitrophes."]
           ]
         },
         {
@@ -104,11 +115,15 @@
         },
         {
           "type": "p",
-          "texte": "Les effectifs n'entrent volontairement dans aucune de ces équations : ce sont des moyens à engager, pas un facteur de tension. La signature des fonctions ne reçoit d'ailleurs qu'un nombre, jamais les statistiques complètes, ce qui rend la séparation vérifiable par le compilateur."
+          "texte": "Les effectifs n'entrent toujours dans aucune de ces équations : ce sont des moyens à engager, pas un facteur de tension. La signature des fonctions ne reçoit d'ailleurs qu'un nombre, jamais les statistiques complètes, ce qui rend la séparation vérifiable par le compilateur. Chaque unité déployée consomme en revanche des effectifs et exige un seuil de confiance ou de renseignement ; la tension, elle, ne les lit jamais."
         },
         {
           "type": "p",
-          "texte": "La vue de rue prolonge le modèle sans le simuler : chaque arrondissement produit un décor déterministe, semé par son identifiant, avec des noms de rues réels et des façades procédurales. La projection est orthographique et inclinée ; le rendu est du SVG trié en profondeur, sans WebGL ni requête."
+          "texte": "Une intervention est elle-même un objet pur : chaque transition rend un nouvel état gelé, sans React ni navigateur. À son terme, ses effets — confiance, tension de la zone et de ses voisines — sont consignés dans un journal daté. La tension et le score rejouent ce journal en même temps que la simulation, si bien que la carte, la note et les jauges décrivent toujours le même parcours."
+        },
+        {
+          "type": "p",
+          "texte": "La vue de rue prolonge le modèle sans le simuler : chaque arrondissement produit un décor déterministe, semé par son identifiant, avec des noms de rues réels et des façades procédurales. Le quadrillage d'intervention est défini en mètres dans le même repère et projeté par la même caméra. Le rendu est du SVG trié en profondeur, sans WebGL ni requête."
         },
         {
           "type": "note",
@@ -120,29 +135,35 @@
       "titre": "4. Système de score",
       "blocs": [
         {
-          "type": "note",
-          "texte": "Section à valider : aucun mécanisme de score n'est encore implémenté dans src/. Le barème ci-dessous est une proposition cohérente avec les mécaniques existantes, à confirmer avant intégration."
-        },
-        {
           "type": "p",
-          "texte": "Le score doit mesurer ce que le jeu demande réellement : tenir la ville sans la laisser basculer. Un score de stabilité est donc évalué à chaque pas, sur l'ensemble des zones."
+          "texte": "Le score mesure ce que le jeu demande : tenir la ville sans la laisser basculer, et répondre aux alertes. La note combine deux composantes normalisées sur 100 — le calme, pondéré 0,7, et la réactivité, pondérée 0,3. Tous ces poids vivent dans balance.ts, comme les autres valeurs de jeu."
         },
         {
           "type": "table",
-          "entetes": ["Situation", "Effet sur le score"],
+          "entetes": ["Situation d'une zone", "Points par pas"],
           "largeurs": [11.4, 6.0],
           "lignes": [
-            ["Zone calme ou en vigilance", "+10 points par pas"],
-            ["Zone en tension", "0 point"],
-            ["Zone critique", "−15 points par pas"],
-            ["Zone qui redescend d'un cran", "+5 points"],
-            ["Passage en critique non annoncé", "−10 points"],
-            ["Changement annoncé, zone restée stable", "+5 points"]
+            ["Calme", "+1"],
+            ["Vigilance", "0"],
+            ["Tension", "−1"],
+            ["Critique", "−2"]
           ]
         },
         {
           "type": "p",
-          "texte": "Le total s'affiche en continu dans la barre supérieure et se fige en fin de partie. Les effectifs n'y entrent pas tant que les actions de terrain ne sont pas livrées : ils constituent la réserve qu'elles consommeront, et le barème sera étendu à ce moment-là. Le score reste ainsi adossé à des mécaniques réelles, et non à des compteurs décoratifs."
+          "texte": "La composante calme est la moyenne de ces points depuis le début de la partie, ramenée sur 0-100 : cinquante correspond à toutes les zones maintenues en vigilance, cent à une ville restée calme du premier au dernier pas. La moyenne se divise par les pas écoulés et non par l'horizon, pour que la note bouge dès qu'une ville se dégrade ; à la fin du mois, les deux lectures coïncident."
+        },
+        {
+          "type": "p",
+          "texte": "La composante réactivité mesure la réponse aux annonces : la part des zones annoncées qui ont reçu une intervention. Tant que rien ne permet de la mesurer, la note est celle du calme — jamais un zéro, qui porterait au joueur une contre-performance qu'il n'a aucun moyen d'éviter."
+        },
+        {
+          "type": "p",
+          "texte": "Un débordement annule la note : mesurée sur la graine de départ, une ville perdue au bout d'un jour valait 50/100 — un palier flatteur pour huit zones critiques. Une ville hors de contrôle est un échec, quel que soit le calme moyen qui l'a précédée. La note s'affiche en continu près de l'horloge et se fige à la fin de partie, sur l'écran de fin."
+        },
+        {
+          "type": "p",
+          "texte": "Le score se recalcule depuis le premier pas à chaque lecture, jamais accumulé : un saut de « +1 h » ou un rechargement ne peut pas le faire diverger. Un unique repli de simulation rend à la fois la note, la tension courante, le pic de zones critiques et le pas de la défaite — trois lectures d'une même trajectoire ne peuvent donc pas se contredire."
         }
       ]
     },
@@ -156,11 +177,12 @@
         {
           "type": "ul",
           "items": [
-            "Milestones : chaque version porte un numéro et un sujet — v1.1.0 « Gestion de la tension et du temps », v1.2.0 « design », v1.3.0 « Paramètres joueur » — et contient une issue de périmètre qui définit ce que « livrer » signifie ; un titre sans préfixe de version est refusé, l'agent choisit le prochain mineur libre et l'annonce (PR #40 et #41).",
+            "Milestones : chaque version porte un numéro et un sujet — v1.1.0 « Gestion de la tension et du temps », v1.4.0 « Gestion du score », v1.5.0 « Interventions sur les manifestations » — et contient une issue de périmètre qui définit ce que « livrer » signifie ; un titre sans préfixe de version est refusé, l'agent choisit le prochain mineur libre et l'annonce (PR #40 et #41). Une sous-version se déclare dans sa description, GitHub ne gérant pas les milestones imbriqués : v1.5.1 « Budget des interventions » nomme ainsi son parent (PR #50).",
             "Branches : une préoccupation par branche, dérivée d'un dev à jour ; main ne bouge qu'à une release, par pull request, et partage son arbre avec dev (PR #39).",
             "Intégration : rebase sur dev, puis build et tests verts avant tout push ; une branche divergente ne se pousse pas.",
             "Revue : la description d'une pull request indique ce qui a été vérifié, et tout fichier touché hors périmètre y est justifié.",
-            "Tests : la simulation est faite de fonctions pures couvertes par Vitest ; les bornes des tests dérivent des réglages de balance.ts."
+            "Tests : la simulation est faite de fonctions pures couvertes par Vitest ; les bornes des tests dérivent des réglages de balance.ts, et le déterminisme du score est verrouillé par un test dédié.",
+            "Actifs : les sprites pixel art des unités et des manifestants sont produits par des agents dédiés, hors du code livré ; leur intégration dans la scène suivra la même revue de périmètre que le reste."
           ]
         },
         {
@@ -177,7 +199,66 @@
         },
         {
           "type": "p",
-          "texte": "Pris ensemble, ces éléments forment une boucle vérifiable : les règles du dépôt bornent ce que l'agent peut faire, les milestones bornent ce qu'il doit livrer, les tests et la revue bornent ce qui est accepté. L'IA accélère l'écriture ; la validation reste humaine et laisse sa trace dans le dépôt. La livraison du panneau de paramètres l'illustre : une PR de socle (#30), une par réglage (#31 à #38), toutes soumises au même portail, qui compte aujourd'hui 144 tests sur 12 fichiers."
+          "texte": "Pris ensemble, ces éléments forment une boucle vérifiable : les règles du dépôt bornent ce que l'agent peut faire, les milestones bornent ce qu'il doit livrer, les tests et la revue bornent ce qui est accepté. L'IA accélère l'écriture ; la validation reste humaine et laisse sa trace dans le dépôt. La livraison du panneau de paramètres l'avait illustré : une PR de socle (#30), une par réglage (#31 à #38). Le score (#49) puis les interventions (issues #28, #51 et #52) ont suivi le même portail, qui compte aujourd'hui 364 tests sur 27 fichiers."
+        }
+      ]
+    },
+    {
+      "titre": "6. Interventions sur les manifestations",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Une zone au cran « tension » ou « critique » peut faire l'objet d'une intervention. Le joueur descend dans la rue et y choisit la part du budget à engager parmi cinq paliers, de 0 à 50 % du budget restant, arrondi à l'unité inférieure. Le débit est immédiat et non remboursable : descendre dans la rue ne coûte rien, engager une part engage réellement."
+        },
+        {
+          "type": "p",
+          "texte": "Le dispositif compte trois types d'unités — tireur de flashball, lanceur de fumigènes, fusilier d'appui — en cinq exemplaires au départ : deux, deux, un. Chaque type coûte des euros sur la part engagée et des effectifs sur la jauge, et exige un seuil pour être déployé : confiance 25 pour le flashball, 50 pour le fumigène, renseignement 25 pour le fusil. Les unités ne se consomment pas : elles se réutilisent d'une intervention à l'autre, leurs points de vie se rétablissant au repos."
+        },
+        {
+          "type": "p",
+          "texte": "Le terrain est un quadrillage de quinze cases — trois files, cinq colonnes — posé sur la chaussée, orienté approche, placement, défense. Le joueur pose ses unités à partir de la troisième colonne, devant la zone à défendre ; la foule part de l'autre extrémité et progresse file par file. Un temps interne de 600 ms anime la confrontation, mais n'est jamais affiché tel quel : l'horloge de la carte est gelée tant que l'intervention est ouverte, et ne reprend que si elle tournait avant."
+        },
+        {
+          "type": "p",
+          "texte": "Quatre issues sont possibles, dont les effets se répercutent sur toute la partie :"
+        },
+        {
+          "type": "table",
+          "entetes": ["Issue", "Condition", "Effets sur la partie"],
+          "largeurs": [2.4, 6.4, 8.6],
+          "lignes": [
+            ["Contrôle", "Toutes les files sont contenues", "Confiance au prorata du taux de réussite ; la zone et ses voisines redescendent d'un cran."],
+            ["Percée", "La foule atteint la zone à défendre", "Perte de confiance ; la zone monte d'un cran."],
+            ["Abandon", "Sortie de la rue pendant le placement ou le déroulement", "Part engagée perdue ; perte de confiance ; tension inchangée."],
+            ["Bavures", "Raison réservée du modèle", "Perte de confiance maximale ; jamais produite à ce jour."]
+          ]
+        },
+        {
+          "type": "p",
+          "texte": "Le taux de réussite d'un contrôle vaut 100 % quand la foule est contenue vite — en huit pas internes — puis décroît linéairement jusqu'à un plancher de 25 % : une intervention lente reste partiellement réussie, jamais nulle. La résistance de la foule dépend du cran de tension de la zone : 100 en tension, 140 en critique. Unités, foule et barres de vie sont dessinées dans le diorama lui-même, comme des jetons posés sur la chaussée ; le rendu reste déterministe et testé sans navigateur."
+        }
+      ]
+    },
+    {
+      "titre": "7. Perspectives d'évolution",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Le socle livré dessine ses prolongements : le modèle les prévoit déjà dans ses signatures, son journal et ses réglages, sans qu'aucun ne demande de refonte."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Calibrer la réactivité : son dénominateur — épisodes d'annonce contre interventions budgétaires — sera arrêté par décision d'équipe, pour que la composante distingue de vraies conduites de jeu.",
+            "Ouvrir la raison « bavures » : le modèle la réserve déjà ; la produire posera les règles d'un événement grave, dont l'effet sur la confiance sera plus lourd que celui d'une percée.",
+            "Rééquilibrer la dérive de tension : à confiance moyenne, une zone monte dans 12 % des pas et descend dans 8 %, si bien qu'un mois sans intervention déborde. Le réglage se fera sur retours de partie, dans balance.ts, en donnant au joueur les moyens d'agir — pas en relevant le seuil de défaite.",
+            "Habiller le diorama : les sprites pixel art produits pour les unités et les manifestants prendront place dans la scène à l'ouverture de la phase d'intégration, en remplacement des jetons primitives.",
+            "Conserver une partie : la graine et l'état pourront survivre à un rechargement, prolongeant le cycle Rejouer par des manches reprises."
+          ]
+        },
+        {
+          "type": "p",
+          "texte": "Chacun de ces prolongements suivra le chemin d'une version existante : une issue de périmètre, un milestone versionné, un portail vert avant fusion."
         }
       ]
     }

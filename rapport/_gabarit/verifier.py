@@ -71,8 +71,13 @@ def verifier(pdf: Path, contenu: dict, attendu: int | None = None) -> int:
         else:
             problemes.append(f"section introuvable : {titre}")
 
-    if contenu["video"] in complet:
-        print(f"Vidéo    : présente ({contenu['video']})")
+    video = contenu.get("video", "")
+    compact = " ".join(complet.split())
+    nospace_text = "".join(complet.split())
+    nospace_video = "".join(video.split())
+    video_ok = video and (video in complet or video in compact or nospace_video in nospace_text)
+    if video_ok:
+        print(f"Vidéo    : présente ({video})")
     else:
         problemes.append("URI de la vidéo absente du PDF")
 

@@ -82,3 +82,62 @@ MISE À JOUR DU 14/12/2026 — version du document 2
 - Régénération faite sur la machine de Nolhan avec `py` (Python 3.13) après
   installation de python-docx et pypdf ; LibreOffice inchangé.
 - Le point 5 de la prochaine action est fait ; les points 1 à 3 restent ouverts.
+
+---------------------------------------------------------------------
+MISE À JOUR DU 27/12/2026 — version du document 3
+---------------------------------------------------------------------
+
+- Sections 1 à 3 réalignées sur le code livré depuis v1.4.0 et v1.5.0 :
+  quatre ressources (budget ajouté aux trois jauges), fin de partie
+  (horizon d'un mois ou débordement, écran de fin, Rejouer sur graine
+  suivante), vue de rue devenue l'unique foyer des interventions, tableau
+  du domaine étendu (budget, dispositif, intervention, journal,
+  voisinage), journal d'effets rejoué par la tension et le score.
+- Section 4 « Système de score » réécrite : le score est implémenté
+  (v1.4.0, PR #49). La mention « à valider » et le barème proposé sont
+  remplacés par le barème réel (+1 / 0 / −1 / −2 par zone et par pas),
+  les composantes calme (0,7) et réactivité (0,3), la règle d'annulation
+  du débordement et le repli unique de simulation.
+- Section 5 mise à jour : milestones v1.4.0 et v1.5.x cités, sous-version
+  déclarative v1.5.1 (PR #50), sprites produits hors code livré, portail
+  à 364 tests sur 27 fichiers.
+- Nouvelle section 6 « Interventions sur les manifestations » : paliers de
+  budget (0 à 50 %, débit immédiat), dispositif (flashball, fumigène,
+  fusil), quadrillage 3 × 5 au sol de la rue, temps interne de 600 ms,
+  issues et effets (contrôle, percée, abandon, bavures réservée).
+- Nouvelle section 7 « Perspectives d'évolution » : calibrage de la
+  réactivité, ouverture de la raison « bavures », rééquilibrage de la
+  dérive de tension, intégration des sprites, persistance d'une partie.
+  Les cinq sections imposées conservent leurs numéros d'origine (1 à 5).
+- points-ouverts.txt : point 2 (score) et point 6 (effectifs) passés en
+  résolu ; nouveau point 6 (calibrage de la réactivité) ; point 5 mis à
+  jour (contrôle navigateur du 26/12, refonte à rejouer) ; point 3
+  (URI vidéo) retiré de bloquant et résolu (URI GitHub du dépôt, branche
+  dev).
+- Régénération : `python -X utf8 rapport/_gabarit/generer.py --attendu 7`
+  (deux passes, sommaire recalé, vérification conforme).
+
+Contrôles exécutés ce jour :
+
+[OK] Génération DOCX et PDF sans erreur (LibreOffice headless, profil
+     utilisateur dédié).
+[OK] Pagination : 7 pages.
+[OK] Les sept sections sont présentes et localisées :
+       1. Règles du jeu sérieux ................ p. 3
+       2. Contrôles et mécanismes d'interaction . p. 3
+       3. Modélisation du domaine ............... p. 4
+       4. Système de score ...................... p. 5
+       5. Co-développement avec l'IA ............ p. 5
+       6. Interventions sur les manifestations .. p. 6
+       7. Perspectives d'évolution .............. p. 7
+[OK] Sommaire rempli, pagination identique après reconstruction (deux
+     passes).
+[OK] Mention ODbL présente (section 3) ; aucune mention interdite.
+[OK] URI de la vidéo : https://media.githubusercontent.com/media/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/dev/EnregistrementDemo.mp4
+      (fichier EnregistrementDemo.mp4, branche dev, stocké en Git LFS car
+      ~225 Mo) — couverture et encadré renseignés.
+
+Écart avec la consigne : 7 pages au total (couverture + sommaire + 5 pages
+de contenu) pour 2 à 3 pages demandées. L'écart, déjà assumé en version 1,
+s'accroît avec les sections ajoutées à la demande de l'équipe ; suivi dans
+points-ouverts.txt (point 1).

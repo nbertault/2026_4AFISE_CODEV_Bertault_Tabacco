@@ -6,11 +6,11 @@
   "auteurs_pied": "BERTAULT Nolhan & TABACCO Hugo",
   "titre_pied": "Rapport de projet",
   "mention_droite": "4A Informatique | S7",
-  "video": "https://media.githubusercontent.com/media/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/dev/EnregistrementDemo.mp4",
+  "video": "https://youtu.be/m9OHKu_xK7I",
   "avant_propos": [
     {
       "type": "encadre",
-      "texte": "Vidéo de démonstration : https://media.githubusercontent.com/media/nbertault/2026_4AFISE_CODEV_Bertault_Tabacco/dev/EnregistrementDemo.mp4 — 90 à 120 secondes, commentaire audio des deux membres de l'équipe."
+      "texte": "Vidéo de démonstration : https://youtu.be/m9OHKu_xK7I — 90 à 120 secondes, commentaire audio des deux membres de l'équipe."
     }
   ],
   "sections": [

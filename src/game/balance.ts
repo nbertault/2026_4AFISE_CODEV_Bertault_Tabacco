@@ -77,6 +77,141 @@ export const SCORE_POINTS_PER_LEVEL = [1, 0, -1, -2] as const
 export const SCORE_CALM_WEIGHT = 0.7
 export const SCORE_REACTIVITY_WEIGHT = 0.3
 
+/* ---------- Budget des interventions ---------- */
+
+/** Budget de départ de la partie, en unités entières. */
+export const INITIAL_BUDGET = 100
+
+/**
+ * Paliers proposés au joueur, en pourcentage du budget restant.
+ *
+ * Cinq paliers de 0 à 50 % : une intervention n'engage jamais plus de la moitié
+ * de ce qu'il reste. L'ordre est strictement croissant ; le montant de la part
+ * est arrondi à l'unité inférieure au moment du choix.
+ */
+export const BUDGET_SHARE_PERCENTS = [0, 12.5, 25, 37.5, 50] as const
+
+/* ---------- Unités d'intervention ---------- */
+
+/**
+ * Catalogue chiffré des unités fixées sur le terrain.
+ *
+ * Trois profils repris du design Harber (`agent/HARBER/docs/personnages.md`) :
+ * le tireur flashball, le lanceur de fumigènes et le fusilier d'appui. Chaque
+ * unité coûte des euros sur la part engagée dans l'intervention et des
+ * effectifs sur la statistique, et exige un seuil sur une statistique pour
+ * être déployée. Les unités ne s'améliorent pas : elles sont réutilisables
+ * d'une intervention à l'autre, avec des PV qui se rétablissent au repos.
+ *
+ * `requiredStat` nomme la statistique qui conditionne le déploiement ;
+ * `rosterSize` est le nombre d'unités de ce type dans le dispositif initial.
+ */
+export const UNIT_BALANCE = {
+  flashball: {
+    budgetCost: 3,
+    effectifCost: 4,
+    requiredStat: 'confiance',
+    requiredMin: 25,
+    maxHp: 100,
+    rosterSize: 2,
+  },
+  fumigene: {
+    budgetCost: 4,
+    effectifCost: 5,
+    requiredStat: 'confiance',
+    requiredMin: 50,
+    maxHp: 140,
+    rosterSize: 2,
+  },
+  fusil: {
+    budgetCost: 6,
+    effectifCost: 6,
+    requiredStat: 'renseignement',
+    requiredMin: 25,
+    maxHp: 110,
+    rosterSize: 1,
+  },
+} as const
+
+/** PV récupérés par unité et par pas de simulation, hors intervention. */
+export const UNIT_RECOVERY_PER_TICK = 10
+
+/* ---------- Intervention sur une manifestation ---------- */
+
+/** Nombre de files (lignes) et de colonnes du quadrillage d'intervention. */
+export const INTERVENTION_ROWS = 3
+export const INTERVENTION_COLUMNS = 5
+
+/** Colonne de la zone à défendre : la foule ne doit jamais l'atteindre. */
+export const DEFENSE_COLUMN = INTERVENTION_COLUMNS - 1
+
+/** Première colonne où poser une unité : les précédentes sont l'approche. */
+export const PLACEMENT_MIN_COLUMN = 2
+
+/** Colonne de départ de la foule, à gauche du quadrillage. */
+export const CROWD_START_COLUMN = 0
+
+/** Pas internes entre deux avancées de la foule quand rien ne la bloque. */
+export const CROWD_ADVANCE_EVERY = 2
+
+/**
+ * Résistance de la foule au contrôle, selon le cran de tension de la zone.
+ * Un cran critique oppose une foule plus dure à contenir.
+ */
+export const CROWD_RESOLVE_AT_TENSION = 100
+export const CROWD_RESOLVE_AT_CRITICAL = 140
+
+/** Dégâts infligés par la foule à l'unité de tête, par pas interne. */
+export const CROWD_DAMAGE_PER_TICK = 4
+
+/** Contrôle infligé à la foule par une unité, par pas interne. */
+export const UNIT_CONTROL_PER_TICK = {
+  flashball: 10,
+  fumigene: 6,
+  fusil: 14,
+} as const
+
+/**
+ * Durée du contrôle, en pas internes.
+ *
+ * En dessous de `CONTROL_FAST_TICKS`, le taux de réussite vaut 100 %. Au-delà,
+ * il décroît linéairement jusqu'au plancher `CONTROL_SUCCESS_FLOOR`, atteint à
+ * `CONTROL_SLOW_TICKS` et jamais franchi : une intervention lente reste
+ * partiellement réussie, jamais nulle.
+ */
+export const CONTROL_FAST_TICKS = 8
+export const CONTROL_SLOW_TICKS = 36
+export const CONTROL_SUCCESS_FLOOR = 0.25
+
+/** Durée réelle entre deux pas internes d'une intervention, en millisecondes. */
+export const INTERVENTION_TICK_MS = 600
+
+/* ---------- Effets d'une intervention ---------- */
+
+/**
+ * Effets d'une intervention terminée sur la confiance.
+ *
+ * Un contrôle réussi accorde le gain maximal multiplié par le taux de
+ * réussite, arrondi : une intervention rapide rapporte davantage qu'un
+ * contrôle lent. Une percée coûte plus cher qu'un abandon, et des bavures
+ * (raison réservée, jamais produite pour l'instant) plus encore.
+ */
+export const INTERVENTION_TRUST_GAIN = 12
+export const INTERVENTION_TRUST_LOSS_POSITION = 10
+export const INTERVENTION_TRUST_LOSS_ABANDON = 4
+export const INTERVENTION_TRUST_LOSS_BAVURES = 25
+
+/**
+ * Effets d'une intervention terminée sur la tension, en crans.
+ *
+ * Un contrôle réussi calme la zone visée et chacune de ses voisines d'un cran.
+ * Une percée chauffe la zone d'un cran ; un abandon ne change pas la tension.
+ * Les bornes 0-3 restent appliquées par le module de tension.
+ */
+export const INTERVENTION_CALM_ZONE = 1
+export const INTERVENTION_CALM_NEIGHBORS = 1
+export const INTERVENTION_SURGE_ZONE = 1
+
 /* ---------- Temps ---------- */
 
 /** Minutes de jeu ajoutées à chaque pas. */

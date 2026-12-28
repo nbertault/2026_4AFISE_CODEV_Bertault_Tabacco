@@ -5,6 +5,7 @@ color: "#3b82f6"
 permissions:
   - { action: "shell", resource: "*", effect: "deny" }
   - { action: "shell", resource: "npm run *", effect: "allow" }
+  - { action: "shell", resource: "npm.cmd run *", effect: "allow" }
   - { action: "shell", resource: "npx vitest *", effect: "allow" }
   - { action: "shell", resource: "git status*", effect: "allow" }
   - { action: "shell", resource: "git diff*", effect: "allow" }

@@ -26,9 +26,11 @@ du projet.
   que « livrer » signifie. Un milestone ne se ferme que quand toutes ses issues
   sont closes.
 - Les noms des milestones suivent `<version> - <sujet>` (`v1.2.0 - design`) :
-  le format est fixé par `AGENTS.md`, la version est le prochain mineur libre que
-  tu proposes et annonces. Le découpage — ce que contient une version — reste une
-  décision d'équipe : tu proposes, tu ne tranches pas.
+  le format est fixé par `AGENTS.md`. Un milestone principal prend le prochain
+  mineur libre ; une sous-version (`v1.5.1`) découpe une sous-partie d'un
+  milestone principal et le nomme dans sa description (lien déclaratif). Tu
+  proposes et annonces le numéro. Le découpage — ce que contient une version —
+  reste une décision d'équipe : tu proposes, tu ne tranches pas.
 - `main` = gestion de projet ; `dev` = code du jeu. Les deux partagent le même
   arbre et ne divergent qu'entre deux releases.
 - Une branche = une préoccupation, dérivée d'un `dev` à jour.

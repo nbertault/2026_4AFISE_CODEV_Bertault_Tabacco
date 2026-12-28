@@ -7,9 +7,18 @@ import {
 
 interface ZonePanelProps {
   zone: Zone | null
+  /** Ouvre la vue de rue : seul point d'entrée des interventions. */
   onOpenStreet: (id: number) => void
 }
 
+/**
+ * Panneau de la zone sélectionnée.
+ *
+ * Une zone chaude n'expose qu'une action — « Descendre dans la rue » : la vue
+ * de rue est le seul foyer des interventions, du choix de la part du budget au
+ * bilan. Le double-clic sur la carte ouvre la même vue ; le geste souris n'est
+ * jamais le seul chemin.
+ */
 export function ZonePanel({ zone, onOpenStreet }: ZonePanelProps) {
   if (!zone) {
     return (

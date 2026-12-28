@@ -16,6 +16,9 @@ export { MINUTES_PER_TICK, TICK_INTERVAL_MS }
 /** Une journée de jeu, en minutes. */
 export const MINUTES_PER_DAY = 24 * 60
 
+/** Pas de simulation par journée de jeu. */
+export const TICKS_PER_DAY = MINUTES_PER_DAY / MINUTES_PER_TICK
+
 export interface GameClock {
   /** Numéro du jour, à partir de 1. */
   day: number
@@ -52,6 +55,19 @@ export function advanceClock(clock: GameClock, minutes: number): GameClock {
     return clock
   }
   return clockFromTotal(totalMinutes(clock) + step)
+}
+
+/**
+ * Horloge décalée d'un nombre de pas de simulation.
+ *
+ * Sert à dater un instant de la partie à partir de son numéro de pas, sans
+ * passer par l'horloge affichée : la note, la jauge et l'écran de fin datent
+ * ainsi le même instant, même si la partie est terminée et que l'horloge du
+ * joueur a été mise en pause un pas plus loin.
+ */
+export function advanceTicks(clock: GameClock, ticks: number): GameClock {
+  const steps = Math.max(0, Math.floor(ticks))
+  return clockFromTotal(totalMinutes(clock) + steps * MINUTES_PER_TICK)
 }
 
 /**

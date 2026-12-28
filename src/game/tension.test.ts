@@ -12,15 +12,18 @@ import {
   LEAD_MAX,
   NO_WARNINGS,
   TENSION_MAX,
+  countAnnouncements,
   createInitialTension,
   deescalateChance,
   escalateChance,
   leadTicks,
   nextChanges,
+  replayTension,
   tensionAt,
   tickTension,
   warnedZones,
   type TensionMap,
+  type TensionShift,
 } from './tension'
 
 const ZONES = Array.from({ length: 20 }, (_, index) => index + 1)
@@ -254,5 +257,94 @@ describe('anticipation par le renseignement', () => {
     const snapshot = { ...tension }
     nextChanges(tension, NEUTRAL_CONFIANCE, ZONES, 0)
     expect(tension).toEqual(snapshot)
+  })
+})
+
+describe('effets datés (interventions)', () => {
+  const SEED = 42
+
+  it('ne change rien avant le pas de l’effet', () => {
+    const shifts: readonly TensionShift[] = [{ tick: 5, confiance: 100, deltas: {} }]
+    // Avant le pas 5, la simulation est identique à la trajectoire de base.
+    expect(tensionAt(4, ZONES, NEUTRAL_CONFIANCE, SEED, shifts)).toEqual(
+      tensionAt(4, ZONES, NEUTRAL_CONFIANCE, SEED),
+    )
+  })
+
+  it('applique les deltas de tension au pas de l’effet, bornés', () => {
+    const shifts: readonly TensionShift[] = [{ tick: 5, confiance: 50, deltas: { 1: 3 } }]
+    // Le delta +3 force la zone 1 au maximum dès le pas 5.
+    expect(tensionAt(5, [1], NEUTRAL_CONFIANCE, SEED, shifts)[1]).toBe(TENSION_MAX)
+    // Avant, la zone suit la trajectoire de base.
+    expect(tensionAt(4, [1], NEUTRAL_CONFIANCE, SEED, shifts)[1]).toBe(
+      tensionAt(4, [1], NEUTRAL_CONFIANCE, SEED)[1],
+    )
+  })
+
+  it('calme une zone sans descendre sous zéro', () => {
+    // Delta -5 sur une zone au calme : le plancher borne le résultat à 0.
+    const shifts: readonly TensionShift[] = [{ tick: 0, confiance: 50, deltas: { 1: -5 } }]
+    expect(tensionAt(0, [1], NEUTRAL_CONFIANCE, SEED, shifts)[1]).toBe(0)
+  })
+
+  it('replayTension informe chaque pas écoulé, effets compris', () => {
+    const shifts: readonly TensionShift[] = [{ tick: 2, confiance: 50, deltas: { 1: 3 } }]
+    const seen: Array<{ elapsed: number; zone1: number }> = []
+    replayTension(4, [1], NEUTRAL_CONFIANCE, SEED, shifts, (tension, elapsed) => {
+      seen.push({ elapsed, zone1: tension[1] ?? 0 })
+    })
+
+    expect(seen.map((entry) => entry.elapsed)).toEqual([1, 2, 3, 4])
+    // Au pas même où l'effet s'applique (avant tout nouveau tirage), la zone
+    // est portée à son maximum.
+    expect(seen[1].zone1).toBe(TENSION_MAX)
+  })
+
+  it('prend la confiance publiée à partir de son pas', () => {
+    // Une confiance publiée haute freine la montée : la somme des crans baisse.
+    const calm: readonly TensionShift[] = [{ tick: 0, confiance: STAT_MAX, deltas: {} }]
+    const before = sum(tensionAt(60, ZONES, STAT_MIN, SEED))
+    const after = sum(tensionAt(60, ZONES, STAT_MIN, SEED, calm))
+    expect(after).toBeLessThan(before)
+  })
+})
+
+describe('comptage des annonces', () => {
+  const SEED = 7
+
+  it('ne compte rien à renseignement nul', () => {
+    expect(countAnnouncements(ZONES, 80, NEUTRAL_CONFIANCE, SEED, [], 0)).toBe(0)
+  })
+
+  it('ne compte rien avant le premier pas', () => {
+    expect(countAnnouncements(ZONES, 0, NEUTRAL_CONFIANCE, SEED, [], 50)).toBe(0)
+  })
+
+  it('compte bien des annonces sur une partie qui évolue', () => {
+    const count = countAnnouncements(ZONES, 80, NEUTRAL_CONFIANCE, SEED, [], 50)
+    expect(count).toBeGreaterThan(0)
+  })
+
+  it('est reproductible', () => {
+    const first = countAnnouncements(ZONES, 60, NEUTRAL_CONFIANCE, SEED, [], 50)
+    const second = countAnnouncements(ZONES, 60, NEUTRAL_CONFIANCE, SEED, [], 50)
+    expect(first).toBe(second)
+  })
+
+  it('ne décroît jamais quand le temps avance', () => {
+    let previous = 0
+    for (let ticks = 0; ticks <= 80; ticks += 10) {
+      const count = countAnnouncements(ZONES, ticks, NEUTRAL_CONFIANCE, SEED, [], 50)
+      expect(count).toBeGreaterThanOrEqual(previous)
+      previous = count
+    }
+  })
+
+  it('dépend du renseignement : un lookahead large regroupe les annonces', () => {
+    // Un grand renseignement annonce plus loin : chaque alerte dure plus
+    // longtemps, donc compte pour moins d'épisodes distincts sur la période.
+    const short = countAnnouncements(ZONES, 40, NEUTRAL_CONFIANCE, SEED, [], 10)
+    const long = countAnnouncements(ZONES, 40, NEUTRAL_CONFIANCE, SEED, [], 90)
+    expect(long).toBeLessThanOrEqual(short)
   })
 })

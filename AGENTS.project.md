@@ -31,7 +31,7 @@ Milestones/{README.md,decisions-transverses.md,v1.*.md}
 src/{main.tsx,App.tsx}
 src/components/{ParisMap,ZonePanel,ZoneList,Legend,StatsBar,GameClock,SettingsPanel}.tsx
 src/game/{balance,clock,stats,state,preferences,random,tension}.ts, src/game/{useGameClock,useGameTension,useSettings}.ts
-src/scene/{prng,projection,street,render}.ts, src/scene/{StreetScene,StreetView}.tsx
+src/scene/{prng,projection,grid,street,render}.ts, src/scene/{StreetScene,StreetView}.tsx
 src/data/{arrondissements.geojson,zones.ts,streetNames.ts}
 src/styles/
 rapport/{README.md,contenu.json,rapport-projet.pdf,rapport-projet.docx}
@@ -62,6 +62,13 @@ en double-clic : on passe d'un aplat vu du dessus à un diorama 3/4.
   reste accessible par molette, boutons et clavier.
 - La vue de rue est doublée d'un bouton dans le panneau de zone : le geste souris
   ne doit pas être le seul chemin.
+- Une zone chaude s'y intervient : la vue de rue est le **seul foyer** des
+  manifestations — choix de la part du budget, quadrillage posé sur la chaussée
+  (`src/scene/grid.ts`), déroulement à temps interne, bilan. Le panneau de zone
+  n'expose qu'une seule action (« Descendre dans la rue ») ; il n'existe pas de
+  vue d'intervention séparée.
+- « Remonter » (ou Échap) pendant une intervention non terminée vaut abandon :
+  la part engagée est perdue, la tension ne bouge pas.
 
 ## Données
 

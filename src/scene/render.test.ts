@@ -58,18 +58,40 @@ describe('jetons d’intervention dans le diorama', () => {
     expect(renderScene(sceneFor(), CAMERA).actors).toEqual([])
   })
 
-  it('pose une tête de foule par file, à la colonne de départ', () => {
+  it('pose trois manifestants par file, la tête à la colonne de départ', () => {
     const scene = sceneFor()
     const actors = renderScene(scene, CAMERA, placement()).actors
     const crowd = actors.filter((actor) => actor.kind === 'crowd')
 
-    expect(crowd).toHaveLength(3)
-    for (let row = 0; row < crowd.length; row += 1) {
-      expect(crowd[row]?.center).toEqual(centerOf(scene, row, CROWD_START_COLUMN))
+    expect(crowd).toHaveLength(9)
+    for (let row = 0; row < 3; row += 1) {
+      const file = crowd.filter((actor) => actor.key.startsWith(`crowd-${row}-`))
+      expect(file.map((actor) => actor.spriteId)).toEqual(['isole', 'casseur', 'echauffeur'])
+      expect(file[0]?.center).toEqual(centerOf(scene, row, CROWD_START_COLUMN))
+      // Les rangs arrière suivent la file, en retrait de la tête.
+      expect(file[2]?.center.x ?? Infinity).toBeLessThan(file[1]?.center.x ?? -Infinity)
+      expect(file[1]?.center.x ?? Infinity).toBeLessThan(file[0]?.center.x ?? -Infinity)
     }
   })
 
-  it('ajoute un jeton par unité posée, centré sur sa case', () => {
+  it('affiche tout le dispositif policier avant placement : 2 flashball, 2 fumigène, 1 fusil', () => {
+    const scene = sceneFor()
+    const actors = renderScene(scene, CAMERA, placement()).actors
+    const units = actors.filter((actor) => actor.kind === 'unit')
+
+    expect(units).toHaveLength(5)
+    expect(units.every((actor) => actor.reserve)).toBe(true)
+    expect(units.map((actor) => actor.spriteId).sort()).toEqual([
+      'flashball',
+      'flashball',
+      'fumigene',
+      'fumigene',
+      'fusil',
+    ])
+    expect(actors.filter((actor) => actor.kind === 'crowd')).toHaveLength(9)
+  })
+
+  it('pose une unité sur sa case et garde le reste du dispositif en réserve', () => {
     const scene = sceneFor()
     const opened = placeUnit(createInitialState(), placement(), 'flashball', 1, 2)
     if (!opened.ok) {
@@ -78,13 +100,38 @@ describe('jetons d’intervention dans le diorama', () => {
 
     const actors = renderScene(scene, CAMERA, opened.intervention).actors
     const units = actors.filter((actor) => actor.kind === 'unit')
+    const placed = units.filter((actor) => !actor.reserve)
+    const reserve = units.filter((actor) => actor.reserve)
 
-    expect(units).toHaveLength(1)
-    expect(units[0]?.center).toEqual(centerOf(scene, 1, 2))
-    expect(units[0]?.fill).toBeTruthy()
+    expect(units).toHaveLength(5)
+    expect(placed).toHaveLength(1)
+    expect(reserve).toHaveLength(4)
+    expect(placed[0]?.center).toEqual(centerOf(scene, 1, 2))
+    expect(placed[0]?.fill).toBeTruthy()
   })
 
-  it('rend le rapport de vie de chaque unité', () => {
+  it('laisse les réserves à leur place quand une unité est posée', () => {
+    const scene = sceneFor()
+    const before = new Map(
+      renderScene(scene, CAMERA, placement())
+        .actors.filter((actor) => actor.reserve)
+        .map((actor) => [actor.key, actor.center] as const),
+    )
+    const opened = placeUnit(createInitialState(), placement(), 'fumigene', 0, 2)
+    if (!opened.ok) {
+      throw new Error('placement refusé')
+    }
+
+    const reserve = renderScene(scene, CAMERA, opened.intervention).actors.filter(
+      (actor) => actor.reserve,
+    )
+    expect(reserve).toHaveLength(4)
+    for (const actor of reserve) {
+      expect(actor.center).toEqual(before.get(actor.key))
+    }
+  })
+
+  it('rend le rapport de vie de chaque unité posée seulement', () => {
     const scene = sceneFor()
     const opened = placeUnit(createInitialState(), placement(), 'fumigene', 0, 3)
     if (!opened.ok) {
@@ -95,7 +142,10 @@ describe('jetons d’intervention dans le diorama', () => {
     const units = renderScene(scene, CAMERA, opened.intervention).actors.filter(
       (actor) => actor.kind === 'unit',
     )
-    expect(units[0]?.hpRatio).toBeCloseTo(1, 6)
+    const placed = units.find((actor) => !actor.reserve)
+    expect(placed?.hpRatio).toBeCloseTo(1, 6)
+    const reserves = units.filter((actor) => actor.reserve)
+    expect(reserves.every((actor) => actor.hpRatio === undefined)).toBe(true)
 
     const hurt: InterventionState = {
       ...opened.intervention,
@@ -103,10 +153,10 @@ describe('jetons d’intervention dans le diorama', () => {
         Object.freeze({ ...unit, hp: Math.round(maxHp / 2) }),
       ),
     }
-    const damaged = renderScene(scene, CAMERA, hurt).actors.filter(
-      (actor) => actor.kind === 'unit',
-    )
-    expect(damaged[0]?.hpRatio).toBeCloseTo(0.5, 6)
+    const damaged = renderScene(scene, CAMERA, hurt)
+      .actors.filter((actor) => actor.kind === 'unit')
+      .find((actor) => !actor.reserve)
+    expect(damaged?.hpRatio).toBeCloseTo(0.5, 6)
   })
 
   it('signale une unité hors d’état en gris', () => {
@@ -120,9 +170,9 @@ describe('jetons d’intervention dans le diorama', () => {
       units: opened.intervention.units.map((unit) => Object.freeze({ ...unit, hp: 0 })),
     }
 
-    const units = renderScene(scene, CAMERA, dead).actors.filter(
-      (actor) => actor.kind === 'unit',
-    )
+    const units = renderScene(scene, CAMERA, dead)
+      .actors.filter((actor) => actor.kind === 'unit')
+      .filter((actor) => !actor.reserve)
     expect(units[0]?.fill).toBe('#46525e')
     expect(units[0]?.hpRatio).toBe(0)
   })
@@ -133,10 +183,12 @@ describe('jetons d’intervention dans le diorama', () => {
     // Sans unité, la foule avance d'une case tous les deux pas.
     running = tickIntervention(tickIntervention(running))
 
-    const actors = renderScene(scene, CAMERA, running).actors
-    const crowd = actors.filter((actor) => actor.kind === 'crowd')
-    for (let row = 0; row < crowd.length; row += 1) {
-      expect(crowd[row]?.center).toEqual(centerOf(scene, row, CROWD_START_COLUMN + 1))
+    const heads = renderScene(scene, CAMERA, running).actors.filter(
+      (actor) => actor.kind === 'crowd' && actor.spriteId === 'isole',
+    )
+    expect(heads).toHaveLength(3)
+    for (let row = 0; row < heads.length; row += 1) {
+      expect(heads[row]?.center).toEqual(centerOf(scene, row, CROWD_START_COLUMN + 1))
     }
 
     // Une percée mène à la colonne de défense, jamais au-delà.
@@ -145,9 +197,8 @@ describe('jetons d’intervention dans le diorama', () => {
       breached = tickIntervention(breached)
     }
     expect(breached.status).toBe('termine')
-    const late = renderScene(scene, CAMERA, breached).actors.filter(
-      (actor) => actor.kind === 'crowd',
-    )
+    const late = renderScene(scene, CAMERA, breached)
+      .actors.filter((actor) => actor.kind === 'crowd' && actor.spriteId === 'isole')
     for (const actor of late) {
       const row = late.indexOf(actor)
       expect(actor.center).toEqual(centerOf(scene, row, DEFENSE_COLUMN))
@@ -166,8 +217,70 @@ describe('jetons d’intervention dans le diorama', () => {
     const crowd = renderScene(scene, CAMERA, calm).actors.filter(
       (actor) => actor.kind === 'crowd',
     )
-    expect(crowd[0]?.fill).toBe('#3f5866')
-    expect(crowd[1]?.fill).not.toBe('#3f5866')
+    const firstLane = crowd.filter((actor) => actor.key.startsWith('crowd-0-'))
+    const secondLane = crowd.filter((actor) => actor.key.startsWith('crowd-1-'))
+    expect(firstLane).toHaveLength(3)
+    expect(firstLane.every((actor) => actor.fill === '#3f5866')).toBe(true)
+    expect(secondLane.every((actor) => actor.fill !== '#3f5866')).toBe(true)
+  })
+
+  it('attribue les sprites 2D au dispositif complet et aux neuf manifestants', () => {
+    const scene = sceneFor()
+    const opened = placeUnit(createInitialState(), placement(), 'flashball', 1, 2)
+    if (!opened.ok) {
+      throw new Error('placement refusé')
+    }
+
+    const actors = renderScene(scene, CAMERA, opened.intervention).actors
+    const placed = actors.find((actor) => actor.kind === 'unit' && !actor.reserve)
+    expect(placed?.spriteId).toBe('flashball')
+    expect(placed?.flip).toBe(false)
+    expect(placed?.down).toBe(false)
+    expect(placed?.spriteSize).toBeGreaterThan(0)
+
+    const units = actors.filter((actor) => actor.kind === 'unit')
+    expect(units.map((actor) => actor.spriteId).sort()).toEqual([
+      'flashball',
+      'flashball',
+      'fumigene',
+      'fumigene',
+      'fusil',
+    ])
+
+    const crowd = actors.filter((actor) => actor.kind === 'crowd')
+    expect(crowd).toHaveLength(9)
+    expect(crowd.map((actor) => actor.spriteId)).toEqual([
+      'isole',
+      'casseur',
+      'echauffeur',
+      'isole',
+      'casseur',
+      'echauffeur',
+      'isole',
+      'casseur',
+      'echauffeur',
+    ])
+    expect(crowd.every((actor) => actor.flip)).toBe(true)
+  })
+
+  it('marque une unité hors d’état sans changer son sprite', () => {
+    const scene = sceneFor()
+    const opened = placeUnit(createInitialState(), placement(), 'fumigene', 0, 3)
+    if (!opened.ok) {
+      throw new Error('placement refusé')
+    }
+    const dead: InterventionState = {
+      ...opened.intervention,
+      units: opened.intervention.units.map((unit) =>
+        Object.freeze({ ...unit, hp: 0 }),
+      ),
+    }
+
+    const units = renderScene(scene, CAMERA, dead)
+      .actors.filter((actor) => actor.kind === 'unit')
+      .filter((actor) => !actor.reserve)
+    expect(units[0]?.spriteId).toBe('fumigene')
+    expect(units[0]?.down).toBe(true)
   })
 
   it('produit les mêmes jetons à chaque rendu', () => {

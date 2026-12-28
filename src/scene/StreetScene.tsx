@@ -5,6 +5,7 @@ import { projectGrid, type InterventionGrid } from './grid'
 import type { Camera } from './projection'
 import { renderScene } from './render'
 import type { StreetScene as Scene } from './street'
+import { UniteSprite } from './UniteSprite'
 
 /**
  * Couche d'intervention posée sur le diorama : le quadrillage projeté au sol,
@@ -57,6 +58,11 @@ export function StreetScene({
     const camera: Camera = { yaw, elevation }
     return projectGrid(overlay.grid, camera)
   }, [overlay, yaw, elevation])
+
+  const actors = useMemo(
+    () => [...render.actors].sort((a, b) => a.center.y - b.center.y),
+    [render.actors],
+  )
 
   const [viewX, viewY, viewWidth, viewHeight] = render.viewBox.split(' ').map(Number)
 
@@ -181,22 +187,41 @@ export function StreetScene({
         </g>
       ) : null}
 
-      {/* Jetons d'intervention, au-dessus du quadrillage : une unité par case
-          occupée, une tête de foule par file. Barre de vie posée au centre
-          projeté de l'unité. */}
-      {render.actors.map((actor) => (
-        <g key={actor.key} data-kind={actor.kind}>
-          <path d={actor.path} fill={actor.fill} stroke="#0b131a" strokeWidth={0.1} />
+      {/* Personnages de l'intervention, au-dessus du quadrillage : le
+          dispositif policier complet (posé sur sa case ou en réserve dans la
+          zone à défendre) et trois manifestants par file. Le losange sombre au
+          sol ancre les pieds, la barre de vie flotte au-dessus de la tête. */}
+      {actors.map((actor) => (
+        <g
+          key={actor.key}
+          data-kind={actor.kind}
+          data-sprite={actor.spriteId}
+          data-down={actor.down ? 'true' : 'false'}
+          data-reserve={
+            actor.kind === 'unit' ? (actor.reserve ? 'true' : 'false') : undefined
+          }
+        >
+          <path d={actor.path} fill="#05090d" opacity={0.42} />
+          <UniteSprite
+            id={actor.spriteId}
+            x={actor.center.x}
+            y={actor.center.y}
+            size={actor.spriteSize}
+            flip={actor.flip}
+            down={actor.down}
+          />
           {actor.kind === 'unit' && actor.hpRatio !== undefined ? (
             <g
               className="street-scene__hp"
-              transform={`translate(${round2(actor.center.x)} ${round2(actor.center.y)})`}
+              transform={`translate(${round2(actor.center.x)} ${round2(
+                actor.center.y - actor.spriteSize - 0.9,
+              )})`}
             >
-              <rect className="street-scene__hp-bg" x={-1.7} y={-3.7} width={3.4} height={0.55} />
+              <rect className="street-scene__hp-bg" x={-1.7} y={0} width={3.4} height={0.55} />
               <rect
                 className="street-scene__hp-fill"
                 x={-1.7}
-                y={-3.7}
+                y={0}
                 width={3.4 * actor.hpRatio}
                 height={0.55}
               />

@@ -1,5 +1,6 @@
+import { DEFENSE_COLUMN } from '../game/balance'
 import type { InterventionState } from '../game/intervention'
-import { unitDefinition, type UnitId } from '../game/units'
+import { UNIT_DEFINITIONS, unitDefinition, type UnitId } from '../game/units'
 import { buildInterventionGrid } from './grid'
 import {
   facadeMatrix,
@@ -12,6 +13,8 @@ import {
   type Vec2,
   type Vec3,
 } from './projection'
+import { MANIFESTANT_RANKS } from './manifestants'
+import type { SpriteId } from './sprites'
 import type { Building, BuildingRow, StreetScene } from './street'
 
 /**
@@ -37,7 +40,8 @@ export interface BuildingRender {
 }
 
 /**
- * Jeton posé sur le sol : une unité engagée ou une tête de foule.
+ * Personnage du diorama : une unité de police (posée ou en réserve) ou un
+ * manifestant.
  *
  * Le rendu reste un simple polygone projeté ; la hauteur et les barres de vie
  * sont ajoutées par le composant, qui seul connaît l'écran.
@@ -50,8 +54,18 @@ export interface ActorRender {
   /** Polygone projeté du jeton (losange posé sur la case). */
   path: string
   fill: string
-  /** Rapport de vie 0-1, unités seulement ; absent pour la foule. */
+  /** Rapport de vie 0-1, unités posées seulement ; absent pour la réserve et la foule. */
   hpRatio?: number
+  /** Sprite 2D qui remplace le jeton au sol. */
+  spriteId: SpriteId
+  /** Hauteur écran du sprite, en unités du viewBox. */
+  spriteSize: number
+  /** Vrai si le sprite regarde vers la droite (la foule avance). */
+  flip: boolean
+  /** Vrai quand l'unité est hors d'état (PV à zéro). */
+  down: boolean
+  /** Vrai pour une unité du dispositif qui n'est pas encore posée sur le quadrillage. */
+  reserve: boolean
 }
 
 export interface SceneRender {
@@ -122,6 +136,43 @@ const UNIT_ACTOR_DEAD = '#46525e'
 /** Jeton de foule contenue : le rouge de l'alerte n'a plus lieu d'être. */
 const CROWD_ACTOR_CONTROLLED = '#3f5866'
 
+/**
+ * Hauteur d'un personnage par rapport à une file du quadrillage.
+ *
+ * Le sprite est un panneau vertical : sa hauteur écran vaut sa hauteur monde
+ * multipliée par `cos(elevation)`, comme l'axe vertical de la projection.
+ */
+const SPRITE_HEIGHT_RATIO = 0.95
+
+/** Les manifestants sont un peu plus petits que les policiers. */
+const CROWD_SPRITE_SCALE = 0.9
+
+/** Écartement des trois manifestants d'une file, en fraction de colonne. */
+const CROWD_RANK_SPACING = 0.27
+
+/** Léger décalage latéral des rangs arrière, en fraction de hauteur de file. */
+const CROWD_RANK_SWAY = 0.09
+
+/** Position alternée des unités en réserve dans la colonne de défense. */
+const RESERVE_COLUMN_OFFSETS = [0.28, 0.72] as const
+
+interface RosterSlot {
+  readonly unitId: UnitId
+  readonly rosterIndex: number
+}
+
+/**
+ * Dispositif complet, unité par unité : deux exemplaires par profil sauf le
+ * fusilier, conformément à `rosterSize` dans `balance.ts`.
+ */
+const ROSTER_SLOTS: readonly RosterSlot[] = Object.freeze(
+  UNIT_DEFINITIONS.flatMap((unit) =>
+    Array.from({ length: unit.rosterSize }, (_, rosterIndex) =>
+      Object.freeze({ unitId: unit.id, rosterIndex }),
+    ),
+  ),
+)
+
 export function renderScene(
   scene: StreetScene,
   camera: Camera,
@@ -152,11 +203,13 @@ export function renderScene(
 }
 
 /**
- * Jetons de l'intervention : une unité par case occupée, une tête de foule par
- * file à la colonne courante de son lane.
+ * Personnages de l'intervention : le dispositif policier complet (un sprite
+ * par exemplaire du roster — posé sur sa case ou en réserve dans la zone à
+ * défendre) et trois manifestants par file (l'isolé en tête, puis le casseur
+ * et l'échauffeur en retrait).
  *
  * Les positions viennent du quadrillage posé au sol (`grid.ts`) : un même état
- * d'intervention donne toujours les mêmes jetons, à la même place. Hors
+ * d'intervention donne toujours les mêmes personnages, aux mêmes places. Hors
  * intervention, la liste est vide.
  */
 export function renderActors(
@@ -170,6 +223,12 @@ export function renderActors(
 
   const grid = buildInterventionGrid(scene)
   const actors: ActorRender[] = []
+  const spriteBase =
+    grid.rowHeight * SPRITE_HEIGHT_RATIO * Math.cos(camera.elevation)
+
+  const placedSlots = new Set(
+    intervention.units.map((unit) => `${unit.unitId}-${unit.rosterIndex}`),
+  )
 
   for (const unit of intervention.units) {
     const cell = grid.cells.find(
@@ -193,8 +252,44 @@ export function renderActors(
       path: marker.path,
       fill: unit.hp <= 0 ? UNIT_ACTOR_DEAD : UNIT_ACTOR_COLORS[unit.unitId],
       hpRatio: maxHp > 0 ? Math.max(0, Math.min(1, unit.hp / maxHp)) : 0,
+      spriteId: unit.unitId,
+      spriteSize: round2(spriteBase),
+      flip: false,
+      down: unit.hp <= 0,
+      reserve: false,
     })
   }
+
+  // Les exemplaires non posés tiennent la zone à défendre, en ligne devant
+  // l'objectif. Leur place dépend du seul rang dans le dispositif : poser une
+  // unité ne fait pas bouger les autres.
+  const halfWidth = scene.streetWidth / 2
+  ROSTER_SLOTS.forEach((slot, index) => {
+    if (placedSlots.has(`${slot.unitId}-${slot.rosterIndex}`)) {
+      return
+    }
+    const offset =
+      RESERVE_COLUMN_OFFSETS[index % RESERVE_COLUMN_OFFSETS.length] ?? 0.5
+    const marker = groundMarker(
+      (DEFENSE_COLUMN + offset) * grid.columnWidth,
+      -halfWidth + (scene.streetWidth * (index + 1)) / (ROSTER_SLOTS.length + 1),
+      grid.columnWidth * 0.2,
+      grid.rowHeight * 0.22,
+      camera,
+    )
+    actors.push({
+      key: `reserve-${slot.unitId}-${slot.rosterIndex}`,
+      kind: 'unit',
+      center: marker.center,
+      path: marker.path,
+      fill: UNIT_ACTOR_COLORS[slot.unitId],
+      spriteId: slot.unitId,
+      spriteSize: round2(spriteBase),
+      flip: false,
+      down: false,
+      reserve: true,
+    })
+  })
 
   const crowdFill = ACCENT[intervention.tension] ?? ACCENT_FALLBACK
   intervention.lanes.forEach((lane, row) => {
@@ -205,19 +300,32 @@ export function renderActors(
     if (cell === undefined) {
       return
     }
-    const marker = groundMarker(
-      (cell.x0 + cell.x1) / 2,
-      (cell.y0 + cell.y1) / 2,
-      grid.columnWidth * 0.2,
-      grid.rowHeight * 0.22,
-      camera,
-    )
-    actors.push({
-      key: `crowd-${row}`,
-      kind: 'crowd',
-      center: marker.center,
-      path: marker.path,
-      fill: lane.controlled ? CROWD_ACTOR_CONTROLLED : crowdFill,
+    const headX = (cell.x0 + cell.x1) / 2
+    const headY = (cell.y0 + cell.y1) / 2
+    MANIFESTANT_RANKS.forEach((spriteId, rank) => {
+      const sway =
+        rank === 0
+          ? 0
+          : (rank % 2 === 1 ? -1 : 1) * grid.rowHeight * CROWD_RANK_SWAY
+      const marker = groundMarker(
+        headX - rank * grid.columnWidth * CROWD_RANK_SPACING,
+        headY + sway,
+        grid.columnWidth * 0.14,
+        grid.rowHeight * 0.17,
+        camera,
+      )
+      actors.push({
+        key: `crowd-${row}-${rank}`,
+        kind: 'crowd',
+        center: marker.center,
+        path: marker.path,
+        fill: lane.controlled ? CROWD_ACTOR_CONTROLLED : crowdFill,
+        spriteId,
+        spriteSize: round2(spriteBase * CROWD_SPRITE_SCALE),
+        flip: true,
+        down: false,
+        reserve: false,
+      })
     })
   })
 

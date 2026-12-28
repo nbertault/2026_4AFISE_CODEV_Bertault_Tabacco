@@ -152,6 +152,30 @@ describe('vue de rue — phase de placement', () => {
     expect(withGeometry).toHaveLength((DEFENSE_COLUMN - 2) * INTERVENTION_ROWS)
   })
 
+  it('affiche les 9 manifestants et les 5 policiers du dispositif', () => {
+    const html = render({ intervention: placement() })
+    expect(count(html, 'data-kind="crowd"')).toBe(9)
+    expect(count(html, 'data-kind="unit"')).toBe(5)
+    expect(count(html, 'data-reserve="true"')).toBe(5)
+    expect(html).toContain('data-sprite="isole"')
+    expect(html).toContain('data-sprite="casseur"')
+    expect(html).toContain('data-sprite="echauffeur"')
+    expect(html).toContain('data-sprite="flashball"')
+    expect(html).toContain('data-sprite="fumigene"')
+    expect(html).toContain('data-sprite="fusil"')
+  })
+
+  it('sort l’unité posée de la réserve et garde les cinq policiers', () => {
+    const opened = placeUnit(createInitialState(), placement(), 'flashball', 0, 2)
+    if (!opened.ok) {
+      throw new Error('placement refusé')
+    }
+    const html = render({ intervention: opened.intervention })
+    expect(count(html, 'data-kind="unit"')).toBe(5)
+    expect(count(html, 'data-reserve="true"')).toBe(4)
+    expect(count(html, 'data-reserve="false"')).toBe(1)
+  })
+
   it('détaille une case tenue par une unité posée', () => {
     const opened = placeUnit(createInitialState(), placement(), 'flashball', 0, 2)
     if (!opened.ok) {
